@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Group, Mesh, PerspectiveCamera, PlaneGeometry} from 'three';
+import {createPanelAttention} from '../src/panelAttention.js';
+
+test('panel detail follows head dwell and the hold key latches at contact; movement can interrupt a reach', () => {
+  const body=new Group(), camera=new PerspectiveCamera();
+  const screen=new Mesh(new PlaneGeometry(.5,.2));
+  screen.name='actuatorDisplayGlass';
+  screen.position.set(-.4,-.25,-1);
+  body.add(camera,screen);
+  const panels=createPanelAttention(body);
+  let clicks=0;
+  const step=(frames,intent={})=>{
+    for(let i=0;i<frames;i++) panels.update(1/60,camera,intent,()=>clicks++);
+  };
+  step(30);
+  assert.equal(panels.focus,null);
+  camera.lookAt(screen.position);
+  step(5);
+  assert.equal(panels.focus,null);
+  step(15);
+  assert.equal(panels.focus,'actuator');
+  panels.request();
+  step(10);
+  assert.equal(panels.pinned,null);
+  step(22,{brake:true});
+  assert.equal(panels.pinned,null);
+  assert.equal(clicks,0);
+  panels.request();
+  step(26);
+  assert.equal(panels.reach,1);
+  assert.equal(clicks,1);
+  assert.equal(panels.pinned,'actuator');
+  camera.rotation.set(0,0,0);
+  step(60);
+  assert.equal(panels.focus,null);
+  assert.ok(panels.attention.actuator>.99);
+  panels.request();
+  step(90);
+  assert.equal(panels.pinned,null);
+  assert.equal(clicks,2);
+  assert.ok(panels.attention.actuator<.01);
+});

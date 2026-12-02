@@ -1,0 +1,2 @@
+# Preserve generated offline pages byte-for-byte across checkout and packaging.
+/*.html -text

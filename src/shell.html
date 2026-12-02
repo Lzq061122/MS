@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>砾鸥 · MS 驾驶模拟器</title>
+    <style>
+      /* INLINE_STYLE */
+    </style>
+  </head>
+  <body>
+    <header id="bar">
+      <div class="wordmark">
+        <span class="emblem" aria-hidden="true"></span>
+        <div><strong>砾鸥</strong><span>MS 驾驶模拟器</span></div>
+        <span class="version">V0.7.1</span>
+      </div>
+      <nav aria-label="驾驶工具">
+        <button id="sound" title="切换声音" aria-pressed="true">声音 开</button>
+        <button id="help">操纵手册 <kbd>H</kbd></button>
+      </nav>
+    </header>
+    <div id="overlay">
+      <header class="mission-heading">
+        <div>
+          <h1 id="menu-title">轨道试驾</h1>
+          <p id="menu-desc">在轨道训练空域练习推进、侧滑与制动，或与敌机进行一对一标记对练。</p>
+        </div>
+        <span id="status">驾驶舱待机</span>
+      </header>
+      <div class="flight-deck">
+        <section class="preview-panel" aria-label="机体与驾驶舱预览" data-view="airframe">
+          <div class="preview-toolbar" role="group" aria-label="预览视图">
+            <button id="airframe-preview" aria-pressed="true">机体预览</button>
+            <button id="cockpit-preview" aria-pressed="false">驾驶舱预览</button>
+          </div>
+          <div class="preview-window">
+            <div class="airframe-plate" id="airframe-plate">
+              <div class="airframe-id"><strong>砾鸥</strong><span>GULL</span></div>
+              <div class="plate-scale" aria-hidden="true"></div>
+              <div class="model-bed" aria-hidden="true"></div>
+              <img src="/* INLINE_AIRFRAME */" alt="砾鸥机体原型的前方四分之三视图" width="457" height="1050" />
+              <div class="airframe-spec"><span>设定头顶高</span><strong>18.00 <small>m</small></strong></div>
+            </div>
+            <div id="sim" role="region" aria-label="第一人称驾驶场景">
+              <canvas id="view" tabindex="-1" aria-label="三维机动战士驾驶舱"></canvas>
+            </div>
+          </div>
+          <footer class="preview-footer">
+            <a href="机体展台.html">打开机体展台 <span aria-hidden="true">↗</span></a>
+            <button id="wall-check" aria-pressed="false">查看熄屏舱体</button>
+          </footer>
+        </section>
+        <section class="brief" aria-labelledby="configuration-title">
+          <h2 id="configuration-title">出航配置</h2>
+          <div class="config-block">
+            <label for="flight-map">出航空域</label>
+            <div class="select-frame"><select id="flight-map" aria-describedby="map-description"></select></div>
+            <p id="map-description"></p>
+          </div>
+          <fieldset class="config-block" aria-describedby="cabin-description">
+            <legend>驾驶舱</legend>
+            <div class="cabin-choices">
+              <button data-cabin="analog" aria-pressed="false" data-description="通过前方和两侧的三台监视器观察外界，低头可读漂移和转速。"><kbd>1</kbd><strong>三面监视舱</strong></button>
+              <button data-cabin="linear" aria-pressed="false" data-description="设备装在两侧悬臂上，双膝之间可以直接看到训练场。"><kbd>2</kbd><strong>环轨悬座舱</strong></button>
+              <button data-cabin="panorama" aria-pressed="true" data-description="环幕呈现连续外景。环顾时看向右下仪表可展开机体实况。"><kbd>3</kbd><strong>全景诊断舱</strong></button>
+            </div>
+            <p id="cabin-description">环幕呈现连续外景。环顾时看向右下仪表可展开机体实况。</p>
+          </fieldset>
+          <fieldset class="config-block" aria-describedby="loadout-description">
+            <legend>出航配装</legend>
+            <div class="loadout-choices">
+              <button data-loadout="close" aria-pressed="true" data-description="光束步枪、光束军刀、系索流星锤、左前臂盾牌"><strong>近接配装</strong></button>
+              <button data-loadout="remote" aria-pressed="false" data-description="光束步枪、火箭筒、三枚浮游炮"><strong>远端配装</strong></button>
+            </div>
+            <p id="loadout-description">光束步枪、光束军刀、系索流星锤、左前臂盾牌</p>
+          </fieldset>
+          <div class="config-block">
+            <div class="config-label"><label for="opponent">训练对象</label><a id="enemy-book" href="敌机识别册.html">敌机识别册 <span aria-hidden="true">↗</span></a></div>
+            <div class="select-frame"><select id="opponent" aria-describedby="opponent-description"><option value="">自由训练 · 信标</option></select></div>
+            <p id="opponent-description">自由练习推进、漂移、瞄准与制动。</p>
+          </div>
+          <div class="actions">
+            <button class="primary" id="start"><span id="start-label">进入驾驶舱</span><span aria-hidden="true">→</span></button>
+            <button class="secondary" id="reset" hidden>复位训练场</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <dialog id="manual" aria-labelledby="manual-title">
+      <header>
+        <h2 id="manual-title">操纵手册</h2>
+        <button id="close-help" aria-label="关闭手册">×</button>
+      </header>
+      <p class="manual-intro">
+        松开移动键会继续漂移。空心圈是要求的指向，实心点是设备实际指向。青色带翼圆圈表示相对训练场的速度方向。
+      </p>
+      <p class="legend"><b>空域航路</b>　新空域的自由训练有两道航门和一处泊位。依次穿过亮框，在末标中心 8 米内降至 2 米/秒以下并保持一秒即可确认停泊。进入敌机对练后，前屏改为显示对练信息。按 P 暂停，再复位即可换地图。</p>
+      <div class="keygrid">
+        <span>前后 · 左右推进</span><kbd>W S · A D</kbd><span>上推 · 下推</span><kbd>Space · Ctrl</kbd
+        ><span>高推力 · 反推制动</span><kbd>按住 Shift · X</kbd><span>瞄准 · 自由环顾</span
+        ><kbd>鼠标 · 按住 Alt</kbd><span>主动对正 · 保持胸口</span><kbd>按住右键 · 按住中键 / C</kbd
+        ><span>向左 · 向右横滚</span><kbd>Q · E</kbd><span>单手 / 双手持握</span><kbd>G</kbd
+        ><span>使用当前武器 · 切换信标</span><kbd>左键 · T</kbd><span>切换武器 · 直选号位</span><kbd>滚轮 · 4 / 5 / 6</kbd
+        ><span>释放 / 召回浮游炮</span><kbd>J</kbd><span>测距</span><kbd>Y</kbd
+        ><span>展开机体监视 · 正面 / 背面</span><kbd>V · B</kbd><span>备用环顾开关</span><kbd>F</kbd
+        ><span>伸手保持仪表详情 / 解除</span><kbd>R</kbd><span>三面监视 / 环轨悬座 / 全景舱</span><kbd>1 · 2 · 3</kbd
+        ><span>暂停 · 手册 · 声音</span><kbd>Esc / P · H · M</kbd>
+      </div>
+      <p class="legend">
+        <b>对练</b>　准备页选择敌机。武器打中实际机体后得一分，短时重复命中合并计分。对方读标时，侧推离开取景区或击中它可以阻止得分。双方先得三分者胜，按 P 后可复位重赛。
+      </p>
+      <p class="legend"><b>观察驾驶员</b>　按 F，转头看下方仪表。停留片刻会展开详情，按 R 可让驾驶员伸手按住该页，再按一次解除。</p>
+      <p class="legend"><b>浮游炮</b>　远端配装下按 J 放出或召回，按 6 打开编队页。移鼠瞄准，屏上「可发」显示已有几枚转到位。点左键时，可发的单元各自开火。切回步枪后也可以低头查看火控屏，按 R 保持编队页。</p>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <noscript>请在启用 JavaScript 和硬件加速的桌面浏览器中打开。</noscript>
+    <!-- THIRD_PARTY -->
+    <script>
+      /* INLINE_GAME */
+    </script>
+  </body>
+</html>
