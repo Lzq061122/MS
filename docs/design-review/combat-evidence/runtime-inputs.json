@@ -1,0 +1,2558 @@
+{
+  "versions": {
+    "reviewCommit": "fb27f706b759a3f9bedd5a3890f96ee12632a347",
+    "engine": "4.7.2.stable.steam.ed1daf0bf",
+    "engine_sha256": "12310c74bdda7dcd43f28e971f33047dcecadd436b68169d61ce41009006df38",
+    "node": "v24.19.0",
+    "node_sha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237",
+    "three": "0.180.0",
+    "priorMatching": 140,
+    "priorTotal": 140
+  },
+  "files": [
+    {
+      "path": "godot/.godot/imported/air.ogg-1fca92f73eaea4e4898123e56a9fd6d2.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 22515,
+      "sha256": "2ed43299e1627fdf35cca28e04343bac15960567f2b8357fecc34c3a7bd21661",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/bazooka.ogg-e0c3c12170e9be7e0ad7917b3e142164.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 10171,
+      "sha256": "11ff47a23d5f6122b6c7df2a1ce11e5efb7c24edbb3a10b208791ae90d374a2a",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/button.ogg-325d0ac5b7b232d7085956224b47e1a7.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 6439,
+      "sha256": "d53fee6db9e8a43b9d309fc554df2f9438dcae7c57ba8b6ba73d09351ed3b5c8",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/cab-analog.glb-e917688c0fe6cebd213f5493615cd2ec.scn",
+      "role": "local-engine-cache",
+      "bytes": 4309160,
+      "sha256": "9afbabcc5fe12ae168f014af969bbada8a2bd691732d24d23f5b20f9a3656f94",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/cab-analog_0.png-63af1bd95af78fd6c34d145fe1de6d91.ctex",
+      "role": "local-engine-cache",
+      "bytes": 496,
+      "sha256": "d92a806608162270ec2a8b30ddafe5f23fcb2ded0f3dc9c3ea2523ebec85c801",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/cab-analog_1.png-a9ec885e4a26298bf8051770392d568f.ctex",
+      "role": "local-engine-cache",
+      "bytes": 26606,
+      "sha256": "79caf9c14ee84d8064f19f6c12161c173dcff6d2cc4bbb4c5c68d863a2a15dc3",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/cab-linear.glb-2f511cebfdafdaa1d3c2c287d47633f2.scn",
+      "role": "local-engine-cache",
+      "bytes": 4269234,
+      "sha256": "0d38744fd5ba794e1eb853826e499c94bbc87a0b1eb02b80dad2a30551361bb5",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/cab-linear_0.png-3f2c230fff8b4ba9079f3d4838c74071.ctex",
+      "role": "local-engine-cache",
+      "bytes": 496,
+      "sha256": "d92a806608162270ec2a8b30ddafe5f23fcb2ded0f3dc9c3ea2523ebec85c801",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/cab-panorama.glb-1d583af6cc705de78e25b920e651f5d0.scn",
+      "role": "local-engine-cache",
+      "bytes": 3097429,
+      "sha256": "35ab3a2f95508c8f480b822c8ae7a826fdb917eef89796acf827949d8d01b856",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/cab-panorama_0.png-707d50ba92a94ae7087b56d9a39d292e.ctex",
+      "role": "local-engine-cache",
+      "bytes": 496,
+      "sha256": "d92a806608162270ec2a8b30ddafe5f23fcb2ded0f3dc9c3ea2523ebec85c801",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/cabin.ogg-2900ad31afc044923d7f741580e4cf79.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 164883,
+      "sha256": "a20ee473547b867a2fd681e2d35980f31438c7b22df2a94211f6a57652e572af",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/confirm.ogg-d0a7a6ea9ca6b5a30800d434865f2632.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 5755,
+      "sha256": "a22a23ed5c4dde9f421039d4b86b4cf8fef0ad7554018d1663de09722524f6a0",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/drill.ogg-c2f96e58c83e6b1c524a5d59b381b7e5.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 22895,
+      "sha256": "99334177cb4d4b5cae87684a4a3434c2fe1e3d02ab0857368b48cf9c7f1e66d6",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/enemy-boat.glb-cd84b4f317c6ffc6fe6569318212c757.scn",
+      "role": "local-engine-cache",
+      "bytes": 962609,
+      "sha256": "f2b7de95098e291d77c2d5d47b618adbbc5819f7fb63232fb2dcc178e8608563",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/enemy-drone.glb-b9d6be135cbd170460d36d01d5d6fb8f.scn",
+      "role": "local-engine-cache",
+      "bytes": 1256464,
+      "sha256": "d557e37fab932a61fd01c28ab91326a9a7179196316e1529b5230e97562b9534",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/enemy-heavy.glb-1d88ec40b8314176d581380db14d3580.scn",
+      "role": "local-engine-cache",
+      "bytes": 3514796,
+      "sha256": "dfce03cdce676bafbef012fb6a42be95391cbf0c5aeba4c3fb2dc874e0daca60",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/enemy-ma.glb-dc2e4a02c96c945640e7e8a47937c152.scn",
+      "role": "local-engine-cache",
+      "bytes": 2150496,
+      "sha256": "8f58def0dddd2a1fd80e708243ae4f5327e37a85b005210fad74dffdf74fb54c",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/enemy-ms.glb-ebb85b2ae8a5f66e726a5918302d39a8.scn",
+      "role": "local-engine-cache",
+      "bytes": 3026052,
+      "sha256": "3543bb056ddf4c88bd693c24dae825bf45a1ec934ba1f79887ad58ebb1011402",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/enemy-pod.glb-5b67cfcb7e7acf629a9c45551bac9850.scn",
+      "role": "local-engine-cache",
+      "bytes": 1511307,
+      "sha256": "066582c700f163cc1d4f6dedd3b6a4247ca3974913ac2e94126ff67544b932c5",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/enemy-skate.glb-8c2adb50799d208c9cba682a90983998.scn",
+      "role": "local-engine-cache",
+      "bytes": 3058909,
+      "sha256": "f39c5f117f951d688e1e7bc280353e20867482b8b815b788a7b94392e16fa0ba",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/escort-transport.glb-a0c0d6b74f4682edf2e0a3f6929f11eb.scn",
+      "role": "local-engine-cache",
+      "bytes": 30768,
+      "sha256": "347411c5025aef7feac9028a93fe11d1826d06c389d75691594c4376bc7da16e",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/funnels.ogg-1b77fd516f3985bcad9d1d40250586f4.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 7143,
+      "sha256": "49a97a63933662489dda4bad0b1548f882549d4dafab84aff99f27bed4e37387",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/hammer.ogg-12d593a1244f31b5980caed06b2242f5.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 11611,
+      "sha256": "156de547a12e287f397b81fe51d9cebbf45f482787e32b175fe67fdb6535ab1b",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/hull-close.glb-6e08ae3437c8a3f33d1dc9836b2776af.scn",
+      "role": "local-engine-cache",
+      "bytes": 8072872,
+      "sha256": "56852e7eb2e24189269ee15f97bef6df39fcffe8689fbe1c28972df141ee98fa",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/hull-hit.ogg-1d349182531a2afa279f8734651bc9cb.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 7979,
+      "sha256": "665cdbe3ccb66d3dded23d615b2fc2b5fe6e14af3dfedf4ab5671e5d9cf787cb",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/hull-remote.glb-4c033966e556655ec3bff57ee8ebbcfd.scn",
+      "role": "local-engine-cache",
+      "bytes": 8073448,
+      "sha256": "4495c4c24547428c9b5564e7ad0abeb6e1a676a2aa1352cf67043bb84f656145",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/latch.ogg-fd111cffea4521c66005e2574203c09d.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 8883,
+      "sha256": "98f568da3451691eee42ee3fe6015d6182652329586904c8455c1336eb58946f",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/map-bastion.glb-f47052dbf45b538444e80d7b1617c701.scn",
+      "role": "local-engine-cache",
+      "bytes": 489942,
+      "sha256": "7a3ea9783efc490ba4dddc84b8068a9edc49cb712892e30f77c09cf5c801d972",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/map-bastion_0.png-1c9b026d48c8a11c77cc4d3bf274c27c.ctex",
+      "role": "local-engine-cache",
+      "bytes": 13434,
+      "sha256": "0b60be4160ba82a3c543766795e566f2601e08ee9456251e22976360fc1dd7b1",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/map-cylinder.glb-6b4aa1f74e0d1071c1da676e6f72d2ca.scn",
+      "role": "local-engine-cache",
+      "bytes": 1273420,
+      "sha256": "76f723847845cf4681dd8acdca09f40db4bbd22373a9cc23ce92fc5f62a8c7b2",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/map-reef.glb-0fbe723e847f235ac04a8f970830b070.scn",
+      "role": "local-engine-cache",
+      "bytes": 562157,
+      "sha256": "a4c02164284ce15b559e918f902d87c9d10ef98444b94053797f952a47a8274b",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/map-station.glb-1c24e7e4082e87fe222c619de2502e3c.scn",
+      "role": "local-engine-cache",
+      "bytes": 620303,
+      "sha256": "918e74a3382a9fa30f2e6698804b6415ddbe4590e7b7bb6241ec8c6c2b22beb3",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/map-yard.glb-510ccf1711c484d06d3037a099f18eda.scn",
+      "role": "local-engine-cache",
+      "bytes": 469222,
+      "sha256": "ed9c32530c36495a849f3c5f1ef0d95a0bf433c5d8b42c0f72f3c5c2adbbfc34",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-bastion-0.glb-f508301491ddcc8136ca23e7304fc8b7.scn",
+      "role": "local-engine-cache",
+      "bytes": 5241,
+      "sha256": "59d11990e2cb8191ff6e9ca3f8c9f8ff8a7e4abd35a0b9201ff4fdab92ee81c8",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-bastion-1.glb-8dd892b8564771bd71d8571dcbc6ab5f.scn",
+      "role": "local-engine-cache",
+      "bytes": 5242,
+      "sha256": "c6cc3e3ff117a792aa4d25a4747d970fdd88c7f8f80b2021d3ae70564531eabe",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-bastion-2.glb-aa5396b16e60e2f4eebfbc1e681d1ef4.scn",
+      "role": "local-engine-cache",
+      "bytes": 5231,
+      "sha256": "16b65de22dbfef863950f9136d4b393b5934963d653817cd3a9d2ffc5f7022b9",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-cylinder-0.glb-4ed9cdb7192d41ff6bb9f032def82e0b.scn",
+      "role": "local-engine-cache",
+      "bytes": 5243,
+      "sha256": "96c2bf4ff086db58b2b55e8d41c183166eab557d714f2c6d58c862586116f5ef",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-cylinder-1.glb-bf22c5761f52bf1956f59c9a8ba5cfe0.scn",
+      "role": "local-engine-cache",
+      "bytes": 5244,
+      "sha256": "a9f004f148a7e8dfd3fc9e716ab32a366b89d7480dcbc010cc940f627d36dd37",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-cylinder-2.glb-2fc0e44c7888a09140802438ba452fc3.scn",
+      "role": "local-engine-cache",
+      "bytes": 5232,
+      "sha256": "fb7d2528718c55907fe636025d3fa3c2eb8e7e760fe9b220dedf9d06152f1040",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-reef-0.glb-86d9b165bfc7c8c520cc9cd2983575c7.scn",
+      "role": "local-engine-cache",
+      "bytes": 5240,
+      "sha256": "15aabc5899a2c3afbcfec3a089b72b79bbc5ff9fe7ea15c91d055d94dfc64e19",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-reef-1.glb-7080e2820fc65f84458b7e32505d1d59.scn",
+      "role": "local-engine-cache",
+      "bytes": 5243,
+      "sha256": "794b7f2f3afd5a9c942147aa075979049fd582d774105d7c222909a895fcf2f6",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-reef-2.glb-382a00e7b849f1a2da4301d4bf427dec.scn",
+      "role": "local-engine-cache",
+      "bytes": 5231,
+      "sha256": "41ca6dd43d191e9d3855155515642ffc4312f096e4b8c63dcfaa5fbc6532f16b",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-station-0.glb-4f74a169e7e8bb8d166217c9225f5eb8.scn",
+      "role": "local-engine-cache",
+      "bytes": 17436,
+      "sha256": "057380da5372493dc430079458b4008e7cba41a912c9cc76f482c4ea9e890b03",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-station-1.glb-b3bd4cf396c5ff738164538cb1015d53.scn",
+      "role": "local-engine-cache",
+      "bytes": 17454,
+      "sha256": "eb12ec6bd080b9781ae0b83a1b7910bf3fb17714ab755f0bce045b59723d55a9",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-station-2.glb-641487ab565acc220ff0b6d616af8aea.scn",
+      "role": "local-engine-cache",
+      "bytes": 17406,
+      "sha256": "8244c7500b482f073963d67677a75e6215848e093916cf455da9977e550f9678",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-station-3.glb-17cbb7e73a99fc224dbe752056ab8ea0.scn",
+      "role": "local-engine-cache",
+      "bytes": 17456,
+      "sha256": "2768ad711e123c5c7eeed9e812680c964ede3d2b13a8f0bf890c7067cf2a0146",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-yard-0.glb-1fd7ebd92323547dbfe89914838db5ff.scn",
+      "role": "local-engine-cache",
+      "bytes": 5234,
+      "sha256": "def6463f775930c4fad13ec3b1c3dfcb819667eaa4b6ef2e5ad4ccec4821425d",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-yard-1.glb-5f78c6967544b1f741b2bcb231935ea4.scn",
+      "role": "local-engine-cache",
+      "bytes": 5243,
+      "sha256": "c17ef6e8053e1e4db2cf48439b6022601c44e5f2d6d3fc0b8f774c41d9067d6c",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/mark-yard-2.glb-af15cac4afb42c564df34d5950ffee88.scn",
+      "role": "local-engine-cache",
+      "bytes": 5228,
+      "sha256": "ea0e09e5fd7f82d73041c2eb2cd8022381e8243302fb76e2398b170d42c63319",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/patrol-scenery.glb-e8e4ddf5c696bec5c1a8dfae67e65256.scn",
+      "role": "local-engine-cache",
+      "bytes": 219069,
+      "sha256": "6d100356b4c40c82e1ba7b3794cceacd652eb451331b1629cf19a9dc7c4e5205",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/ping.ogg-92019421446f1141810ca917482fe14a.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 5643,
+      "sha256": "6da40fb2fbb76c7519fdbf4e3267e2206e8a3ec16b5e773c79a9c2fb9e8af8d4",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/retract.ogg-ab2799f6079a7988a672bad80d11160b.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 10591,
+      "sha256": "c2327ad4211d9c00c792147e0012420d3bf7899c048b5f2af6b3914ee5df1fd2",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/rifle.ogg-747be4f29ab4d5c609678a6e65a58682.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 11963,
+      "sha256": "674f478bb2b5ff0e8e3b15537704754a8a33143fa9ba03b3e31518b170198ae4",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/rocket.ogg-7232832baee61686ddcc69b6bcc50fd1.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 15111,
+      "sha256": "ba492364c00008d5566107dc05b192c95ca6b24778483a1fdf2fa55c1c6c3b3e",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/saber-hit.ogg-9242bafd6f927714842bce803bb931d1.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 9131,
+      "sha256": "7ca6775d4b35ba9a521c59965473f0c5ccc04b0a177afa1c8790bb0eab8cb403",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/saber-on.ogg-f3709e275e5b161303cba5df0afac3fa.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 10355,
+      "sha256": "9b8671fd515abeff1a41c0dd4e15c2d6df13fbb21fcfc9782ce45ee90d21d69a",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/saber.ogg-38f519ef0961a9343cb629b067d1318a.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 9531,
+      "sha256": "99d70236c48fc59279138a4bbf4fcc6b730cd6b450d750c6f8f00d6d5c733606",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/sky.glb-4db5e253a7012c446300adf02e69c1de.scn",
+      "role": "local-engine-cache",
+      "bytes": 495532,
+      "sha256": "8f3d2e6a30f88f0580e282de09db6bcaf9d196bd3218b0005712733dc5005b88",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/sky_0.png-96b57802ae9f31578eee50f6b95bf118.ctex",
+      "role": "local-engine-cache",
+      "bytes": 52478,
+      "sha256": "d9a09754af6a6d37592cfbab273607171028d83fc58a9178b38d452a4f84971a",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/strike.ogg-413e3242ba9c9b0ac172a539c3b5791d.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 8835,
+      "sha256": "103716a29a24e392b6469d8e8bc309c89acdac9a5a17cfdb088fc0dc703bc9dd",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/turbine.ogg-a170f640cf2b2132912c2da38453df24.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 70407,
+      "sha256": "9d56c86d784a8cf76254408629f7a44a0719b436d6c2c27d355d746fcb3a5944",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/valve.ogg-7beb55c38f6d1e154f92114dc1c99aeb.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 7671,
+      "sha256": "c5b114c3885a61b1e324d6ecc94e4233cbc6f200e48ef018a192039fe7c72963",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/warning.ogg-f771cb59dff197e4335ff9577bf37646.oggvorbisstr",
+      "role": "local-engine-cache",
+      "bytes": 5803,
+      "sha256": "71f65ba57c7d45880c7c97cde71177fb54d7c8b92fdbf4f5727174050df2954e",
+      "remote": []
+    },
+    {
+      "path": "godot/.godot/imported/wing-skate.glb-f6c160cf8817f666ca3c52885be90721.scn",
+      "role": "local-engine-cache",
+      "bytes": 3056343,
+      "sha256": "21ddd4a81c84b51fbbb09e3412675e68ef124426206a6375a0194b567bcf9a8a",
+      "remote": []
+    },
+    {
+      "path": "godot/flight_bridge.gd",
+      "role": "engine-entry",
+      "bytes": 2374,
+      "sha256": "b03f8727b6dc2c1efa8d02f0b37b95bc0fccc27942eb7d6c23649d715160e810",
+      "remote": [
+        {
+          "path": "docs/design-review/references/godot/flight_bridge.gd",
+          "match": "byte-equal",
+          "blob": "c2416054e1d9bb51748809a4431f18da7fddbc50"
+        }
+      ]
+    },
+    {
+      "path": "godot/flight_bridge.gd.uid",
+      "role": "engine-entry",
+      "bytes": 20,
+      "sha256": "d4a05becf300ca69e20cd201497ae9084a39020d7c58b4e311e3aca3761520cb",
+      "remote": []
+    },
+    {
+      "path": "godot/flight_hud.gd",
+      "role": "engine-entry",
+      "bytes": 14206,
+      "sha256": "0f051c86e91c00fa3c24c9abff7761fb92718f1a33a32d5ddf7855b43e48e7f2",
+      "remote": [
+        {
+          "path": "docs/design-review/references/godot/flight_hud.gd",
+          "match": "byte-equal",
+          "blob": "a1a6fe42de27879e873f808bc271d895c0bbcfe8"
+        }
+      ]
+    },
+    {
+      "path": "godot/flight_hud.gd.uid",
+      "role": "engine-entry",
+      "bytes": 20,
+      "sha256": "a80c08ae5afcee5435e65b93d02fcd215c360808584c4a4bee2f7389b66d9c36",
+      "remote": []
+    },
+    {
+      "path": "godot/game.gd",
+      "role": "engine-entry",
+      "bytes": 30794,
+      "sha256": "1bfd07186fae1716670a9e8d5b2907cdac1f7791ea538301787bb7997f56faac",
+      "remote": [
+        {
+          "path": "docs/design-review/references/godot/game.gd",
+          "match": "byte-equal",
+          "blob": "a03ae46d231aca8c0de97a6b3ad17247b9d08788"
+        }
+      ]
+    },
+    {
+      "path": "godot/game.gd.uid",
+      "role": "engine-entry",
+      "bytes": 20,
+      "sha256": "69dc606ca3e2cd31151acebffaa1100586b73a0b0b9fe5d23bca2f869faa999a",
+      "remote": []
+    },
+    {
+      "path": "godot/game.tscn",
+      "role": "engine-entry",
+      "bytes": 151,
+      "sha256": "345617f35e0901d293a637105066b90937c3a406351ad68e62da14539997f16c",
+      "remote": [
+        {
+          "path": "docs/design-review/references/godot/game.tscn",
+          "match": "byte-equal",
+          "blob": "e2adc2a7bc5ffb7043e7febd63d8979cb1fa1a71"
+        }
+      ]
+    },
+    {
+      "path": "godot/generated/audio/air.ogg",
+      "role": "source-asset",
+      "bytes": 21328,
+      "sha256": "84cf2068f2740dec1f342a5ab6c843fdb17f57210e3607df7d0e3e854ed924d5",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/air.ogg.import",
+      "role": "import-recipe",
+      "bytes": 380,
+      "sha256": "133479bfdf7f41ca84fd13963c98ea6af2c1c8f1696d08930a14b9f86fcf10a5",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/bazooka.ogg",
+      "role": "source-asset",
+      "bytes": 9117,
+      "sha256": "4c1b0c60e0084ba45dc6cbed2a5a9087827fbfeee6683ff4fa00a0b85947eaaa",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/bazooka.ogg.import",
+      "role": "import-recipe",
+      "bytes": 392,
+      "sha256": "397d46652408705b1b04a3e93b493437aa73ce6a8a838682048c51e272c08f27",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/button.ogg",
+      "role": "source-asset",
+      "bytes": 5633,
+      "sha256": "eaae143a6a2fcee1cd676ea277eb0db248b912fee7264d90d1f57a8b32b5d9e5",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/button.ogg.import",
+      "role": "import-recipe",
+      "bytes": 390,
+      "sha256": "987cfcbbc383c2e3aac063eec313036f21ffd463852730b16872fe1b1010eafc",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/cabin.ogg",
+      "role": "source-asset",
+      "bytes": 161656,
+      "sha256": "a3d0dd9a716670d17141cadfb5e67e13b0955fb3c1bc733f9c784fbd06d65c24",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/cabin.ogg.import",
+      "role": "import-recipe",
+      "bytes": 387,
+      "sha256": "525603967d4047fa403151ccc51c84690a40d985cfbe30310521120d4df3fcae",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/confirm.ogg",
+      "role": "source-asset",
+      "bytes": 4999,
+      "sha256": "61df70782cd527ed6b8633b56137918ecb9364e357981124440a1da9183cdb5a",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/confirm.ogg.import",
+      "role": "import-recipe",
+      "bytes": 393,
+      "sha256": "bf1d610ca8117fff60b4c0cdc128b57a1b7527cfada161f747f1537cae2068ce",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/drill.ogg",
+      "role": "source-asset",
+      "bytes": 21602,
+      "sha256": "e03bc13fc4fa9c324ed9990604c5ebcde8322212ef41303427ed3070b98cf295",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/drill.ogg.import",
+      "role": "import-recipe",
+      "bytes": 387,
+      "sha256": "dad50b881169e8230b03db443670dd86b336a7fa86b205c7b1b6767dd5f4ee84",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/funnels.ogg",
+      "role": "source-asset",
+      "bytes": 6396,
+      "sha256": "4236c1598131315665d091272becf89ab5081acc8ad2dbf6d950dbd379439cc5",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/funnels.ogg.import",
+      "role": "import-recipe",
+      "bytes": 393,
+      "sha256": "3355a8d15dc75f341ad8ce540740f662beddfb7e5ee85665162f785ef3212248",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/hammer.ogg",
+      "role": "source-asset",
+      "bytes": 10489,
+      "sha256": "8bc6af60be8efd6fead0d85a7da40d2633e472b49975ae365a02a2e9ca9f75be",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/hammer.ogg.import",
+      "role": "import-recipe",
+      "bytes": 390,
+      "sha256": "18437dab928fe018232b8483199a5876ff8aa81401e3c2403524a02429bd6337",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/hull-hit.ogg",
+      "role": "source-asset",
+      "bytes": 7185,
+      "sha256": "2b676cb42ca6d762564ec7851bfb15c601742dd507c01f212b968eeacce758dc",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/hull-hit.ogg.import",
+      "role": "import-recipe",
+      "bytes": 396,
+      "sha256": "573f49a07b34a3ec9456ea940c90495479ffcfa7705f1c33ba9ed42912e1d58b",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/latch.ogg",
+      "role": "source-asset",
+      "bytes": 8030,
+      "sha256": "2ae1a9b2985ec5efd3ef5d337bcdbaa8e0f3c98ecea6321fbf50c69f115380cf",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/latch.ogg.import",
+      "role": "import-recipe",
+      "bytes": 387,
+      "sha256": "bdcef76bb8e42c777a159e7ea2e376e22fdb08b2ac90819f05f3e96ad2048861",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/ping.ogg",
+      "role": "source-asset",
+      "bytes": 4893,
+      "sha256": "9b2b82cb830345dc96e26f42eacce968bc5ffcc60ec9d57628377fc626022976",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/ping.ogg.import",
+      "role": "import-recipe",
+      "bytes": 384,
+      "sha256": "f14711c7d7e98407ce4b42893ec736b7b9dd700adbe5d66f73b7be2b95a5ed0b",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/retract.ogg",
+      "role": "source-asset",
+      "bytes": 9646,
+      "sha256": "c414c2e31d3d3a0aa198b32dfe6bf7c7254288eeeda406a5f3aeb9dcb116acd2",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/retract.ogg.import",
+      "role": "import-recipe",
+      "bytes": 393,
+      "sha256": "7296742fd3b41928ca46be4a3f2ff12b0fd628f17426802a7c373de243d47f47",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/rifle.ogg",
+      "role": "source-asset",
+      "bytes": 11059,
+      "sha256": "52b2f3ac045debdecb42be52d5e2975c3b36fc6803b0a9c44f030daabb507e2a",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/rifle.ogg.import",
+      "role": "import-recipe",
+      "bytes": 387,
+      "sha256": "73615335a6fc9178377278e4bc1a4a165b75d8989efcbd47f3c5396335adf4bd",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/rocket.ogg",
+      "role": "source-asset",
+      "bytes": 12542,
+      "sha256": "23efd66ea486873072f760fcf786a05742505a3810ff7ed233ca01125e14af51",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/rocket.ogg.import",
+      "role": "import-recipe",
+      "bytes": 390,
+      "sha256": "01723a897de8a1a9fa2f420a18fc538ee07da1c6c40d0d67db5694034322b31d",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/saber-hit.ogg",
+      "role": "source-asset",
+      "bytes": 8343,
+      "sha256": "0a837ea3bed949dd753091412858aaab291aa7821fdefc87e351329ee19d14af",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/saber-hit.ogg.import",
+      "role": "import-recipe",
+      "bytes": 398,
+      "sha256": "1bb3c00d47ad1fdac3c4dfab691daac09243c499098c8537eff020ee3feb874f",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/saber-on.ogg",
+      "role": "source-asset",
+      "bytes": 9501,
+      "sha256": "c24abb1d4e8e3503f37b7c047f70968231b3f5ffadd0d93556ad519db613fd25",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/saber-on.ogg.import",
+      "role": "import-recipe",
+      "bytes": 396,
+      "sha256": "d3ba32049ba6019950e39ff1d6fda333d1a19bf7ecdb7ddb301684a62f322363",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/saber.ogg",
+      "role": "source-asset",
+      "bytes": 8756,
+      "sha256": "26ab664dd3b1937b88413ed7ff3e09b3d51e33be1bbe3414ca91f50213e83148",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/saber.ogg.import",
+      "role": "import-recipe",
+      "bytes": 386,
+      "sha256": "89e849038dec1dc38b0cb858a4699ab0c8c06ac6abe907a7a473a3065115ab41",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/strike.ogg",
+      "role": "source-asset",
+      "bytes": 7977,
+      "sha256": "a72c5434a73d57d41b24210d8cf3b7d4a669bc72d06fa19a14ba52df4ad62c3c",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/strike.ogg.import",
+      "role": "import-recipe",
+      "bytes": 390,
+      "sha256": "14bf55478a768a373b91b4f3006187fa645285e488b679d41a2f240143985ee1",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/turbine.ogg",
+      "role": "source-asset",
+      "bytes": 67529,
+      "sha256": "f0ac6940415f857f55e05d49a25f29a4374232c93b121ded9ae3999708dcd519",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/turbine.ogg.import",
+      "role": "import-recipe",
+      "bytes": 393,
+      "sha256": "944be4f8d893b0d62a073439d2ba415cdb102bd0f6bf7688b61565366a10832c",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/valve.ogg",
+      "role": "source-asset",
+      "bytes": 6944,
+      "sha256": "ec0dba3c26a79dbd0ad09742f26c5011d234d239733729fd659f2ac5e75e3b3d",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/valve.ogg.import",
+      "role": "import-recipe",
+      "bytes": 387,
+      "sha256": "af212b3b6ffba87465fd99e0dd927eaadc9a6c0f092e583c8ad5fc015007af32",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/warning.ogg",
+      "role": "source-asset",
+      "bytes": 5008,
+      "sha256": "d84534f8ff85d69a766abf9c2267344357c213618fc69cb698d39606bb122324",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/audio/warning.ogg.import",
+      "role": "import-recipe",
+      "bytes": 392,
+      "sha256": "19fc60f0651841abed83990354601522b3f426333aaa246e73fe573e979093af",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-analog.glb",
+      "role": "source-asset",
+      "bytes": 11609936,
+      "sha256": "0b3f12736b064b999c23f70ecd3326e122f4eb4f81f64b14ff1b3a3532e8ec49",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-analog.glb.import",
+      "role": "import-recipe",
+      "bytes": 1154,
+      "sha256": "d3c494e027ad4e182b60b950e5b210d71db384f6a2099e823d88ef5858774b07",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-analog_0.png",
+      "role": "source-asset",
+      "bytes": 332,
+      "sha256": "fe0f2a88fe930612f937047c93cd9ffee112bbd72c37f0898e5700707fa63045",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-analog_0.png.import",
+      "role": "import-recipe",
+      "bytes": 1016,
+      "sha256": "f83545c1e872a6e351c33cac179756434822ebf3ff95e334aa1d2068a928a771",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-analog_1.png",
+      "role": "source-asset",
+      "bytes": 34540,
+      "sha256": "f2a0b5ef9b89724a5e7d331bed5bb26dc35ea5576cab9a42584413c2b540a7e2",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-analog_1.png.import",
+      "role": "import-recipe",
+      "bytes": 1015,
+      "sha256": "f42750514d4c8311dcfc8348256db62e7835e3820a534def121e6354787e1898",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-linear.glb",
+      "role": "source-asset",
+      "bytes": 9996256,
+      "sha256": "98ad800e35829013cce336ab85c3f794f56ed168ae848c4874978d47bfeeec03",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-linear.glb.import",
+      "role": "import-recipe",
+      "bytes": 1154,
+      "sha256": "5c88176ba3b0728055468b5fe452a5e9458c03a9e223797b0c333a08f3e22d5b",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-linear_0.png",
+      "role": "source-asset",
+      "bytes": 332,
+      "sha256": "fe0f2a88fe930612f937047c93cd9ffee112bbd72c37f0898e5700707fa63045",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-linear_0.png.import",
+      "role": "import-recipe",
+      "bytes": 1016,
+      "sha256": "988b9a3f0587f0d3297d96eb2860763420b1401864655cb19af1d0a679e63168",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-panorama.glb",
+      "role": "source-asset",
+      "bytes": 7923784,
+      "sha256": "31e3258dbee174c08375b52f7a7802db9a04ccb3cfce160f2333d92f4da6fa56",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-panorama.glb.import",
+      "role": "import-recipe",
+      "bytes": 1161,
+      "sha256": "c82c0f2fae75b086ef1e15942fefa3e788dd5c9a420aa9607e87c8b958296e2a",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-panorama_0.png",
+      "role": "source-asset",
+      "bytes": 332,
+      "sha256": "fe0f2a88fe930612f937047c93cd9ffee112bbd72c37f0898e5700707fa63045",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/cab-panorama_0.png.import",
+      "role": "import-recipe",
+      "bytes": 1022,
+      "sha256": "aaa22850dd33715f7e081fb69eb1c87092c221a7dab083180f5fe05d16d4b719",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-boat.glb",
+      "role": "source-asset",
+      "bytes": 1799524,
+      "sha256": "3b8af6474a913f66d8e19bfde11ad7025d63c6e74f6fb963b25fc7d262d0a0d1",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-boat.glb.import",
+      "role": "import-recipe",
+      "bytes": 1155,
+      "sha256": "4cb9629ecc4e92b1ffdf38f42a92fb005441630e5a296d35cbe246148c2b6c74",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-drone.glb",
+      "role": "source-asset",
+      "bytes": 2324288,
+      "sha256": "7e7ebd1d272115afc04acb0ec3ffe61fd4f62bf9d6d3d3a8f32c63c69c42cdab",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-drone.glb.import",
+      "role": "import-recipe",
+      "bytes": 1158,
+      "sha256": "f1371390905dc652da692a18a7277b9b2e7185a5126d82ad65b9a24128f95b9d",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-heavy.glb",
+      "role": "source-asset",
+      "bytes": 6609084,
+      "sha256": "dd8a4eac940bda1678608609a395684167980e2b7f823203f6ee1f332b9ccc71",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-heavy.glb.import",
+      "role": "import-recipe",
+      "bytes": 1157,
+      "sha256": "8557336560e3465c40c8e78eccc220ed0e172004545eb6d640bdf54149d1be70",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-ma.glb",
+      "role": "source-asset",
+      "bytes": 3889672,
+      "sha256": "ab92c952dda8000933c8c05f19d7fb9119caec78135bb12a695a8d92a996ebdf",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-ma.glb.import",
+      "role": "import-recipe",
+      "bytes": 1149,
+      "sha256": "ca8c583df40f0df943c3ad37d8b2f697d2c4cc13ec21fde96b375ed5ae38248b",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-ms.glb",
+      "role": "source-asset",
+      "bytes": 5617328,
+      "sha256": "b6997fb9be2abf53ec8a6e6376093988f42e512d010da9bcee9bf4dceda52090",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-ms.glb.import",
+      "role": "import-recipe",
+      "bytes": 1149,
+      "sha256": "30cba12fd29b923d98763a5726710331c8a3ef72b67b87ed2a7f0ef3f299ea5f",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-pod.glb",
+      "role": "source-asset",
+      "bytes": 2762476,
+      "sha256": "2afc2be291a16441bcbe81be411c5f4e2e2c973f292a9933eccce22041416637",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-pod.glb.import",
+      "role": "import-recipe",
+      "bytes": 1151,
+      "sha256": "54ef13b8f49816062afa9a69d1171d6479f7f44b86de93b79605a46317561c3b",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-skate.glb",
+      "role": "source-asset",
+      "bytes": 5603804,
+      "sha256": "d355528d5dcd75bd17602d097546cd97acd2e076b8d9048723b6a013ca7c92d9",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/enemy-skate.glb.import",
+      "role": "import-recipe",
+      "bytes": 1158,
+      "sha256": "aca22b3886a7b99fb011b30399dc0a23a39eb208b84fb41b9149ac12a60ebf22",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/escort-transport.glb",
+      "role": "source-asset",
+      "bytes": 125304,
+      "sha256": "f6ff6adb781ff652b81a77b397d79d234f3fcd1739bb5dd7470c973f9c17236d",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/escort-transport.glb.import",
+      "role": "import-recipe",
+      "bytes": 1173,
+      "sha256": "565c346da3cd955538156b003b7b9b4e11916f73695ce4981734b0aec8d69d71",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/hull-close.glb",
+      "role": "source-asset",
+      "bytes": 16482252,
+      "sha256": "87fb0d10cda458ccb81359359c7d910c463fb0d2c67b2adb76eb507760761820",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/hull-close.glb.import",
+      "role": "import-recipe",
+      "bytes": 1155,
+      "sha256": "139319b4517c48a5d674fd667936e669a8701c93f899350f461faf7a3ffaa5a3",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/hull-remote.glb",
+      "role": "source-asset",
+      "bytes": 16482384,
+      "sha256": "fdfea5bbe85bd287b4163e2827b3163b4b06c3c8026c1a3076f7690d7e1740bd",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/hull-remote.glb.import",
+      "role": "import-recipe",
+      "bytes": 1157,
+      "sha256": "d0a2dff9b5b70a3b8992a6b5350781e691ff41a2756d63c7823305f23df5f690",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-bastion.glb",
+      "role": "source-asset",
+      "bytes": 1568400,
+      "sha256": "6090919d943bba515a9c4cb40bb2093dbe5265e648c96e7ea8fe60e73087c94d",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-bastion.glb.import",
+      "role": "import-recipe",
+      "bytes": 1158,
+      "sha256": "1fd437492e5a61b552971baee0541c0813ca1cb2f8a1bda31ccc370cc8198b38",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-bastion_0.png",
+      "role": "source-asset",
+      "bytes": 16608,
+      "sha256": "a17c184f293acc33da29d8f410cccd48c2f354b14c1f1123edee427bf48d2f74",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-bastion_0.png.import",
+      "role": "import-recipe",
+      "bytes": 1019,
+      "sha256": "0ecc958e42fb5081e03f160cee85415213b148a73cf7fb2db24f5101b1b32028",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-cylinder.glb",
+      "role": "source-asset",
+      "bytes": 6947040,
+      "sha256": "a760cbeb43a2d0a4aa8dd736cdfa2fc2e09100a88adbfdd3a1b983b9e95b7a49",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-cylinder.glb.import",
+      "role": "import-recipe",
+      "bytes": 1161,
+      "sha256": "901ad170e56738a0ad8f685871597da362dda172f48c475ff6b6f31021f21af9",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-reef.glb",
+      "role": "source-asset",
+      "bytes": 2171312,
+      "sha256": "83c15e9a36f75e5f64944dbe66096fc9b9469f7f67710e5a086d044b5a51c7b8",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-reef.glb.import",
+      "role": "import-recipe",
+      "bytes": 1149,
+      "sha256": "bf3c1bd292b5f475289e702ff73dd5a95866b42fcfc6bf640f07699c7b9c76da",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-station.glb",
+      "role": "source-asset",
+      "bytes": 2217536,
+      "sha256": "1624eb5417a918975b2593879334a1ff2c203d360603933c9ad4531c9525af4a",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-station.glb.import",
+      "role": "import-recipe",
+      "bytes": 1157,
+      "sha256": "7c17f88ea0204a000925d15e2f79aa77a4620670a5350728e96c4cfd3f926938",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-yard.glb",
+      "role": "source-asset",
+      "bytes": 1692424,
+      "sha256": "02f107dc5436db380b1e5a171434423504029eea254bbb3b3ea7d3a9b5df093b",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/map-yard.glb.import",
+      "role": "import-recipe",
+      "bytes": 1149,
+      "sha256": "d0069bcdf80a99a7deba0190ca1f07187d591c3243fff757bbcc51cb22d19850",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-bastion-0.glb",
+      "role": "source-asset",
+      "bytes": 7400,
+      "sha256": "f504b1a075ac24d2fd7525906abde529b23819f36b92a04f9ea3e62d8ee4d6fb",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-bastion-0.glb.import",
+      "role": "import-recipe",
+      "bytes": 1167,
+      "sha256": "1f067a734a7e1b415a4bb00599de0c210bb6729fe2134fb3384afafbcd6dfd0e",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-bastion-1.glb",
+      "role": "source-asset",
+      "bytes": 7400,
+      "sha256": "e1ee75f17b35ea747a56c14f87a0def3456773b640162b9f5c15854d7db3bc4c",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-bastion-1.glb.import",
+      "role": "import-recipe",
+      "bytes": 1167,
+      "sha256": "681d6c46d16f4f654cd2df1df395502811324af7cbc3f10ca0ee8ce67ad0bfe7",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-bastion-2.glb",
+      "role": "source-asset",
+      "bytes": 7388,
+      "sha256": "c166478151b29ac2c420efd8f64db2944b1acdf98393c5543f2a5cfd32dbcbd9",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-bastion-2.glb.import",
+      "role": "import-recipe",
+      "bytes": 1167,
+      "sha256": "09cf859d7741b9dfc967191d1cbfa22a38d4cdd8ed784887d75cdcfa814bf652",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-cylinder-0.glb",
+      "role": "source-asset",
+      "bytes": 7400,
+      "sha256": "ebe7d2cd4c067ed574aa7568d16403157ef7dbe5fa705e178aaf6c3eb1a4dddc",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-cylinder-0.glb.import",
+      "role": "import-recipe",
+      "bytes": 1169,
+      "sha256": "d8c7bd725e75b4c040151ebca81d54dfc838766af704096a2c87645003fcc8fb",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-cylinder-1.glb",
+      "role": "source-asset",
+      "bytes": 7400,
+      "sha256": "f744175a69eb437de7213ff38acd248ec811031ff84c40dc57fb5796c4b0f4b6",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-cylinder-1.glb.import",
+      "role": "import-recipe",
+      "bytes": 1170,
+      "sha256": "008d2a167d233868d251dadb8e36ba4863f521cc5df56d2cbb353df2a770a558",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-cylinder-2.glb",
+      "role": "source-asset",
+      "bytes": 7388,
+      "sha256": "26f79bb4236b3089f581b14ec9777fc02924c7f8b2174666353c73836e90745c",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-cylinder-2.glb.import",
+      "role": "import-recipe",
+      "bytes": 1170,
+      "sha256": "0660591969956c3366e98cd567158dbc95381a914d3883180c058776b66bbee1",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-reef-0.glb",
+      "role": "source-asset",
+      "bytes": 7400,
+      "sha256": "b3e1aeaafadb3b2fa274b97836d10317e6b0ddef65d265b3905d8338ba93938f",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-reef-0.glb.import",
+      "role": "import-recipe",
+      "bytes": 1158,
+      "sha256": "ac5b674534e0cb5aaddb7fddd0a9c97b011b0d9e2be15b589f7754c2da36836e",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-reef-1.glb",
+      "role": "source-asset",
+      "bytes": 7400,
+      "sha256": "2c5dc8a11d5c6115f1faada335cfe9c5662d9f14f83a6c611f3fb07e85bded4f",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-reef-1.glb.import",
+      "role": "import-recipe",
+      "bytes": 1158,
+      "sha256": "620d68ee7a605960372fdcd6d69b3e5c0ebd9e78f6dc6a7c89d575dab9203914",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-reef-2.glb",
+      "role": "source-asset",
+      "bytes": 7388,
+      "sha256": "a0eddb63c2a4cc6620efc9e857524c2d8de8dd78df9ca88d0a1a7c7759712722",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-reef-2.glb.import",
+      "role": "import-recipe",
+      "bytes": 1158,
+      "sha256": "73ea28c8b8d662936dfcaca30245a2fdcfde8d2956db2f8ff5febd38b1fbfa19",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-station-0.glb",
+      "role": "source-asset",
+      "bytes": 31476,
+      "sha256": "bf50927b7518beaa37f9011600c29e07397345fe337632abf78e5ca6b1b24ea4",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-station-0.glb.import",
+      "role": "import-recipe",
+      "bytes": 1167,
+      "sha256": "a6c9c23bf70ec1630bcce4b4afe76db6d0a22121225fc902689e2c11bec08020",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-station-1.glb",
+      "role": "source-asset",
+      "bytes": 31468,
+      "sha256": "9a8a550810f8e3a9b713b2c8e203f2cd9cfe853974516683e9c6a602c8cf9dad",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-station-1.glb.import",
+      "role": "import-recipe",
+      "bytes": 1166,
+      "sha256": "c08deb5b0fb94f0a37d35463b73ceab95ba6a40f21a255db1b791fa3edd860e5",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-station-2.glb",
+      "role": "source-asset",
+      "bytes": 31464,
+      "sha256": "4118fc9c8f909209f2034fac68d6c6981a285df655e0931598bfaad5ce3f3048",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-station-2.glb.import",
+      "role": "import-recipe",
+      "bytes": 1167,
+      "sha256": "2f58427f0ae645cef4240d9f6de211d0aa60e864ee6f1c77534a72bd15c30776",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-station-3.glb",
+      "role": "source-asset",
+      "bytes": 31512,
+      "sha256": "77f0295cd32b5053981e1bac04bd2c238992bd82b3fa506ab7016c6f208ebb70",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-station-3.glb.import",
+      "role": "import-recipe",
+      "bytes": 1166,
+      "sha256": "f1805bfc36c16f701f339fd4317c967e567da0b54a6caaba0117f8ea6e8d9362",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-yard-0.glb",
+      "role": "source-asset",
+      "bytes": 7400,
+      "sha256": "b4994fcc04a84128280fd2372e1ccda7c6ae0d4bc644c6dd9fa10c9b416cc944",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-yard-0.glb.import",
+      "role": "import-recipe",
+      "bytes": 1158,
+      "sha256": "97310f7e570e530ef676c95dc3d5f9e3d8a9e35e14f5f4234326cf61ea565300",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-yard-1.glb",
+      "role": "source-asset",
+      "bytes": 7400,
+      "sha256": "40cefc7631ca1395d43d12ebc23761f01512a15a83620b394fe27006803f17a4",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-yard-1.glb.import",
+      "role": "import-recipe",
+      "bytes": 1158,
+      "sha256": "083420b7b2a0d1d0f317e2716fa0b6469f6a7d47d7f0ebd3a575465dad8d8688",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-yard-2.glb",
+      "role": "source-asset",
+      "bytes": 7392,
+      "sha256": "645bdfbdbee8f08b08b2e11457f868e4cb0729e9a0fa79326b584eef856dd58b",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/mark-yard-2.glb.import",
+      "role": "import-recipe",
+      "bytes": 1157,
+      "sha256": "8a8dfba9f16b16969666a2c1a175dc9e82dfc18f1db4118144672f211496e86d",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/nodes.json",
+      "role": "source-asset",
+      "bytes": 114710,
+      "sha256": "d67a2ac8f7bcb1b901bfb57e9d8f065b37815cad4353fbfbb3706e8cbb97ab7e",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/patrol-scenery.glb",
+      "role": "source-asset",
+      "bytes": 762708,
+      "sha256": "2b65e51a98061c164c858f1239f734de701b397d213b678f9dbb00d5b1e873ed",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/patrol-scenery.glb.import",
+      "role": "import-recipe",
+      "bytes": 1166,
+      "sha256": "da5c7bef0f970ae16d962d491ecc2fd69eed5824f72092192a0da73aa175e477",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/sky.glb",
+      "role": "source-asset",
+      "bytes": 532480,
+      "sha256": "7d8cf73c63d7fb333a98e077adb76a76bd5a48f9d2349427150287b637ac546b",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/sky.glb.import",
+      "role": "import-recipe",
+      "bytes": 1134,
+      "sha256": "08ac570651f489b7f1e078268b2214db3eda985e7c3b87191569ea193a6aab46",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/sky_0.png",
+      "role": "source-asset",
+      "bytes": 53300,
+      "sha256": "1d1ac8bb294e37927e9b00fed9b34266a199eb577c5fdcc37fa963d3315f3dd1",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/sky_0.png.import",
+      "role": "import-recipe",
+      "bytes": 995,
+      "sha256": "f5e3fe4b6f6972f2e9308e7a28fafb320512657b325599e6b91542a4c6749dfb",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/wing-skate.glb",
+      "role": "source-asset",
+      "bytes": 5611368,
+      "sha256": "bf3ee681435b25b32053579940555067283760e9e6bd514bf6708353d0370388",
+      "remote": []
+    },
+    {
+      "path": "godot/generated/wing-skate.glb.import",
+      "role": "import-recipe",
+      "bytes": 1155,
+      "sha256": "1595a76bb6b1308de092134e0205fe7b45e53b19228291645c4ac4da5075f8c6",
+      "remote": []
+    },
+    {
+      "path": "godot/impact.gdshader",
+      "role": "engine-entry",
+      "bytes": 787,
+      "sha256": "127bdded3db440f4e9175b81489fed5e0e125b3ed8cf30f43aa0568c6eeb3dd7",
+      "remote": [
+        {
+          "path": "docs/design-review/references/godot/impact.gdshader",
+          "match": "byte-equal",
+          "blob": "69b78829e1774b5c51f692b4407b0e5e0f6cd113"
+        }
+      ]
+    },
+    {
+      "path": "godot/impact.gdshader.uid",
+      "role": "engine-entry",
+      "bytes": 20,
+      "sha256": "1192aba0255dddbcd593120083ff1d1ced15af565b45b2ec82d73bea7d127ff2",
+      "remote": []
+    },
+    {
+      "path": "godot/panorama.gdshader",
+      "role": "engine-entry",
+      "bytes": 568,
+      "sha256": "4db58b0c197a6052676b16cd9ce095c94741dce74ae31c3d581390b57fbc2995",
+      "remote": [
+        {
+          "path": "docs/design-review/references/godot/panorama.gdshader",
+          "match": "byte-equal",
+          "blob": "dd295233ebf66ba420fc86984dc3ceec48f3cb40"
+        }
+      ]
+    },
+    {
+      "path": "godot/panorama.gdshader.uid",
+      "role": "engine-entry",
+      "bytes": 20,
+      "sha256": "c4719ed2cf2914320d61620be7abea39c0d0a658330339efead8c3e5c0f50dea",
+      "remote": []
+    },
+    {
+      "path": "godot/planet.gdshader",
+      "role": "engine-entry",
+      "bytes": 812,
+      "sha256": "148cb02fdbd39ea77fc4cfb15af47d5cc1b9a53ac1f743e4df9a342dc54f3ac2",
+      "remote": [
+        {
+          "path": "docs/design-review/references/godot/planet.gdshader",
+          "match": "byte-equal",
+          "blob": "420d2b518040119d0d64e90bc5dff09af967a982"
+        }
+      ]
+    },
+    {
+      "path": "godot/planet.gdshader.uid",
+      "role": "engine-entry",
+      "bytes": 20,
+      "sha256": "add85765d91f6197ceaade114f1853adbc45a7a098423acf92324b751132cb6e",
+      "remote": []
+    },
+    {
+      "path": "godot/project.godot",
+      "role": "engine-entry",
+      "bytes": 498,
+      "sha256": "d55f0419c591c0002c1d1ed4affff851d4da26c73f90fcd365bed91d5df31636",
+      "remote": [
+        {
+          "path": "docs/design-review/references/godot/project.godot",
+          "match": "byte-equal",
+          "blob": "6c24e5a875e31cce6ab5f4f6862228852e2965e0"
+        }
+      ]
+    },
+    {
+      "path": "godot/render_rig.gd",
+      "role": "engine-entry",
+      "bytes": 28666,
+      "sha256": "acbb62fec3dcf12a2ead771c6da99e21041a595653d7cf85092019f38783c425",
+      "remote": [
+        {
+          "path": "docs/design-review/references/godot/render_rig.gd",
+          "match": "byte-equal",
+          "blob": "831082220606200f2e52aa5f469f2a304959d086"
+        }
+      ]
+    },
+    {
+      "path": "godot/render_rig.gd.uid",
+      "role": "engine-entry",
+      "bytes": 20,
+      "sha256": "d6a4dc163f9b67d0f65b8594e32510ce5133cf31e04fec98750ae8412b0687a8",
+      "remote": []
+    },
+    {
+      "path": "node_modules/three/build/three.core.js",
+      "role": "installed-dependency",
+      "bytes": 1403455,
+      "sha256": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
+      "remote": []
+    },
+    {
+      "path": "node_modules/three/build/three.module.js",
+      "role": "installed-dependency",
+      "bytes": 603113,
+      "sha256": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
+      "remote": []
+    },
+    {
+      "path": "node_modules/three/examples/jsm/exporters/GLTFExporter.js",
+      "role": "installed-dependency",
+      "bytes": 86392,
+      "sha256": "e7c29444454eb321b39e4c8b3062944f4fd5299a0e7483e9cb8c0594cdec829f",
+      "remote": []
+    },
+    {
+      "path": "node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js",
+      "role": "installed-dependency",
+      "bytes": 6476,
+      "sha256": "c1b7c9bd2cddff2e3f3a0723f618a3d364a47450e3d25771d21faed88410bec8",
+      "remote": []
+    },
+    {
+      "path": "node_modules/three/examples/jsm/libs/fflate.module.js",
+      "role": "installed-dependency",
+      "bytes": 89384,
+      "sha256": "209a4412eb48ce609edb4391992a792ffcc3983d30ee7e2b0b89a8c470f3cd8a",
+      "remote": []
+    },
+    {
+      "path": "node_modules/three/examples/jsm/math/OBB.js",
+      "role": "installed-dependency",
+      "bytes": 13862,
+      "sha256": "3297db79bdf0a33525ef06fe7478fd921dcffb7699df1059e189bbdf2c0fae58",
+      "remote": []
+    },
+    {
+      "path": "node_modules/three/examples/jsm/modifiers/TessellateModifier.js",
+      "role": "installed-dependency",
+      "bytes": 7079,
+      "sha256": "2bd9ea4902f4134ca1989f7d55e7a50f0a15c2f559ac0add018f24a330f16566",
+      "remote": []
+    },
+    {
+      "path": "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+      "role": "installed-dependency",
+      "bytes": 35539,
+      "sha256": "fda7e946b8e0b5ab39b779206589e7a1079a22eb24efb89d7223e03fdfb1f751",
+      "remote": []
+    },
+    {
+      "path": "node_modules/three/package.json",
+      "role": "installed-dependency",
+      "bytes": 4635,
+      "sha256": "aa42494664dba4cf76d89c6975ee38321a402f09a048672e190bad6f13beec93",
+      "remote": []
+    },
+    {
+      "path": "package-lock.json",
+      "role": "dependency-lock",
+      "bytes": 14923,
+      "sha256": "dd0227fefe3b8c0c71aff299a9e59e761b12842905a725eda4268b3617fa40cb",
+      "remote": [
+        {
+          "path": "package-lock.json",
+          "match": "byte-equal",
+          "blob": "e22940a69febf804dc1ddbbaea8d8784d8f2883e"
+        }
+      ]
+    },
+    {
+      "path": "package.json",
+      "role": "dependency-lock",
+      "bytes": 402,
+      "sha256": "15a9309909c3d8426d602efa6a307c552f2c7e283d11d1853b12585a8d9a0700",
+      "remote": [
+        {
+          "path": "package.json",
+          "match": "byte-equal",
+          "blob": "ab663487db4337e230462b01b7aa7271af66af1f"
+        },
+        {
+          "path": "docs/design-review/references/package.json",
+          "match": "byte-equal",
+          "blob": "ab663487db4337e230462b01b7aa7271af66af1f"
+        }
+      ]
+    },
+    {
+      "path": "src/airframe.js",
+      "role": "worker-module",
+      "bytes": 22281,
+      "sha256": "f16afe579b71f43c39c134cf18cf57b5701fa4ea1819e78a5812c1b288e65ade",
+      "remote": [
+        {
+          "path": "src/airframe.js",
+          "match": "different",
+          "blob": "f74ddc2313f01a47a7172056732d9488b3ac27ef"
+        },
+        {
+          "path": "docs/design-review/references/src/airframe.js",
+          "match": "byte-equal",
+          "blob": "d6c8501d00b78ca92dbd50b26be13a0aea1fc60d"
+        }
+      ]
+    },
+    {
+      "path": "src/ambac.js",
+      "role": "worker-module",
+      "bytes": 15483,
+      "sha256": "f105f39a7b01ba2bc0bc5d955ac1caaf871d6892a412422606d8abd16ca1e721",
+      "remote": [
+        {
+          "path": "src/ambac.js",
+          "match": "different",
+          "blob": "d2c94073ea4bebefbfe31ce73068731ac576cd02"
+        },
+        {
+          "path": "docs/design-review/references/src/ambac.js",
+          "match": "byte-equal",
+          "blob": "a19728b75009d20d164fe16a2670a815cab53d6d"
+        }
+      ]
+    },
+    {
+      "path": "src/armWorkspace.js",
+      "role": "worker-module",
+      "bytes": 10123,
+      "sha256": "a67e0e23b8f21e5a665c7dc6792ca64d9e2f61fa60af8445928cbc59e3ed08b8",
+      "remote": [
+        {
+          "path": "src/armWorkspace.js",
+          "match": "different",
+          "blob": "8648bab07500a092ff7b98a9d81fe407082ef65e"
+        },
+        {
+          "path": "docs/design-review/references/src/armWorkspace.js",
+          "match": "byte-equal",
+          "blob": "700ddd18f9863fdfd9fc67410d02b19ec21a2dc1"
+        }
+      ]
+    },
+    {
+      "path": "src/armament.js",
+      "role": "worker-module",
+      "bytes": 20188,
+      "sha256": "8262ff6842ff1007555bce9026757cfb6ca1853cb2607cd601dbbf01c3765de2",
+      "remote": [
+        {
+          "path": "src/armament.js",
+          "match": "different",
+          "blob": "3e97a8dbb564709e7e4c5b5274e33b43840ae376"
+        },
+        {
+          "path": "docs/design-review/references/src/armament.js",
+          "match": "byte-equal",
+          "blob": "920ae06c4fe12f96a584c5891acc59c6c1ab3bda"
+        }
+      ]
+    },
+    {
+      "path": "src/armamentArt.js",
+      "role": "worker-module",
+      "bytes": 18716,
+      "sha256": "2cdfe04050b0a2734ecade84d915b26f3b4149faa07eeb28ab2ecbf9ab3b2bd8",
+      "remote": [
+        {
+          "path": "src/armamentArt.js",
+          "match": "different",
+          "blob": "fe47275758aa144dcf472562af2a82b48b3142e1"
+        },
+        {
+          "path": "docs/design-review/references/src/armamentArt.js",
+          "match": "byte-equal",
+          "blob": "b4336beee804ce7f384c7ddbdf98c3f33c7bd7c5"
+        }
+      ]
+    },
+    {
+      "path": "src/armamentDisplay.js",
+      "role": "worker-module",
+      "bytes": 5793,
+      "sha256": "e33df1d11c458944a6fefcb02f28ec4fdfdafee77d38f990f43ae6be37a3a05a",
+      "remote": [
+        {
+          "path": "src/armamentDisplay.js",
+          "match": "byte-equal",
+          "blob": "4bd2435f7b25366d8b4c561d3326f1a5f2ea1839"
+        }
+      ]
+    },
+    {
+      "path": "src/armamentLayout.js",
+      "role": "worker-module",
+      "bytes": 3366,
+      "sha256": "32cd2a0fff7f5931d7c7524ed7e9b37efffa699ff1113729ba9f4de38d077a0f",
+      "remote": [
+        {
+          "path": "src/armamentLayout.js",
+          "match": "different",
+          "blob": "74dc50ca08bf6068c7fa723050048727ce7e4871"
+        },
+        {
+          "path": "docs/design-review/references/src/armamentLayout.js",
+          "match": "byte-equal",
+          "blob": "4e95318afa4ceefef157f7dbf85b142110d77282"
+        }
+      ]
+    },
+    {
+      "path": "src/blenderMeshes.js",
+      "role": "worker-module",
+      "bytes": 4999,
+      "sha256": "ff885de58484d77f8f035603c2287f7c5878502a7cb518b6ebbb7e99fc68fd29",
+      "remote": [
+        {
+          "path": "src/blenderMeshes.js",
+          "match": "byte-equal",
+          "blob": "fe764304fbd4eaee6b29d2628569ec036d36dafb"
+        }
+      ]
+    },
+    {
+      "path": "src/cabinArt.js",
+      "role": "worker-module",
+      "bytes": 10776,
+      "sha256": "f33091cbba0a55e0781735418f413874969bc51ec00ab711fec066ef3210356b",
+      "remote": [
+        {
+          "path": "src/cabinArt.js",
+          "match": "same-text-LF",
+          "blob": "73f7f359acd54b937a2cae2ff07de4ae6c7fd107"
+        }
+      ]
+    },
+    {
+      "path": "src/cabinEnvelope.js",
+      "role": "worker-module",
+      "bytes": 3315,
+      "sha256": "6cc810a791aea5482a596ba8b2239421304b18545a03d564b61f3cd6a58fadf6",
+      "remote": [
+        {
+          "path": "src/cabinEnvelope.js",
+          "match": "same-text-LF",
+          "blob": "13f4e3db75c3e2d1f5f432c371b5cadb2b157193"
+        }
+      ]
+    },
+    {
+      "path": "src/cockpit.js",
+      "role": "worker-module",
+      "bytes": 16679,
+      "sha256": "98d5954207b57af8d504c6ea81e85118ea7d97abaa73346b21985d6d0b8901e5",
+      "remote": [
+        {
+          "path": "src/cockpit.js",
+          "match": "different",
+          "blob": "39a540f01ac434e23e0216ce5eca8c40a9c7616b"
+        },
+        {
+          "path": "docs/design-review/references/src/cockpit.js",
+          "match": "byte-equal",
+          "blob": "c90590962edcc3a2d1ce9ec90bdf367a26ff5868"
+        }
+      ]
+    },
+    {
+      "path": "src/cockpitFittings.json",
+      "role": "module-data",
+      "bytes": 665652,
+      "sha256": "4485f3e0f0e4be15f974e226ac7b6fa52384f0c59530661e477c544e79ac7bda",
+      "remote": [
+        {
+          "path": "src/cockpitFittings.json",
+          "match": "byte-equal",
+          "blob": "04b996b92d120761731604e9cc970b8e2c2abb93"
+        }
+      ]
+    },
+    {
+      "path": "src/convoyPatrol.js",
+      "role": "worker-module",
+      "bytes": 11494,
+      "sha256": "09cdd56291e4a849a8cdc7c78fd111c4d3408a52d8aca9ff14ae2a692dfc6ef2",
+      "remote": [
+        {
+          "path": "docs/design-review/references/src/convoyPatrol.js",
+          "match": "byte-equal",
+          "blob": "cc41f57dc55ebea03d3f24045c31e64dd8cb9722"
+        }
+      ]
+    },
+    {
+      "path": "src/encounter.js",
+      "role": "worker-module",
+      "bytes": 4069,
+      "sha256": "728da1519051821138a6948b515fdc37bd9c1a2bbd4d8d57fba9464b9f758050",
+      "remote": [
+        {
+          "path": "docs/design-review/references/src/encounter.js",
+          "match": "byte-equal",
+          "blob": "a1d66de20b55ab358331d7e43d3d745c9be7a26f"
+        }
+      ]
+    },
+    {
+      "path": "src/enemyArt.js",
+      "role": "worker-module",
+      "bytes": 13284,
+      "sha256": "095b68a8d5e12f45cd8423a09739f23b9c4a5d73429b6a7df011b87723d21aca",
+      "remote": [
+        {
+          "path": "src/enemyArt.js",
+          "match": "different",
+          "blob": "a297e97a1eda06a8b116a984bb85aea3f666da96"
+        },
+        {
+          "path": "docs/design-review/references/src/enemyArt.js",
+          "match": "byte-equal",
+          "blob": "17261a373ef26dc88cb5c581e5b7076e08fdc88b"
+        }
+      ]
+    },
+    {
+      "path": "src/enemyDrill.js",
+      "role": "worker-module",
+      "bytes": 11532,
+      "sha256": "272479909228158ee73a1f9c59cf094ef706af507a3aea2fad5840211a6f9d6d",
+      "remote": [
+        {
+          "path": "src/enemyDrill.js",
+          "match": "different",
+          "blob": "c76df2e486c1024a1be9ce542e299dfd3726d6d6"
+        },
+        {
+          "path": "docs/design-review/references/src/enemyDrill.js",
+          "match": "byte-equal",
+          "blob": "c666d0723c368a3076dc8e278f3a95dac28542d1"
+        }
+      ]
+    },
+    {
+      "path": "src/enemyMotion.js",
+      "role": "worker-module",
+      "bytes": 10445,
+      "sha256": "1d467f3d2217cf5f5d48cc85eddda0d719170140cdee2e27a76b31fb89f92f33",
+      "remote": [
+        {
+          "path": "src/enemyMotion.js",
+          "match": "different",
+          "blob": "3a3e9c0908a62a3f4814169754fd6b14f7742cf3"
+        },
+        {
+          "path": "docs/design-review/references/src/enemyMotion.js",
+          "match": "byte-equal",
+          "blob": "78c50ec36ff7f9c5115a64e1f2650ca47d5b7789"
+        }
+      ]
+    },
+    {
+      "path": "src/equipmentExchange.js",
+      "role": "worker-module",
+      "bytes": 2454,
+      "sha256": "17e887228f4b28f1fae6f41ae68ba0e5891f609b0a25ea5b36b622ee8c4ba369",
+      "remote": [
+        {
+          "path": "docs/design-review/references/src/equipmentExchange.js",
+          "match": "byte-equal",
+          "blob": "aad11e3e8ef227f53da371eb750ab631a3ab50dd"
+        }
+      ]
+    },
+    {
+      "path": "src/escortMission.js",
+      "role": "worker-module",
+      "bytes": 16034,
+      "sha256": "589c24962189de9a20751ab7160f551af01ed2769ce62353fd4d16aac30a3aef",
+      "remote": [
+        {
+          "path": "docs/design-review/references/src/escortMission.js",
+          "match": "byte-equal",
+          "blob": "7573fde2da929aa79cc3486e112d5a455fa88f07"
+        }
+      ]
+    },
+    {
+      "path": "src/escortTransport.js",
+      "role": "worker-module",
+      "bytes": 2896,
+      "sha256": "7c3dfb0ac72408d58d8ff91ec322a958db178236ac239bf0c5defb6e14a330e0",
+      "remote": [
+        {
+          "path": "docs/design-review/references/src/escortTransport.js",
+          "match": "byte-equal",
+          "blob": "726c999de7a348986f3ec38d99357563e28c03e6"
+        }
+      ]
+    },
+    {
+      "path": "src/exchangeCarrier.js",
+      "role": "worker-module",
+      "bytes": 2996,
+      "sha256": "6fd6ce3e257b7a919f00b0b0daf111b7dfeddeac6012c8f63092a299456476e1",
+      "remote": [
+        {
+          "path": "docs/design-review/references/src/exchangeCarrier.js",
+          "match": "byte-equal",
+          "blob": "4344f8268be83437f5d9a1abc26885093225667a"
+        }
+      ]
+    },
+    {
+      "path": "src/flight.js",
+      "role": "worker-module",
+      "bytes": 21726,
+      "sha256": "466ba5c95313edd6d1b4299b7d9ede0c902ad612572d681aeb5b5369c4a83722",
+      "remote": [
+        {
+          "path": "src/flight.js",
+          "match": "different",
+          "blob": "59ab1fe1a102d94e96af62bea43d9f3bf7e64a98"
+        },
+        {
+          "path": "docs/design-review/references/src/flight.js",
+          "match": "byte-equal",
+          "blob": "0a5b7dfb7d17ab2f7e98bb61c935495de0aec9f9"
+        }
+      ]
+    },
+    {
+      "path": "src/flightLesson.js",
+      "role": "worker-module",
+      "bytes": 3742,
+      "sha256": "c0d6672f1708e8d6cce4052fcdafe669fda8a80091ae81e970b3a6c36c977737",
+      "remote": [
+        {
+          "path": "docs/design-review/references/src/flightLesson.js",
+          "match": "byte-equal",
+          "blob": "dfa090dca1defe666dfe7004bac686b962d98219"
+        }
+      ]
+    },
+    {
+      "path": "src/flightMaps.js",
+      "role": "worker-module",
+      "bytes": 1520,
+      "sha256": "898c72a03bc3e39ae3dac40e2c3d068561646ba60387324813ce7d68f7313edf",
+      "remote": [
+        {
+          "path": "src/flightMaps.js",
+          "match": "byte-equal",
+          "blob": "0f5e6ed61952c70075e30b5c5c5b939b928bd7ef"
+        },
+        {
+          "path": "docs/design-review/references/src/flightMaps.js",
+          "match": "byte-equal",
+          "blob": "0f5e6ed61952c70075e30b5c5c5b939b928bd7ef"
+        }
+      ]
+    },
+    {
+      "path": "src/generated/enemyBlender.js",
+      "role": "worker-module",
+      "bytes": 2634977,
+      "sha256": "823c319bfe318172c5f1af6e417185a6e6ca1096567953a0dd3b311c68f0c509",
+      "remote": [
+        {
+          "path": "src/generated/enemyBlender.js",
+          "match": "byte-equal",
+          "blob": "226870321bc40a6716a144c9f9ebb37fad6345a6"
+        }
+      ]
+    },
+    {
+      "path": "src/generated/gullBlender.js",
+      "role": "worker-module",
+      "bytes": 2802159,
+      "sha256": "1db932fb2d2e352e57035fea027741435d234c11f80ccced0c9749adf82e7a6e",
+      "remote": [
+        {
+          "path": "src/generated/gullBlender.js",
+          "match": "byte-equal",
+          "blob": "446321f8a72360d32cc2ad3cc38586a93bf70f00"
+        }
+      ]
+    },
+    {
+      "path": "src/generated/gullCabinCuts.js",
+      "role": "worker-module",
+      "bytes": 224461,
+      "sha256": "2da91ba4bca3591a3079d01539f2070dcc6660b37b429b32cadacae2b33ea3ba",
+      "remote": [
+        {
+          "path": "src/generated/gullCabinCuts.js",
+          "match": "same-text-LF",
+          "blob": "1e14158ab0f1cd0220ef17d7038156eb0893c05e"
+        }
+      ]
+    },
+    {
+      "path": "src/generated/weaponBlender.js",
+      "role": "worker-module",
+      "bytes": 729848,
+      "sha256": "20ed14c3dfcbda1c0b3cf007722cb85719cfec0c72722a17c81d06f1742a1007",
+      "remote": [
+        {
+          "path": "src/generated/weaponBlender.js",
+          "match": "byte-equal",
+          "blob": "738b12659f1f6d150d6f9e606c892aba337dc3a0"
+        }
+      ]
+    },
+    {
+      "path": "src/gullArms.js",
+      "role": "worker-module",
+      "bytes": 373,
+      "sha256": "e353026613ba82ef6384ac9ad8f5c72158b066f1a1e818759bbf61a2d03c6db6",
+      "remote": [
+        {
+          "path": "src/gullArms.js",
+          "match": "same-text-LF",
+          "blob": "ad7212b2b3d5a395ded579dfdc6e32adac548541"
+        }
+      ]
+    },
+    {
+      "path": "src/gullBlenderRig.js",
+      "role": "worker-module",
+      "bytes": 10643,
+      "sha256": "aaf6a082582a4fb58b49e32b09a1121f05f3a6fd9418a55d4f3899013f58170c",
+      "remote": [
+        {
+          "path": "src/gullBlenderRig.js",
+          "match": "different",
+          "blob": "b096d416540647571dd75fe8b19ca2785113999f"
+        },
+        {
+          "path": "docs/design-review/references/src/gullBlenderRig.js",
+          "match": "byte-equal",
+          "blob": "fd570989f91b5f2f8467a9282e71ce7a85ff2108"
+        }
+      ]
+    },
+    {
+      "path": "src/gullFrame.js",
+      "role": "worker-module",
+      "bytes": 514,
+      "sha256": "9189c39d20775da9dc322c8952b185ac90c2802b35ed97dcb855fd8eefde6d17",
+      "remote": [
+        {
+          "path": "src/gullFrame.js",
+          "match": "byte-equal",
+          "blob": "3b456e413b7ddc0691bdfb8cd6d9aef94c8e28f7"
+        }
+      ]
+    },
+    {
+      "path": "src/gullJointFit.js",
+      "role": "worker-module",
+      "bytes": 1097,
+      "sha256": "312eec0e30ea6d66673617bdf57f9cdced4216faa9da0c44d2d8f8fab398369a",
+      "remote": [
+        {
+          "path": "src/gullJointFit.js",
+          "match": "same-text-LF",
+          "blob": "b243defff6d5c87bc78944149865a83c77cd178d"
+        }
+      ]
+    },
+    {
+      "path": "src/gullLegs.js",
+      "role": "worker-module",
+      "bytes": 643,
+      "sha256": "e56fd7d006f12aed1173396d314f0e9b323965f8ef992034393148f5138aab05",
+      "remote": [
+        {
+          "path": "src/gullLegs.js",
+          "match": "same-text-LF",
+          "blob": "d642b5baa66275b17c3c216de02a449a71c5476f"
+        }
+      ]
+    },
+    {
+      "path": "src/gullTorsoFit.js",
+      "role": "worker-module",
+      "bytes": 2599,
+      "sha256": "9cee8d040dafb68a8ccbfb23d81957af89919215429449e1d23df68fa0b969d5",
+      "remote": [
+        {
+          "path": "src/gullTorsoFit.js",
+          "match": "same-text-LF",
+          "blob": "00f2f5c52554ac2ee1fe446f0633d7f27129929a"
+        },
+        {
+          "path": "docs/design-review/references/src/gullTorsoFit.js",
+          "match": "byte-equal",
+          "blob": "dab388f650e35153b5fb32d1dd2875773fd963cd"
+        }
+      ]
+    },
+    {
+      "path": "src/industrialChassis.js",
+      "role": "worker-module",
+      "bytes": 1304,
+      "sha256": "dd5699c30a53f530a680b2b9ee93bf9534382cc01d523be278c4a1ff93fe1d8f",
+      "remote": [
+        {
+          "path": "src/industrialChassis.js",
+          "match": "same-text-LF",
+          "blob": "e114c4793773d0219892c731eb8acd41f5599308"
+        }
+      ]
+    },
+    {
+      "path": "src/instrumentArt.js",
+      "role": "worker-module",
+      "bytes": 17505,
+      "sha256": "80e28b171a392c373bfca8ad8e4500ddb59251acb5ae71f83a904e5a577fd8cd",
+      "remote": [
+        {
+          "path": "src/instrumentArt.js",
+          "match": "byte-equal",
+          "blob": "ea8de79bc83820838ba4e69c58b99c74e08e5cd8"
+        },
+        {
+          "path": "docs/design-review/references/src/instrumentArt.js",
+          "match": "byte-equal",
+          "blob": "ea8de79bc83820838ba4e69c58b99c74e08e5cd8"
+        }
+      ]
+    },
+    {
+      "path": "src/instruments.js",
+      "role": "worker-module",
+      "bytes": 8210,
+      "sha256": "3a83fd757b81c4da00417592bc69a18637975c6599917436e4699c76f591c45c",
+      "remote": [
+        {
+          "path": "src/instruments.js",
+          "match": "same-text-LF",
+          "blob": "a3cca639b89b94c3cf0dcf8e5a0cfe26429060bf"
+        }
+      ]
+    },
+    {
+      "path": "src/linearSeat.js",
+      "role": "worker-module",
+      "bytes": 21123,
+      "sha256": "bd9319d6be084c02f79a07f5ef8a746de5d6997350d147f25c117d5eb6102519",
+      "remote": [
+        {
+          "path": "src/linearSeat.js",
+          "match": "byte-equal",
+          "blob": "f924c08b156e7fa2b36c1e0fb967f0552865a053"
+        },
+        {
+          "path": "docs/design-review/references/src/linearSeat.js",
+          "match": "byte-equal",
+          "blob": "f924c08b156e7fa2b36c1e0fb967f0552865a053"
+        }
+      ]
+    },
+    {
+      "path": "src/mapBastion.js",
+      "role": "worker-module",
+      "bytes": 13420,
+      "sha256": "691650f0b690d440953914208b6ebde67b0d8f813a56efd4aca7ac5e57e921aa",
+      "remote": [
+        {
+          "path": "src/mapBastion.js",
+          "match": "byte-equal",
+          "blob": "048e16ff637438f791ca0daeef0097395bbf87e4"
+        },
+        {
+          "path": "docs/design-review/references/src/mapBastion.js",
+          "match": "byte-equal",
+          "blob": "048e16ff637438f791ca0daeef0097395bbf87e4"
+        }
+      ]
+    },
+    {
+      "path": "src/mapContact.js",
+      "role": "worker-module",
+      "bytes": 6395,
+      "sha256": "257ebc0778b29cfae448da43b6b5e23573cffc4e7b7f1b4916968b1eb89a9381",
+      "remote": [
+        {
+          "path": "src/mapContact.js",
+          "match": "byte-equal",
+          "blob": "546614574c9c7c4870777793632a7db1d112bed9"
+        },
+        {
+          "path": "docs/design-review/references/src/mapContact.js",
+          "match": "byte-equal",
+          "blob": "546614574c9c7c4870777793632a7db1d112bed9"
+        }
+      ]
+    },
+    {
+      "path": "src/mapCylinder.js",
+      "role": "worker-module",
+      "bytes": 13021,
+      "sha256": "c1102a5f63a0b4d813593decba8c184bade7827c2798d8af469f0ae2146d00e6",
+      "remote": [
+        {
+          "path": "src/mapCylinder.js",
+          "match": "byte-equal",
+          "blob": "a6979cf1f00286b8daacb9f9c195fd8e4721fd7a"
+        },
+        {
+          "path": "docs/design-review/references/src/mapCylinder.js",
+          "match": "byte-equal",
+          "blob": "a6979cf1f00286b8daacb9f9c195fd8e4721fd7a"
+        }
+      ]
+    },
+    {
+      "path": "src/mapReef.js",
+      "role": "worker-module",
+      "bytes": 12625,
+      "sha256": "153dd2c8fd48077280790f02b4c271c73ea3e3bfcd3395a554417569c8447dab",
+      "remote": [
+        {
+          "path": "src/mapReef.js",
+          "match": "same-text-LF",
+          "blob": "8dade8a80e1903dac7f62d6f5817d00da5d1f429"
+        },
+        {
+          "path": "docs/design-review/references/src/mapReef.js",
+          "match": "byte-equal",
+          "blob": "e54ea77aeaff9adcc93f536f33897df4403dbb2c"
+        }
+      ]
+    },
+    {
+      "path": "src/mapYard.js",
+      "role": "worker-module",
+      "bytes": 5649,
+      "sha256": "337f58c46f3646153bb06fd4dbf84b76ed846a9d0aa0e5d0de556e2503a0fdcb",
+      "remote": [
+        {
+          "path": "src/mapYard.js",
+          "match": "byte-equal",
+          "blob": "30cb1b40ea9050c332172c1fd3f5d5f262c91131"
+        },
+        {
+          "path": "docs/design-review/references/src/mapYard.js",
+          "match": "byte-equal",
+          "blob": "30cb1b40ea9050c332172c1fd3f5d5f262c91131"
+        }
+      ]
+    },
+    {
+      "path": "src/mechanicalHand.js",
+      "role": "worker-module",
+      "bytes": 3559,
+      "sha256": "34a67c2534ec91c6ca1f6fc59c64373f178dba05144eedd066b6c602b326b8ae",
+      "remote": [
+        {
+          "path": "src/mechanicalHand.js",
+          "match": "same-text-LF",
+          "blob": "001e1ee42e5ec772b8b0eaf366c94003e0959c7a"
+        }
+      ]
+    },
+    {
+      "path": "src/navigationCourse.js",
+      "role": "worker-module",
+      "bytes": 2293,
+      "sha256": "50f1895de5f3662bdaeac7f7b5db9adb8c8a5d4e6cdf8827dcebc6cd89ea25bb",
+      "remote": [
+        {
+          "path": "src/navigationCourse.js",
+          "match": "byte-equal",
+          "blob": "ff45087f9fab39d544800f1aa128184b3f31995d"
+        },
+        {
+          "path": "docs/design-review/references/src/navigationCourse.js",
+          "match": "byte-equal",
+          "blob": "ff45087f9fab39d544800f1aa128184b3f31995d"
+        }
+      ]
+    },
+    {
+      "path": "src/nozzles.js",
+      "role": "worker-module",
+      "bytes": 7079,
+      "sha256": "7a829fc913ee8bd9679cfa6cfc9b3a3269a4b354398bed810346dbf84de2664a",
+      "remote": [
+        {
+          "path": "src/nozzles.js",
+          "match": "different",
+          "blob": "118301e891eb78fbb65fd94e0ac0f9bdb402684e"
+        },
+        {
+          "path": "docs/design-review/references/src/nozzles.js",
+          "match": "byte-equal",
+          "blob": "72723db03a08f102515835a31f19c3cf52190a76"
+        }
+      ]
+    },
+    {
+      "path": "src/opticalLock.js",
+      "role": "worker-module",
+      "bytes": 2884,
+      "sha256": "d03b6748b93f037f4b3793bc463cc4a34ecbdee1749562c81f6f0a868f1bb51e",
+      "remote": [
+        {
+          "path": "docs/design-review/references/src/opticalLock.js",
+          "match": "byte-equal",
+          "blob": "be841c4502b32468c4c7781e932fc1cd0562e18e"
+        }
+      ]
+    },
+    {
+      "path": "src/opticalMonitors.js",
+      "role": "worker-module",
+      "bytes": 4422,
+      "sha256": "18bbddb692b6a32c1ad9d4ec458626930ce3f332c3986be1142475941f9f9cd6",
+      "remote": [
+        {
+          "path": "src/opticalMonitors.js",
+          "match": "different",
+          "blob": "4f38277f4808e75369ea74c873b93f737293d916"
+        }
+      ]
+    },
+    {
+      "path": "src/panelAttention.js",
+      "role": "worker-module",
+      "bytes": 3228,
+      "sha256": "1e655e96a12b3c400f3e298ccf90bea45149577486efca3e41844d12e9f4fa73",
+      "remote": [
+        {
+          "path": "src/panelAttention.js",
+          "match": "byte-equal",
+          "blob": "ebb9c37c6ed6beb30a3ab30a861455a34d430194"
+        },
+        {
+          "path": "docs/design-review/references/src/panelAttention.js",
+          "match": "byte-equal",
+          "blob": "ebb9c37c6ed6beb30a3ab30a861455a34d430194"
+        }
+      ]
+    },
+    {
+      "path": "src/panoramaDisplay.js",
+      "role": "worker-module",
+      "bytes": 3266,
+      "sha256": "3f45edd159efb297d1433ff1ac473920ca9070bd9e5a1c2eff959db5db464704",
+      "remote": [
+        {
+          "path": "src/panoramaDisplay.js",
+          "match": "different",
+          "blob": "2bf1e096a0525fdccebed8f2c70526be6d4c28ca"
+        }
+      ]
+    },
+    {
+      "path": "src/patrolScenery.js",
+      "role": "worker-module",
+      "bytes": 3169,
+      "sha256": "02627afd49e4c07239b2623f6c636f92521ded6cb724e50b86507909716c56f1",
+      "remote": [
+        {
+          "path": "docs/design-review/references/src/patrolScenery.js",
+          "match": "byte-equal",
+          "blob": "9290315371bcafbe969d502193e1ec11c945342b"
+        }
+      ]
+    },
+    {
+      "path": "src/pilot.js",
+      "role": "worker-module",
+      "bytes": 20977,
+      "sha256": "557fc621192d0a2ce01f6effe28570f095099f4d3ed05efb1f0972c30feda33c",
+      "remote": [
+        {
+          "path": "src/pilot.js",
+          "match": "different",
+          "blob": "9b06f4089ddbb1cb9484bffc6c7a59ad333c8cf8"
+        },
+        {
+          "path": "docs/design-review/references/src/pilot.js",
+          "match": "byte-equal",
+          "blob": "78248d4b7025c6b1beacdd8e8fcd2799a960c5f1"
+        }
+      ]
+    },
+    {
+      "path": "src/range.js",
+      "role": "worker-module",
+      "bytes": 24203,
+      "sha256": "768b4b49c85f26df8b74288fc862266452295274bccccc2851186399bd7674b7",
+      "remote": [
+        {
+          "path": "src/range.js",
+          "match": "different",
+          "blob": "06b5c5438306be108a23d7bbffdd9f6ff56c7ab2"
+        },
+        {
+          "path": "docs/design-review/references/src/range.js",
+          "match": "byte-equal",
+          "blob": "7827c31ab252a0a236cdaca5d53475d719aef879"
+        }
+      ]
+    },
+    {
+      "path": "src/retroCabin.js",
+      "role": "worker-module",
+      "bytes": 24246,
+      "sha256": "4a29c9cd4bbaf036dca84c2c620c664bfd74692222a958f108b685539159193a",
+      "remote": [
+        {
+          "path": "src/retroCabin.js",
+          "match": "byte-equal",
+          "blob": "c9369e17344b2533bacfa40958d77fd30f86972c"
+        },
+        {
+          "path": "docs/design-review/references/src/retroCabin.js",
+          "match": "byte-equal",
+          "blob": "c9369e17344b2533bacfa40958d77fd30f86972c"
+        }
+      ]
+    },
+    {
+      "path": "src/retroInstruments.js",
+      "role": "worker-module",
+      "bytes": 13818,
+      "sha256": "05d090228fe1800c2820966a601e9af83d16525a4dc20c4e79f7aa22b3b14f59",
+      "remote": [
+        {
+          "path": "src/retroInstruments.js",
+          "match": "byte-equal",
+          "blob": "514891a21371326ca40d80918f1213facf11849f"
+        }
+      ]
+    },
+    {
+      "path": "src/rifleCharger.js",
+      "role": "worker-module",
+      "bytes": 3756,
+      "sha256": "c11c31bfec1db1a206e95351a8ae496838cdc8de994b7eeae4d4732f940e9dfc",
+      "remote": [
+        {
+          "path": "docs/design-review/references/src/rifleCharger.js",
+          "match": "byte-equal",
+          "blob": "3cec29570bf6de610daefba81608ea0a2309618f"
+        }
+      ]
+    },
+    {
+      "path": "src/sortieSystems.js",
+      "role": "worker-module",
+      "bytes": 3507,
+      "sha256": "84d6f2b290244964563c7487e4773de5b508bc5d5f33f53df82720782a0c8085",
+      "remote": [
+        {
+          "path": "docs/design-review/references/src/sortieSystems.js",
+          "match": "byte-equal",
+          "blob": "6a0328a17355831ef3ffbc2b772079448843fd73"
+        }
+      ]
+    },
+    {
+      "path": "src/station.js",
+      "role": "worker-module",
+      "bytes": 8079,
+      "sha256": "2dc6f2faf6984d5c61d7bf9c26748e293b3f7c2dcfe46330ea8bb6eccc1e6086",
+      "remote": [
+        {
+          "path": "src/station.js",
+          "match": "byte-equal",
+          "blob": "1b11ce0ad021f6ec5feae9d6f4f96d127ebb7b4d"
+        },
+        {
+          "path": "docs/design-review/references/src/station.js",
+          "match": "byte-equal",
+          "blob": "1b11ce0ad021f6ec5feae9d6f4f96d127ebb7b4d"
+        }
+      ]
+    },
+    {
+      "path": "src/weaponModels.js",
+      "role": "worker-module",
+      "bytes": 3597,
+      "sha256": "39cf480c74e16e760f6bd8ad3d355623972233b1cc7c895f76d5e34a3294f59c",
+      "remote": [
+        {
+          "path": "src/weaponModels.js",
+          "match": "different",
+          "blob": "557c890e01b53bc2fb38106e3a2e74b4fc06116a"
+        }
+      ]
+    },
+    {
+      "path": "tools/godot-flight.mjs",
+      "role": "worker-module",
+      "bytes": 23276,
+      "sha256": "45579416c9a83b34bba8603e80f4bc342e112826f5dedb8c6faded7f33124460",
+      "remote": [
+        {
+          "path": "docs/design-review/references/tools/godot-flight.mjs",
+          "match": "byte-equal",
+          "blob": "81dd29fb46693c53c68edc1f574702c86131e2b0"
+        }
+      ]
+    },
+    {
+      "path": "tools/godot-models.mjs",
+      "role": "worker-module",
+      "bytes": 7970,
+      "sha256": "98fe5e4158ce0bbfff333d03c83858089691e031ce15f9a25f6470db6c027fab",
+      "remote": [
+        {
+          "path": "docs/design-review/references/tools/godot-models.mjs",
+          "match": "byte-equal",
+          "blob": "badb18d7a3f9028b9acefe0d63f088a159a899ab"
+        }
+      ]
+    }
+  ]
+}

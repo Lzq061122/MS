@@ -1,0 +1,1565 @@
+{
+  "melee": [
+    {
+      "side": -4,
+      "v": [
+        -3.015480392292861,
+        0.160765912887401,
+        -12.081950992505368
+      ],
+      "travelDuringSwing": 14.529216604977869,
+      "message": "军刀挥空 · 刀身最近距对手机体中心 8.0 m · 对手在刀身右边",
+      "enemy": {
+        "chest": 0,
+        "wrist": 0,
+        "drive": 0
+      }
+    },
+    {
+      "side": 0.3,
+      "v": [
+        1.7597842360219487,
+        0.24342758355766955,
+        -15.239391019016235
+      ],
+      "travelDuringSwing": 15.971495812033877,
+      "message": "光束军刀触及折肩外壳 · 无部件降级",
+      "enemy": {
+        "chest": 0,
+        "wrist": 0,
+        "drive": 0
+      }
+    },
+    {
+      "side": 1,
+      "v": [
+        2.633963594806931,
+        0.24411266295943834,
+        -14.86251823482414
+      ],
+      "travelDuringSwing": 15.506813093347246,
+      "message": "光束军刀触及折肩胸板 · 1 格剩余",
+      "enemy": {
+        "chest": 1,
+        "wrist": 0,
+        "drive": 0
+      }
+    }
+  ],
+  "funnel": [
+    {
+      "name": "original",
+      "origin": [
+        -26,
+        3,
+        -22
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -33.65849186099091,
+            6.293865263844331,
+            -34.984625199268244
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -25.61269352529804,
+            10.229552108987809,
+            -38.97718529609032
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 8.537736462515939e-7
+        },
+        {
+          "id": 3,
+          "position": [
+            -17.648829224265665,
+            6.281240275883619,
+            -34.97164545376226
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        }
+      ],
+      "fired": true,
+      "hits": 2,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.5916666666666666,
+      "recall": 1.5916666666666666
+    },
+    {
+      "name": "original",
+      "origin": [
+        -42,
+        3,
+        -34
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -49.673133852036784,
+            6.298685261859385,
+            -46.91534409373842
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 8.537736462515939e-7
+        },
+        {
+          "id": 2,
+          "position": [
+            -41.64714768209126,
+            10.263163778657376,
+            -50.90273204972608
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -33.6800916567926,
+            6.29475137863347,
+            -46.881673065022156
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        }
+      ],
+      "fired": true,
+      "hits": 3,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.5916666666666666,
+      "recall": 1.5916666666666666
+    },
+    {
+      "name": "original",
+      "origin": [
+        -26,
+        0,
+        -22
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -33.687213137766854,
+            3.3219695251380137,
+            -34.958515177497816
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -25.64798093232519,
+            7.276020422112545,
+            -38.94417626516018
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -17.705072851913176,
+            3.332445118987677,
+            -34.924374561264486
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0.0000012074182697257333
+        }
+      ],
+      "fired": true,
+      "hits": 2,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.5916666666666666,
+      "recall": 1.5916666666666666
+    },
+    {
+      "name": "original",
+      "origin": [
+        -42,
+        0,
+        -34
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -49.696383597632554,
+            3.317251554231969,
+            -46.89807101318988
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -41.67489498214035,
+            7.289441118265441,
+            -50.88273298323476
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -33.71688794064371,
+            3.320632380771258,
+            -46.857650342293056
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        }
+      ],
+      "fired": true,
+      "hits": 2,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.5916666666666666,
+      "recall": 1.5916666666666666
+    },
+    {
+      "name": "original",
+      "origin": [
+        -26,
+        -2,
+        -22
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -33.70736604502341,
+            1.3378555346380796,
+            -34.9413485472433
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -25.675129473650312,
+            5.302676416717314,
+            -38.92210831447618
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -17.744754566125355,
+            1.3562216124210051,
+            -34.8942790553787
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        }
+      ],
+      "fired": true,
+      "hits": 2,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.5916666666666666,
+      "recall": 1.5916666666666666
+    },
+    {
+      "name": "original",
+      "origin": [
+        -42,
+        -2,
+        -34
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -49.71231343908005,
+            1.3280748049514137,
+            -46.88675534527657
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -41.69455107775207,
+            5.304812454852407,
+            -50.86957258698527
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0.0000014787793334710982
+        },
+        {
+          "id": 3,
+          "position": [
+            -33.74202353688839,
+            1.3343048967340772,
+            -46.84217298298032
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        }
+      ],
+      "fired": true,
+      "hits": 3,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.5916666666666666,
+      "recall": 1.5916666666666666
+    },
+    {
+      "name": "left",
+      "origin": [
+        -26,
+        3,
+        -22
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -29.67565470119617,
+            5.3033578328712245,
+            -25.077428284113918
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -33.667357118176085,
+            6.294228952830604,
+            -25.07745336202762
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0.0000012074182697257333
+        },
+        {
+          "id": 3,
+          "position": [
+            -37.660803903715454,
+            7.286661842417057,
+            -25.07740790120317
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0.0000012074182697257333
+        }
+      ],
+      "fired": true,
+      "hits": 0,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.175,
+      "recall": 1.25
+    },
+    {
+      "name": "left",
+      "origin": [
+        -42,
+        3,
+        -34
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -45.669430577092356,
+            5.304843571713176,
+            -36.968137165459574
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -49.66290533768698,
+            6.298397679235057,
+            -36.97661195885728
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 8.537736462515939e-7
+        },
+        {
+          "id": 3,
+          "position": [
+            -53.65753170397359,
+            7.292705021791386,
+            -36.9838685637291
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        }
+      ],
+      "fired": true,
+      "hits": 1,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.175,
+      "recall": 1.3166666666666667
+    },
+    {
+      "name": "left",
+      "origin": [
+        -26,
+        0,
+        -22
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -29.699873962225045,
+            2.3328812022319965,
+            -25.04832652947795
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -33.68866748502895,
+            3.3219039908698793,
+            -25.051680485535076
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -37.67973973940843,
+            4.312576864642567,
+            -25.054314417766715
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        }
+      ],
+      "fired": true,
+      "hits": 0,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.175,
+      "recall": 1.2
+    },
+    {
+      "name": "left",
+      "origin": [
+        -42,
+        0,
+        -34
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -45.6916111917757,
+            2.324794577362403,
+            -36.94875731974944
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -49.682827148478275,
+            3.317670199947118,
+            -36.958671884576894
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -53.67554850336958,
+            4.3112489884488605,
+            -36.96719328841331
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        }
+      ],
+      "fired": true,
+      "hits": 2,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.175,
+      "recall": 1.2833333333333332
+    },
+    {
+      "name": "left",
+      "origin": [
+        -26,
+        -2,
+        -22
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -29.717094979000453,
+            0.349787293019875,
+            -25.028889194110786
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -33.703933235240726,
+            1.3382072238029175,
+            -25.034370501506277
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -37.6933594160225,
+            2.3281629538830084,
+            -25.038750674291062
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        }
+      ],
+      "fired": true,
+      "hits": 2,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.175,
+      "recall": 1.175
+    },
+    {
+      "name": "left",
+      "origin": [
+        -42,
+        -2,
+        -34
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -45.70688802453217,
+            0.3364693269118378,
+            -36.93600977663633
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -49.69662686817641,
+            1.3291762110214322,
+            -36.946813988809
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -53.688078296185694,
+            2.322492410755076,
+            -36.95613107596205
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 8.537736462515939e-7
+        }
+      ],
+      "fired": true,
+      "hits": 1,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.175,
+      "recall": 1.2666666666666666
+    },
+    {
+      "name": "right",
+      "origin": [
+        -26,
+        3,
+        -22
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -21.681265548861084,
+            5.301881686586476,
+            -25.102453812823995
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -17.677095080490645,
+            6.283384144164611,
+            -25.13655338367849
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -13.67709324911579,
+            7.2550417083602134,
+            -25.18413566746126
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0.0000012074182697257333
+        }
+      ],
+      "fired": true,
+      "hits": 3,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.05,
+      "recall": 1.225
+    },
+    {
+      "name": "right",
+      "origin": [
+        -42,
+        3,
+        -34
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -37.6695435761161,
+            5.304220506938735,
+            -36.96166696107678
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -33.659888087514226,
+            6.293922540842635,
+            -36.96602333490219
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -29.647971696889414,
+            7.2801500458903226,
+            -36.97148662773329
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 8.537736462515939e-7
+        }
+      ],
+      "fired": true,
+      "hits": 2,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.05,
+      "recall": 1.3666666666666667
+    },
+    {
+      "name": "right",
+      "origin": [
+        -26,
+        0,
+        -22
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -21.71136599949069,
+            2.3403434019261655,
+            -25.06385741395181
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 8.537736462515939e-7
+        },
+        {
+          "id": 2,
+          "position": [
+            -17.709127649535166,
+            3.3321073225240982,
+            -25.091208491173976
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -13.70945547026955,
+            4.31903415010883,
+            -25.130468670987884
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0.0000017075472925031877
+        }
+      ],
+      "fired": true,
+      "hits": 3,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.05,
+      "recall": 1.125
+    },
+    {
+      "name": "right",
+      "origin": [
+        -42,
+        0,
+        -34
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -37.69686316512628,
+            2.327931142957637,
+            -36.93843530538911
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -33.690078741025694,
+            3.321840400710563,
+            -36.940095438341174
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0.0000012074182697257333
+        },
+        {
+          "id": 3,
+          "position": [
+            -29.681512538400472,
+            4.313763294660029,
+            -36.94221316301039
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        }
+      ],
+      "fired": true,
+      "hits": 1,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.05,
+      "recall": 1.3
+    },
+    {
+      "name": "right",
+      "origin": [
+        -26,
+        -2,
+        -22
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -21.733057507183023,
+            0.36126851325343035,
+            -25.038049358228637
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -17.733281283156078,
+            1.3583947759711283,
+            -25.060293427859374
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -13.736045313015916,
+            2.353563303791873,
+            -25.092422401138503
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0.0000012074182697257333
+        }
+      ],
+      "fired": true,
+      "hits": 3,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.05,
+      "recall": 1.0666666666666667
+    },
+    {
+      "name": "right",
+      "origin": [
+        -42,
+        -2,
+        -34
+      ],
+      "mark": [
+        0.8496186430731966,
+        4.878196545648183,
+        -32.04264105379523
+      ],
+      "unit": [
+        {
+          "id": 1,
+          "position": [
+            -37.7156949350072,
+            0.34132140139562506,
+            -36.92324507983162
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 2,
+          "position": [
+            -33.7111633326241,
+            1.3374665049536336,
+            -36.92311876422135
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": true,
+          "energy": 0.9549999999999716,
+          "error": 0
+        },
+        {
+          "id": 3,
+          "position": [
+            -29.705402991335284,
+            2.3324205358742396,
+            -36.92299236001426
+          ],
+          "linked": true,
+          "ready": true,
+          "ownClear": false,
+          "energy": 0.9549999999999716,
+          "error": 0
+        }
+      ],
+      "fired": true,
+      "hits": 1,
+      "postVolleyEnergy": 91,
+      "unitEnergy": [
+        0.7549999999999717,
+        0.7549999999999717,
+        0.7549999999999717
+      ],
+      "deployed": 1.05,
+      "recall": 1.2583333333333333
+    }
+  ],
+  "leftHand": [
+    {
+      "t": 0,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 0.1,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 0.2,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 0.3,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 0.4,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 0.5,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 0.6,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 0.7,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 0.8,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 0.9,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 1,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 1.1,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 100
+    },
+    {
+      "t": 1.2,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0.2625,
+      "energy": 100
+    },
+    {
+      "t": 1.3,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0.7124999999999998,
+      "energy": 100
+    },
+    {
+      "t": 1.4,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": true,
+      "closure": 1,
+      "energy": 100
+    },
+    {
+      "t": 1.5,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": true,
+      "closure": 1,
+      "energy": 100
+    },
+    {
+      "t": 1.6,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": true,
+      "closure": 1,
+      "energy": 100
+    },
+    {
+      "t": 1.7,
+      "shield": true,
+      "request": true,
+      "active": false,
+      "support": false,
+      "closure": 0.8125000000000001,
+      "energy": 99.75000000000001
+    },
+    {
+      "t": 1.8,
+      "shield": true,
+      "request": true,
+      "active": false,
+      "support": false,
+      "closure": 0.3625000000000004,
+      "energy": 99.15000000000005
+    },
+    {
+      "t": 1.9,
+      "shield": true,
+      "request": true,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 98.55000000000008
+    },
+    {
+      "t": 2,
+      "shield": true,
+      "request": true,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 97.95000000000012
+    },
+    {
+      "t": 2.1,
+      "shield": true,
+      "request": true,
+      "active": true,
+      "support": false,
+      "closure": 0,
+      "energy": 97.35000000000015
+    },
+    {
+      "t": 2.2,
+      "shield": true,
+      "request": true,
+      "active": true,
+      "support": false,
+      "closure": 0,
+      "energy": 96.75000000000018
+    },
+    {
+      "t": 2.3,
+      "shield": true,
+      "request": true,
+      "active": true,
+      "support": false,
+      "closure": 0,
+      "energy": 96.15000000000022
+    },
+    {
+      "t": 2.4,
+      "shield": true,
+      "request": true,
+      "active": true,
+      "support": false,
+      "closure": 0,
+      "energy": 95.55000000000025
+    },
+    {
+      "t": 2.5,
+      "shield": true,
+      "request": true,
+      "active": true,
+      "support": false,
+      "closure": 0,
+      "energy": 94.95000000000029
+    },
+    {
+      "t": 2.6,
+      "shield": true,
+      "request": true,
+      "active": true,
+      "support": false,
+      "closure": 0,
+      "energy": 94.35000000000032
+    },
+    {
+      "t": 2.7,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 94.14583333333368
+    },
+    {
+      "t": 2.8,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 94.4958333333337
+    },
+    {
+      "t": 2.9,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 94.84583333333373
+    },
+    {
+      "t": 3,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 95.19583333333375
+    },
+    {
+      "t": 3.1,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 95.54583333333377
+    },
+    {
+      "t": 3.2,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 95.8958333333338
+    },
+    {
+      "t": 3.3,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 96.24583333333382
+    },
+    {
+      "t": 3.4,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 96.59583333333384
+    },
+    {
+      "t": 3.5,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 96.94583333333387
+    },
+    {
+      "t": 3.6,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 97.29583333333389
+    },
+    {
+      "t": 3.6999999999999997,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 97.64583333333391
+    },
+    {
+      "t": 3.8,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0,
+      "energy": 97.99583333333393
+    },
+    {
+      "t": 3.9,
+      "shield": false,
+      "request": false,
+      "active": false,
+      "support": false,
+      "closure": 0.3,
+      "energy": 98.34583333333396
+    }
+  ]
+}

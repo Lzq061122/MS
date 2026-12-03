@@ -1,7 +1,3 @@
 # 当前状态 · 2026-12-04
 
-**R06 — PENDING，待本地 Agent 执行。** [新派单](inbox/R06.md) · [R05 外部反馈](feedback/R05.md)。
-
-R05 报告及五组主要图片已由外部直接读取。B 结构改型为优先可逆原型方向，A 为回退，C 暂缓，整机及最终美术方案仍待确认；R05 保持 REVIEW。R01–R04 已同步，八条驾驶舱方向可做原型。问题11（P0）及单敌限制继续登记；R06 重点战斗规则和武装，R07 专项 AI，之后进入实际改版。
-
-当前公开 main 与本机运行版不同，完整开发基线仍待可公开范围内同步；不得覆盖本地成果。见[交接](HANDOVER.md)。
+R06 IN_PROGRESS。Godot 实机和隔离取证完成，正在按固定提交核对公开资料。见[执行报告](outbox/R06.md)和[主报告](../design-review/COMBAT_SYSTEM_REVIEW.md)。R05 继续 REVIEW。R07 由外部审查方派单。公开 main 与实际开发树不同，[运行清单](../design-review/combat-evidence/runtime-inputs.json)记录差异。

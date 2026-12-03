@@ -1,0 +1,36 @@
+✔ rifle uses its real outlet, has six pulses per E-pack, and refills away from its page (436.626ms)
+✔ the same two modules pass the right shoulder in order before the wrist can fire (365.9196ms)
+✔ rapid slot changes finish the current transfer then honor the last selection (107.6451ms)
+✔ two captive rifle packs alternate socket and charging bay with a clear exchange stroke (163.1639ms)
+✔ blade sweeps with the shoulder; only the tether head scores and it returns (275.7855ms)
+✔ during sideways drift only the head scores at the start and at the crest of the hammer swing (465.0525ms)
+✔ the hand leads the hammer around the short loop and into release (75.931ms)
+✔ the hammer leaves the loop in motion and the reel draws a bend from the hand to the head (71.4738ms)
+✔ melee wind-ups, cuts and returns use the visible hand and weapon trajectory (140.3318ms)
+✔ a tube round travels from the real barrel, and its kick enters vehicle momentum (73.4072ms)
+✔ detachable units leave mass and rack, retain world poses across weapon switching, score and recharge (92.8411ms)
+✔ carried mass changes acceleration without changing installed nozzle limits (1.0942ms)
+✔ remote slots slew during departure, inhibit a misaligned volley, and face the rack before seating (92.9251ms)
+✔ the three units rise and slide back along the three sockets without rotating inside the rack (73.0791ms)
+✔ mid-sweep release retains the moving limbs’ angular momentum and does not kick the torso (115.9159ms)
+✔ mouse travel survives a frame with a fast movement (3.2894ms)
+✔ each side can win using actual chest surfaces; opposite drifts change the same swing (745.1053ms)
+✔ damage expires without refresh, simultaneous exits draw, and crossing stops only inward motion (0.7679ms)
+✔ departure and search need actual contact by the pilot or the dispatched scout (368.7364ms)
+✔ only clear combat hits open the route, then convoy proximity and low-speed docking finish it (159.1511ms)
+✔ an unsuppressed attacker can defeat the convoy; a screening wing physically intercepts two hits (316.0592ms)
+✔ retreat needs a return to berth, while a disabled player ends the sortie in place (208.6357ms)
+✔ a fast sideways pass meets the moving hull and carries the head origin with the corrected torso (85.7661ms)
+✔ only raised shield geometry catches front shots and clear sightlines still damage the chassis (527.5553ms)
+✔ spent propellant preserves drift, empty energy and empty magazines block real shots (130.9345ms)
+✔ one enemy ray stops on the player shield, an intercepting ally, or the escort ship (376.4171ms)
+✔ regular sortie attackers continue past three real hits until the player hull is disabled (103.4776ms)
+✔ sortie launcher carries four rounds plus one reload, retaining empty state until a new sortie (192.6822ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2703.7033

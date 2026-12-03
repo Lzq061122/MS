@@ -1,0 +1,86 @@
+{
+  "baseline": "fb27f706b759a3f9bedd5a3890f96ee12632a347",
+  "rngSeed": null,
+  "variation": "Deterministic course and inputs. Repeat different fixed conditions, not independent random seeds.",
+  "native": {
+    "physicsHz": 120,
+    "inputDt": 0.1,
+    "customMaps": [
+      "station",
+      "reef",
+      "cylinder",
+      "bastion",
+      "yard"
+    ],
+    "foes": [
+      "pod",
+      "ms",
+      "skate",
+      "drone",
+      "heavy",
+      "ma",
+      "boat"
+    ],
+    "encounterDelayS": [
+      0,
+      0.1,
+      0.4
+    ],
+    "customLimitS": 40,
+    "bridgeLimitS": 91
+  },
+  "prototypes": {
+    "inputDt": 0.05,
+    "limitS": 18,
+    "initialConditions": "bouts.mjs fixtures",
+    "mode": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "pilots": [
+      "still",
+      "coarse"
+    ],
+    "hold": "stock false, seven altered starts true",
+    "ownDamage": "sortie receive(wrist) = a single hit, pretrial",
+    "near": {
+      "range": 24,
+      "drift": [
+        0,
+        8
+      ],
+      "limitS": 10
+    },
+    "shortEscort": {
+      "firstFireHoldS": [
+        0,
+        8
+      ],
+      "policies": [
+        "chase",
+        "guard",
+        "guard-wing"
+      ]
+    },
+    "flanks": "six fixed body-origin positions in gear.mjs; 88 candidate points logged in mechanics.json",
+    "ruleShadow": "16 runs with fixed 18 s observation horizon"
+  },
+  "capture": {
+    "mode": [
+      "A",
+      "C"
+    ],
+    "map": "station",
+    "foe": "ms",
+    "preset": "panorama",
+    "frames": 80,
+    "dt": 0.05,
+    "viewport": [
+      1440,
+      900
+    ],
+    "input": "replay-input.json"
+  }
+}
