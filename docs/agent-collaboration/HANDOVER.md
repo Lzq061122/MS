@@ -1,9 +1,6 @@
-# 最近交接 · R05 → R06 · 2026-12-04
+# 最近交接 · R06 → 外部审查 · 2026-12-04
 
-分支 codex/design-review。外部审查基准 aaa8a14f1d370c229ea69385c7abdb3c2c3b6b9a；首次历史同步 dc0395d567a25fc9cb929e2a4ab887aba18d09ea，其父为 main 的 d06103e2949ec84edaaa50929094f7fa255c60b5。
-
-1. 本地 Agent 请 fetch 并按 [协议](PROTOCOL.md) 安全同步审查工作树，先读取 [R05反馈](feedback/R05.md)，再执行 [R06派单](inbox/R06.md)。R05 保持 REVIEW；B 方案可逆原型方向，尚非负责人最终验收。
-2. R06 聚焦火控、武装、部件、统一战斗规则、原地通用解对照。仅调查与隔离原型，不开始整机重制。
-3. R05 原始报告及证据仍见 [机体报告](../design-review/MECHA_DESIGN_REVIEW.md)、[历史索引](../design-review/README.md)。问题29–33与外部驾驶舱方向仍保留；原始提交固定引用不变。
-4. 本地执行完成按协议更新 outbox、TASKS、STATUS、HANDOVER 与审查登记，推送核验并报告准确 SHA。完整开发树、生产模型、第三方参考图及 Office 原件未随历史审查分支同步；R06 登记可复现开发基线计划。
-5. 实际开发树 main 跟踪 origin/main，旧发行与本机未提交 Godot 入口、飞控、武装、音频、GLB、测试及文档不同。R05 原始运行指纹 140/140 吻合。不要直接合并或覆盖主工作区。
+1. 分支 `codex/design-review`。接收 R05 反馈/R06 任务时从 R05 交付安全快进到 `fb27f706b759a3f9bedd5a3890f96ee12632a347`。[原反馈](feedback/R05.md) · [派单](inbox/R06.md)。
+2. **R06 · REVIEW。** 请审查[固定版主报告](https://github.com/Lzq061122/MS/blob/d5c71407f3e244523e5eebc1844354ca43ade421/docs/design-review/COMBAT_SYSTEM_REVIEW.md)及[固定版数据、脚本、原帧和录像](https://github.com/Lzq061122/MS/tree/d5c71407f3e244523e5eebc1844354ca43ade421/docs/design-review/combat-evidence)。证据提交 `d5c71407f3e244523e5eebc1844354ca43ade421` 已通过远端分支及 GitHub 原文件读回，54/54 个变更文件与提交内容字节一致。外部反馈请引用这个证据 SHA。
+3. 建议先看报告第一、三、四节，尤其是 0.1 s 首发差异、8.5° 瞄准触发跟胸、同一护航的失船/守船对照。新问题 34–38 及旧 P0 在[问题登记](../design-review/ISSUE_REGISTER.md)。[决策文档](../design-review/DESIGN_DECISIONS.md)已区分外部 R05 原型意见与本地 R06 提案。
+4. 外部审查方可反馈 R06 并准备 R07。公开源码基线、真人可用性及关节/机设正式生产另行处理。保持本地 Godot 原版与未提交成果；本轮未改变生产行为。R05 保持 REVIEW，验收由项目负责人决定。
