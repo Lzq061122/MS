@@ -149,6 +149,9 @@
 <a id="pc119e8a8c078"></a>
 
 - [src/gullBlenderRig.js](src/gullBlenderRig.js) · 公开取证副本
+<a id="p402c05403113"></a>
+
+- [src/gullTorsoFit.js](src/gullTorsoFit.js) · 公开取证副本
 <a id="peea6dbfe8149"></a>
 
 - [src/instrumentArt.js](src/instrumentArt.js) · 公开取证副本
@@ -203,21 +206,39 @@
 <a id="p7a1a6bb4a854"></a>
 
 - [src/station.js](src/station.js) · 公开取证副本
+<a id="p8d3857171c9d"></a>
+
+- [tests/airframeArtwork.test.js](tests/airframeArtwork.test.js) · 公开取证副本
+<a id="p7890daab5299"></a>
+
+- [tests/armamentArt.test.js](tests/armamentArt.test.js) · 公开取证副本
 <a id="p74a5da6b2b63"></a>
 
 - [tests/encounter.test.js](tests/encounter.test.js) · 公开取证副本
 <a id="pda1fa60fad32"></a>
 
 - [tests/flight.test.js](tests/flight.test.js) · 公开取证副本
+<a id="pdc6a261e098e"></a>
+
+- [tests/handClearance.test.js](tests/handClearance.test.js) · 公开取证副本
 <a id="pf1d1f0a6aa5d"></a>
 
 - [tests/sortieSystems.test.js](tests/sortieSystems.test.js) · 公开取证副本
+<a id="p0d94809e0f40"></a>
+
+- [tools/check-airframe-fit.mjs](tools/check-airframe-fit.mjs) · 公开取证副本
+<a id="padce80437deb"></a>
+
+- [tools/check-contact.mjs](tools/check-contact.mjs) · 公开取证副本
 <a id="p21392d30d4ce"></a>
 
 - [tools/check-godot-combat.gd](tools/check-godot-combat.gd) · 公开取证副本
 <a id="p410ca71be793"></a>
 
 - [tools/check-godot-sortie.gd](tools/check-godot-sortie.gd) · 公开取证副本
+<a id="p6c4a513dcc47"></a>
+
+- [tools/contactGeometry.mjs](tools/contactGeometry.mjs) · 公开取证副本
 <a id="p9f381397d24b"></a>
 
 - [tools/godot-flight.mjs](tools/godot-flight.mjs) · 公开取证副本

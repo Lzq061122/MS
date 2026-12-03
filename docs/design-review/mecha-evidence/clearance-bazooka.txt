@@ -1,0 +1,13 @@
+收纳武装与躯干、背包、喷口及相邻收纳件  0.00 mm
+机械手与设备（179 个姿势）  0.00 mm
+肩甲及上臂护甲 / 躯干、背包和喷口（187 个姿势）  0.00 mm
+双前臂 / 躯干、背包和喷口（187 个姿势）  0.00 mm
+器材 / 躯干、背包和喷口（187 个姿势）  0.00 mm
+大腿护甲 / 裙甲（187 个姿势）  0.00 mm
+双小腿 / 裙甲（187 个姿势）  0.00 mm
+analog / left 静态手套  1.13 mm  Mesh_41 → Mesh_61
+analog / right 静态手套  1.13 mm  Mesh_110 → Mesh_129
+linear / left 静态手套  1.13 mm  Mesh_42 → Mesh_62
+linear / right 静态手套  1.13 mm  Mesh_111 → Mesh_130
+panorama / left 静态手套  1.13 mm  Mesh_34 → Mesh_54
+panorama / right 静态手套  1.13 mm  Mesh_103 → Mesh_122

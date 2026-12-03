@@ -1,0 +1,4796 @@
+{
+ "close": {
+  "asset": "hull-close.glb",
+  "sha256": "87fb0d10cda458ccb81359359c7d910c463fb0d2c67b2adb76eb507760761820",
+  "images": 0,
+  "textures": 0,
+  "animation_clips": 0,
+  "skins": 0,
+  "primitive_count": 660,
+  "with_normals": 660,
+  "with_uv": 15,
+  "with_vertex_color": 16,
+  "materials": [
+   {
+    "index": 0,
+    "name": "gray",
+    "linear_rgba": [
+     0.34191442489801843,
+     0.3049873140591091,
+     0.2501582847191642,
+     1
+    ],
+    "metal": 0.4099999964237213,
+    "rough": 0.42,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 1,
+    "name": "电路基板",
+    "linear_rgba": [
+     0.019382361322641373,
+     0.039546236395835876,
+     0.03071344457566738,
+     1
+    ],
+    "metal": 0.23000000417232513,
+    "rough": 0.46000000834465027,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 2,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 3,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 4,
+    "name": "面甲铸灰",
+    "linear_rgba": [
+     0.11697066575288773,
+     0.10461648553609848,
+     0.08437620848417282,
+     1
+    ],
+    "metal": 0.46000000834465027,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 5,
+    "name": "光机座",
+    "linear_rgba": [
+     0.022173885256052017,
+     0.024157632142305374,
+     0.02955683507025242,
+     1
+    ],
+    "metal": 0.5,
+    "rough": 0.3799999952316284,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 6,
+    "name": "bone",
+    "linear_rgba": [
+     0.5775804404214573,
+     0.4910208498384856,
+     0.37626212298046485,
+     1
+    ],
+    "metal": 0.20999999344348907,
+    "rough": 0.46,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 7,
+    "name": "线缆琥珀绝缘",
+    "linear_rgba": [
+     0.28744083642959595,
+     0.11697066575288773,
+     0.03433980792760849,
+     1
+    ],
+    "metal": 0.11999999731779099,
+    "rough": 0.550000011920929,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 8,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 9,
+    "name": "镜筒消光",
+    "linear_rgba": [
+     0.008568125776946545,
+     0.009721217676997185,
+     0.012286487966775894,
+     1
+    ],
+    "metal": 0.3799999952316284,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 10,
+    "name": "压圈阳极氧化",
+    "linear_rgba": [
+     0.05951123684644699,
+     0.0666259378194809,
+     0.07227185368537903,
+     1
+    ],
+    "metal": 0.7200000286102295,
+    "rough": 0.27000001072883606,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 11,
+    "name": "成像芯片",
+    "linear_rgba": [
+     0.011612244881689548,
+     0.05612849071621895,
+     0.08650045841932297,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.14000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 12,
+    "name": "镜片青绿镀层",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.08865558356046677,
+     0.12743768095970154,
+     1
+    ],
+    "metal": 0.07999999821186066,
+    "rough": 0.08799999952316284,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_transmission": {
+      "transmissionFactor": 0.3700000047683716
+     },
+     "KHR_materials_volume": {
+      "thicknessFactor": 0,
+      "attenuationColor": [
+       1,
+       1,
+       1
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.5299999713897705
+     },
+     "KHR_materials_clearcoat": {
+      "clearcoatFactor": 0.47999998927116394,
+      "clearcoatRoughnessFactor": 0.08699999749660492
+     }
+    },
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 13,
+    "name": "护窗密封件",
+    "linear_rgba": [
+     0.005605391692370176,
+     0.006512090563774109,
+     0.007499032188206911,
+     1
+    ],
+    "metal": 0.05000000074505806,
+    "rough": 0.5099999904632568,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 14,
+    "name": "防护玻璃",
+    "linear_rgba": [
+     0.48514994978904724,
+     0.7991027235984802,
+     0.8307698965072632,
+     1
+    ],
+    "metal": 0,
+    "rough": 0.03200000151991844,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_transmission": {
+      "transmissionFactor": 1
+     },
+     "KHR_materials_volume": {
+      "thicknessFactor": 0,
+      "attenuationColor": [
+       1,
+       1,
+       1
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4600000381469727
+     },
+     "KHR_materials_specular": {
+      "specularFactor": 0.12999999523162842,
+      "specularColorFactor": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 15,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 16,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 17,
+    "name": "槽内暗底",
+    "linear_rgba": [
+     0.0802198201417923,
+     0.0666259378194809,
+     0.05126945674419403,
+     1
+    ],
+    "metal": 0.2199999988079071,
+    "rough": 0.6299999952316284,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 18,
+    "name": "磨露底漆",
+    "linear_rgba": [
+     0.18782077729701996,
+     0.14702726900577545,
+     0.109461709856987,
+     1
+    ],
+    "metal": 0.3100000023841858,
+    "rough": 0.5899999737739563,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 19,
+    "name": "磨亮金属",
+    "linear_rgba": [
+     0.33716362714767456,
+     0.28314873576164246,
+     0.2158605009317398,
+     1
+    ],
+    "metal": 0.6899999976158142,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 20,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.43,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 21,
+    "name": "blue_hi",
+    "linear_rgba": [
+     0.06480326668529614,
+     0.08650046202808521,
+     0.14412847084818123,
+     1
+    ],
+    "metal": 0.46000000834465027,
+    "rough": 0.4,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 22,
+    "name": "暗甲槽底",
+    "linear_rgba": [
+     0.010960093699395657,
+     0.01599629409611225,
+     0.026241222396492958,
+     1
+    ],
+    "metal": 0.25,
+    "rough": 0.5699999928474426,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 23,
+    "name": "磨露烤漆",
+    "linear_rgba": [
+     0.08650045841932297,
+     0.08650045841932297,
+     0.10224173218011856,
+     1
+    ],
+    "metal": 0.49000000953674316,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 24,
+    "name": "Machined steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.16202937562896222,
+     0.19806931954941637,
+     1
+    ],
+    "metal": 0.68,
+    "rough": 0.43,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 25,
+    "name": "Graphite joint",
+    "linear_rgba": [
+     0.02028856305209031,
+     0.025186859622305935,
+     0.0343398068028541,
+     1
+    ],
+    "metal": 0.62,
+    "rough": 0.49,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 26,
+    "name": "Slate blue enamel",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.04373502925049377,
+     0.08865558627723595,
+     1
+    ],
+    "metal": 0.42,
+    "rough": 0.49,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 27,
+    "name": "Bone white enamel",
+    "linear_rgba": [
+     0.6938717612856897,
+     0.6653872982754769,
+     0.5906188409113381,
+     1
+    ],
+    "metal": 0.24,
+    "rough": 0.55,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 28,
+    "name": "Port orange",
+    "linear_rgba": [
+     0.5583403896257968,
+     0.15292615198613213,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.4,
+    "rough": 0.43,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 29,
+    "name": "灰白压边",
+    "linear_rgba": [
+     0.4125426113605499,
+     0.3324515223503113,
+     0.2345505803823471,
+     1
+    ],
+    "metal": 0.33000001311302185,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 30,
+    "name": "gun facet",
+    "linear_rgba": [
+     0.08865558627723595,
+     0.10224173307914941,
+     0.10946171076915331,
+     1
+    ],
+    "metal": 0.550000011920929,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 31,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 32,
+    "name": "amber glass",
+    "linear_rgba": [
+     0.31398871541023254,
+     0.08650045841932297,
+     0.022173885256052017,
+     1
+    ],
+    "metal": 0.11999999731779099,
+    "rough": 0.1599999964237213,
+    "normalTexture": null,
+    "emission": [
+     0.08558872683823182,
+     0.029996206107187007,
+     0.0044641748668441394
+    ],
+    "extensions": {
+     "KHR_materials_transmission": {
+      "transmissionFactor": 0.4300000071525574
+     },
+     "KHR_materials_volume": {
+      "thicknessFactor": 0,
+      "attenuationColor": [
+       1,
+       1,
+       1
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4600000381469727
+     },
+     "KHR_materials_clearcoat": {
+      "clearcoatFactor": 0.3799999952316284,
+      "clearcoatRoughnessFactor": 0
+     }
+    },
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 33,
+    "name": "slate",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.038204371589236,
+     0.054480276435339814,
+     1
+    ],
+    "metal": 0.5299999713897705,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 34,
+    "name": "armor_trim",
+    "linear_rgba": [
+     0.33716362714767456,
+     0.28744083642959595,
+     0.21223075687885284,
+     1
+    ],
+    "metal": 0.5,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 35,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 36,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 37,
+    "name": "gun",
+    "linear_rgba": [
+     0.036889450395083165,
+     0.04231141061442144,
+     0.04666508633021928,
+     1
+    ],
+    "metal": 0.5799999833106995,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 38,
+    "name": "canvas",
+    "linear_rgba": [
+     0.48514994004665124,
+     0.41254261347374327,
+     0.2874408377161099,
+     1
+    ],
+    "metal": 0.25,
+    "rough": 0.49000000953674316,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 39,
+    "name": "Recess",
+    "linear_rgba": [
+     0.006512090790025684,
+     0.00972121731707524,
+     0.013702083043526807,
+     1
+    ],
+    "metal": 0.39,
+    "rough": 0.68,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 40,
+    "name": "Warm gray alloy",
+    "linear_rgba": [
+     0.3915724777393922,
+     0.3967552307153359,
+     0.34670405634441115,
+     1
+    ],
+    "metal": 0.38,
+    "rough": 0.58,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 41,
+    "name": "Pin metal",
+    "linear_rgba": [
+     0.3813260114221238,
+     0.4019777798219466,
+     0.3712376804636741,
+     1
+    ],
+    "metal": 0.87,
+    "rough": 0.32,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 42,
+    "name": "gray",
+    "linear_rgba": [
+     0.34191442489801843,
+     0.3049873140591091,
+     0.2501582847191642,
+     1
+    ],
+    "metal": 0.4099999964237213,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 43,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 44,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 45,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 46,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 47,
+    "name": "gun facet",
+    "linear_rgba": [
+     0.08865558627723595,
+     0.10224173307914941,
+     0.10946171076915331,
+     1
+    ],
+    "metal": 0.550000011920929,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 48,
+    "name": "gun",
+    "linear_rgba": [
+     0.036889450395083165,
+     0.04231141061442144,
+     0.04666508633021928,
+     1
+    ],
+    "metal": 0.5799999833106995,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 49,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 50,
+    "name": "slate",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.038204371589236,
+     0.054480276435339814,
+     1
+    ],
+    "metal": 0.5299999713897705,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 51,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 52,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 53,
+    "name": "gun",
+    "linear_rgba": [
+     0.036889450395083165,
+     0.04231141061442144,
+     0.04666508633021928,
+     1
+    ],
+    "metal": 0.5799999833106995,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 54,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 55,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 56,
+    "name": "blue glass",
+    "linear_rgba": [
+     0.01599629409611225,
+     0.05951123684644699,
+     0.08865558356046677,
+     1
+    ],
+    "metal": 0.36000001430511475,
+    "rough": 0.17000000178813934,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_transmission": {
+      "transmissionFactor": 0.4000000059604645
+     },
+     "KHR_materials_volume": {
+      "thicknessFactor": 0,
+      "attenuationColor": [
+       1,
+       1,
+       1
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4600000381469727
+     },
+     "KHR_materials_clearcoat": {
+      "clearcoatFactor": 0.3799999952316284,
+      "clearcoatRoughnessFactor": 0
+     }
+    },
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 57,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 58,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 59,
+    "name": "bone",
+    "linear_rgba": [
+     0.5775804404214573,
+     0.4910208498384856,
+     0.37626212298046485,
+     1
+    ],
+    "metal": 0.20999999344348907,
+    "rough": 0.46000000834465027,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 60,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 61,
+    "name": "slate",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.038204371589236,
+     0.054480276435339814,
+     1
+    ],
+    "metal": 0.5299999713897705,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 62,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 63,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 64,
+    "name": "Optical glass",
+    "linear_rgba": [
+     0.12477181755144427,
+     0.7991027380100881,
+     1,
+     1
+    ],
+    "metal": 0,
+    "rough": 0.9,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_unlit": {}
+    },
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 65,
+    "name": "",
+    "linear_rgba": [
+     0.514917665367466,
+     1,
+     1,
+     0.93
+    ],
+    "metal": 0,
+    "rough": 0.9,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_unlit": {}
+    },
+    "alpha": "BLEND",
+    "double_sided": false
+   },
+   {
+    "index": 66,
+    "name": "",
+    "linear_rgba": [
+     0.040915196900556984,
+     0.33245153633549385,
+     0.76052450467022,
+     0.39
+    ],
+    "metal": 0,
+    "rough": 0.9,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_unlit": {}
+    },
+    "alpha": "BLEND",
+    "double_sided": true
+   },
+   {
+    "index": 67,
+    "name": "Nozzle assembly",
+    "linear_rgba": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metal": 0.65,
+    "rough": 0.45,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 68,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 69,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 70,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 71,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 72,
+    "name": "gun facet",
+    "linear_rgba": [
+     0.08865558627723595,
+     0.10224173307914941,
+     0.10946171076915331,
+     1
+    ],
+    "metal": 0.550000011920929,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 73,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 74,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 75,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 76,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 77,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 78,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 79,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 80,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 81,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 82,
+    "name": "slate",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.038204371589236,
+     0.054480276435339814,
+     1
+    ],
+    "metal": 0.5299999713897705,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 83,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 84,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 85,
+    "name": "bone",
+    "linear_rgba": [
+     0.5775804404214573,
+     0.4910208498384856,
+     0.37626212298046485,
+     1
+    ],
+    "metal": 0.20999999344348907,
+    "rough": 0.46000000834465027,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 86,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 87,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 88,
+    "name": "gun facet",
+    "linear_rgba": [
+     0.08865558627723595,
+     0.10224173307914941,
+     0.10946171076915331,
+     1
+    ],
+    "metal": 0.550000011920929,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 89,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 90,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 91,
+    "name": "slate",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.038204371589236,
+     0.054480276435339814,
+     1
+    ],
+    "metal": 0.5299999713897705,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 92,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 93,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 94,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 95,
+    "name": "bone",
+    "linear_rgba": [
+     0.5775804404214573,
+     0.4910208498384856,
+     0.37626212298046485,
+     1
+    ],
+    "metal": 0.20999999344348907,
+    "rough": 0.46000000834465027,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 96,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 97,
+    "name": "gun",
+    "linear_rgba": [
+     0.036889450395083165,
+     0.04231141061442144,
+     0.04666508633021928,
+     1
+    ],
+    "metal": 0.5799999833106995,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 98,
+    "name": "",
+    "linear_rgba": [
+     0.9734452903978066,
+     0.15292615198613213,
+     0.3049873140591091,
+     0.46
+    ],
+    "metal": 0,
+    "rough": 0.9,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_unlit": {}
+    },
+    "alpha": "BLEND",
+    "double_sided": false
+   },
+   {
+    "index": 99,
+    "name": "",
+    "linear_rgba": [
+     1,
+     0.6653872982754769,
+     0.5583403896257968,
+     1
+    ],
+    "metal": 0,
+    "rough": 0.9,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_unlit": {}
+    },
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 100,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 101,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 102,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 103,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 104,
+    "name": "gun",
+    "linear_rgba": [
+     0.036889450395083165,
+     0.04231141061442144,
+     0.04666508633021928,
+     1
+    ],
+    "metal": 0.5799999833106995,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 105,
+    "name": "gun facet",
+    "linear_rgba": [
+     0.48514994004665124,
+     0.450785782828426,
+     0.3712376804636741,
+     1
+    ],
+    "metal": 0.55,
+    "rough": 0.46,
+    "normalTexture": null,
+    "emission": [
+     0.0388119952037321,
+     0.03606286262627408,
+     0.02969901443709393
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 106,
+    "name": "orange",
+    "linear_rgba": [
+     0.9301108583738498,
+     0.4178850708380236,
+     0.08228270712149792,
+     1
+    ],
+    "metal": 0.18,
+    "rough": 0.46,
+    "normalTexture": null,
+    "emission": [
+     0.17672106309103147,
+     0.07939816345922449,
+     0.015633714353084603
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 107,
+    "name": "bone",
+    "linear_rgba": [
+     0.8796223968851662,
+     0.7529422167708612,
+     0.508881320845802,
+     1
+    ],
+    "metal": 0.18,
+    "rough": 0.46,
+    "normalTexture": null,
+    "emission": [
+     0.16712825540818158,
+     0.14305902118646363,
+     0.09668745096070237
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 108,
+    "name": "Tether witness mark",
+    "linear_rgba": [
+     0.8148465722120952,
+     0.450785782828426,
+     0.14412847084818123,
+     1
+    ],
+    "metal": 0.28,
+    "rough": 0.54,
+    "normalTexture": null,
+    "emission": [
+     0.14126329113044458,
+     0.05286064701616471,
+     0.010960094003125918
+    ],
+    "extensions": {
+     "KHR_materials_emissive_strength": {
+      "emissiveStrength": 0.36
+     }
+    },
+    "alpha": "OPAQUE",
+    "double_sided": false
+   }
+  ]
+ },
+ "remote": {
+  "asset": "hull-remote.glb",
+  "sha256": "fdfea5bbe85bd287b4163e2827b3163b4b06c3c8026c1a3076f7690d7e1740bd",
+  "images": 0,
+  "textures": 0,
+  "animation_clips": 0,
+  "skins": 0,
+  "primitive_count": 660,
+  "with_normals": 660,
+  "with_uv": 15,
+  "with_vertex_color": 16,
+  "materials": [
+   {
+    "index": 0,
+    "name": "gray",
+    "linear_rgba": [
+     0.34191442489801843,
+     0.3049873140591091,
+     0.2501582847191642,
+     1
+    ],
+    "metal": 0.4099999964237213,
+    "rough": 0.42,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 1,
+    "name": "电路基板",
+    "linear_rgba": [
+     0.019382361322641373,
+     0.039546236395835876,
+     0.03071344457566738,
+     1
+    ],
+    "metal": 0.23000000417232513,
+    "rough": 0.46000000834465027,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 2,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 3,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 4,
+    "name": "面甲铸灰",
+    "linear_rgba": [
+     0.11697066575288773,
+     0.10461648553609848,
+     0.08437620848417282,
+     1
+    ],
+    "metal": 0.46000000834465027,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 5,
+    "name": "光机座",
+    "linear_rgba": [
+     0.022173885256052017,
+     0.024157632142305374,
+     0.02955683507025242,
+     1
+    ],
+    "metal": 0.5,
+    "rough": 0.3799999952316284,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 6,
+    "name": "bone",
+    "linear_rgba": [
+     0.5775804404214573,
+     0.4910208498384856,
+     0.37626212298046485,
+     1
+    ],
+    "metal": 0.20999999344348907,
+    "rough": 0.46,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 7,
+    "name": "线缆琥珀绝缘",
+    "linear_rgba": [
+     0.28744083642959595,
+     0.11697066575288773,
+     0.03433980792760849,
+     1
+    ],
+    "metal": 0.11999999731779099,
+    "rough": 0.550000011920929,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 8,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 9,
+    "name": "镜筒消光",
+    "linear_rgba": [
+     0.008568125776946545,
+     0.009721217676997185,
+     0.012286487966775894,
+     1
+    ],
+    "metal": 0.3799999952316284,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 10,
+    "name": "压圈阳极氧化",
+    "linear_rgba": [
+     0.05951123684644699,
+     0.0666259378194809,
+     0.07227185368537903,
+     1
+    ],
+    "metal": 0.7200000286102295,
+    "rough": 0.27000001072883606,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 11,
+    "name": "成像芯片",
+    "linear_rgba": [
+     0.011612244881689548,
+     0.05612849071621895,
+     0.08650045841932297,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.14000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 12,
+    "name": "镜片青绿镀层",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.08865558356046677,
+     0.12743768095970154,
+     1
+    ],
+    "metal": 0.07999999821186066,
+    "rough": 0.08799999952316284,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_transmission": {
+      "transmissionFactor": 0.3700000047683716
+     },
+     "KHR_materials_volume": {
+      "thicknessFactor": 0,
+      "attenuationColor": [
+       1,
+       1,
+       1
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.5299999713897705
+     },
+     "KHR_materials_clearcoat": {
+      "clearcoatFactor": 0.47999998927116394,
+      "clearcoatRoughnessFactor": 0.08699999749660492
+     }
+    },
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 13,
+    "name": "护窗密封件",
+    "linear_rgba": [
+     0.005605391692370176,
+     0.006512090563774109,
+     0.007499032188206911,
+     1
+    ],
+    "metal": 0.05000000074505806,
+    "rough": 0.5099999904632568,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 14,
+    "name": "防护玻璃",
+    "linear_rgba": [
+     0.48514994978904724,
+     0.7991027235984802,
+     0.8307698965072632,
+     1
+    ],
+    "metal": 0,
+    "rough": 0.03200000151991844,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_transmission": {
+      "transmissionFactor": 1
+     },
+     "KHR_materials_volume": {
+      "thicknessFactor": 0,
+      "attenuationColor": [
+       1,
+       1,
+       1
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4600000381469727
+     },
+     "KHR_materials_specular": {
+      "specularFactor": 0.12999999523162842,
+      "specularColorFactor": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 15,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 16,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 17,
+    "name": "槽内暗底",
+    "linear_rgba": [
+     0.0802198201417923,
+     0.0666259378194809,
+     0.05126945674419403,
+     1
+    ],
+    "metal": 0.2199999988079071,
+    "rough": 0.6299999952316284,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 18,
+    "name": "磨露底漆",
+    "linear_rgba": [
+     0.18782077729701996,
+     0.14702726900577545,
+     0.109461709856987,
+     1
+    ],
+    "metal": 0.3100000023841858,
+    "rough": 0.5899999737739563,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 19,
+    "name": "磨亮金属",
+    "linear_rgba": [
+     0.33716362714767456,
+     0.28314873576164246,
+     0.2158605009317398,
+     1
+    ],
+    "metal": 0.6899999976158142,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 20,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.43,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 21,
+    "name": "blue_hi",
+    "linear_rgba": [
+     0.06480326668529614,
+     0.08650046202808521,
+     0.14412847084818123,
+     1
+    ],
+    "metal": 0.46000000834465027,
+    "rough": 0.4,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 22,
+    "name": "暗甲槽底",
+    "linear_rgba": [
+     0.010960093699395657,
+     0.01599629409611225,
+     0.026241222396492958,
+     1
+    ],
+    "metal": 0.25,
+    "rough": 0.5699999928474426,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 23,
+    "name": "磨露烤漆",
+    "linear_rgba": [
+     0.08650045841932297,
+     0.08650045841932297,
+     0.10224173218011856,
+     1
+    ],
+    "metal": 0.49000000953674316,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 24,
+    "name": "Machined steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.16202937562896222,
+     0.19806931954941637,
+     1
+    ],
+    "metal": 0.68,
+    "rough": 0.43,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 25,
+    "name": "Graphite joint",
+    "linear_rgba": [
+     0.02028856305209031,
+     0.025186859622305935,
+     0.0343398068028541,
+     1
+    ],
+    "metal": 0.62,
+    "rough": 0.49,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 26,
+    "name": "Slate blue enamel",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.04373502925049377,
+     0.08865558627723595,
+     1
+    ],
+    "metal": 0.42,
+    "rough": 0.49,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 27,
+    "name": "Bone white enamel",
+    "linear_rgba": [
+     0.6938717612856897,
+     0.6653872982754769,
+     0.5906188409113381,
+     1
+    ],
+    "metal": 0.24,
+    "rough": 0.55,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 28,
+    "name": "Port orange",
+    "linear_rgba": [
+     0.5583403896257968,
+     0.15292615198613213,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.4,
+    "rough": 0.43,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 29,
+    "name": "灰白压边",
+    "linear_rgba": [
+     0.4125426113605499,
+     0.3324515223503113,
+     0.2345505803823471,
+     1
+    ],
+    "metal": 0.33000001311302185,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 30,
+    "name": "gun facet",
+    "linear_rgba": [
+     0.08865558627723595,
+     0.10224173307914941,
+     0.10946171076915331,
+     1
+    ],
+    "metal": 0.550000011920929,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 31,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 32,
+    "name": "amber glass",
+    "linear_rgba": [
+     0.31398871541023254,
+     0.08650045841932297,
+     0.022173885256052017,
+     1
+    ],
+    "metal": 0.11999999731779099,
+    "rough": 0.1599999964237213,
+    "normalTexture": null,
+    "emission": [
+     0.08558872683823182,
+     0.029996206107187007,
+     0.0044641748668441394
+    ],
+    "extensions": {
+     "KHR_materials_transmission": {
+      "transmissionFactor": 0.4300000071525574
+     },
+     "KHR_materials_volume": {
+      "thicknessFactor": 0,
+      "attenuationColor": [
+       1,
+       1,
+       1
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4600000381469727
+     },
+     "KHR_materials_clearcoat": {
+      "clearcoatFactor": 0.3799999952316284,
+      "clearcoatRoughnessFactor": 0
+     }
+    },
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 33,
+    "name": "slate",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.038204371589236,
+     0.054480276435339814,
+     1
+    ],
+    "metal": 0.5299999713897705,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 34,
+    "name": "armor_trim",
+    "linear_rgba": [
+     0.33716362714767456,
+     0.28744083642959595,
+     0.21223075687885284,
+     1
+    ],
+    "metal": 0.5,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 35,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 36,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 37,
+    "name": "gun",
+    "linear_rgba": [
+     0.036889450395083165,
+     0.04231141061442144,
+     0.04666508633021928,
+     1
+    ],
+    "metal": 0.5799999833106995,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 38,
+    "name": "canvas",
+    "linear_rgba": [
+     0.48514994004665124,
+     0.41254261347374327,
+     0.2874408377161099,
+     1
+    ],
+    "metal": 0.25,
+    "rough": 0.49000000953674316,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 39,
+    "name": "Recess",
+    "linear_rgba": [
+     0.006512090790025684,
+     0.00972121731707524,
+     0.013702083043526807,
+     1
+    ],
+    "metal": 0.39,
+    "rough": 0.68,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 40,
+    "name": "Warm gray alloy",
+    "linear_rgba": [
+     0.3915724777393922,
+     0.3967552307153359,
+     0.34670405634441115,
+     1
+    ],
+    "metal": 0.38,
+    "rough": 0.58,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 41,
+    "name": "Pin metal",
+    "linear_rgba": [
+     0.3813260114221238,
+     0.4019777798219466,
+     0.3712376804636741,
+     1
+    ],
+    "metal": 0.87,
+    "rough": 0.32,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 42,
+    "name": "gun",
+    "linear_rgba": [
+     0.036889450395083165,
+     0.04231141061442144,
+     0.04666508633021928,
+     1
+    ],
+    "metal": 0.5799999833106995,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 43,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 44,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 45,
+    "name": "blue glass",
+    "linear_rgba": [
+     0.01599629409611225,
+     0.05951123684644699,
+     0.08865558356046677,
+     1
+    ],
+    "metal": 0.36000001430511475,
+    "rough": 0.17000000178813934,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_transmission": {
+      "transmissionFactor": 0.4000000059604645
+     },
+     "KHR_materials_volume": {
+      "thicknessFactor": 0,
+      "attenuationColor": [
+       1,
+       1,
+       1
+      ]
+     },
+     "KHR_materials_ior": {
+      "ior": 1.4600000381469727
+     },
+     "KHR_materials_clearcoat": {
+      "clearcoatFactor": 0.3799999952316284,
+      "clearcoatRoughnessFactor": 0
+     }
+    },
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 46,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 47,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 48,
+    "name": "bone",
+    "linear_rgba": [
+     0.5775804404214573,
+     0.4910208498384856,
+     0.37626212298046485,
+     1
+    ],
+    "metal": 0.20999999344348907,
+    "rough": 0.46000000834465027,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 49,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 50,
+    "name": "slate",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.038204371589236,
+     0.054480276435339814,
+     1
+    ],
+    "metal": 0.5299999713897705,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 51,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 52,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 53,
+    "name": "Optical glass",
+    "linear_rgba": [
+     0.12477181755144427,
+     0.7991027380100881,
+     1,
+     1
+    ],
+    "metal": 0,
+    "rough": 0.9,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_unlit": {}
+    },
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 54,
+    "name": "",
+    "linear_rgba": [
+     0.514917665367466,
+     1,
+     1,
+     0.93
+    ],
+    "metal": 0,
+    "rough": 0.9,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_unlit": {}
+    },
+    "alpha": "BLEND",
+    "double_sided": false
+   },
+   {
+    "index": 55,
+    "name": "",
+    "linear_rgba": [
+     0.040915196900556984,
+     0.33245153633549385,
+     0.76052450467022,
+     0.39
+    ],
+    "metal": 0,
+    "rough": 0.9,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_unlit": {}
+    },
+    "alpha": "BLEND",
+    "double_sided": true
+   },
+   {
+    "index": 56,
+    "name": "Nozzle assembly",
+    "linear_rgba": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metal": 0.65,
+    "rough": 0.45,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 57,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 58,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 59,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 60,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 61,
+    "name": "gun facet",
+    "linear_rgba": [
+     0.08865558627723595,
+     0.10224173307914941,
+     0.10946171076915331,
+     1
+    ],
+    "metal": 0.550000011920929,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 62,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 63,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 64,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 65,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 66,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 67,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 68,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 69,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 70,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 71,
+    "name": "slate",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.038204371589236,
+     0.054480276435339814,
+     1
+    ],
+    "metal": 0.5299999713897705,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 72,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 73,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 74,
+    "name": "bone",
+    "linear_rgba": [
+     0.5775804404214573,
+     0.4910208498384856,
+     0.37626212298046485,
+     1
+    ],
+    "metal": 0.20999999344348907,
+    "rough": 0.46000000834465027,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 75,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 76,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 77,
+    "name": "gun facet",
+    "linear_rgba": [
+     0.08865558627723595,
+     0.10224173307914941,
+     0.10946171076915331,
+     1
+    ],
+    "metal": 0.550000011920929,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 78,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 79,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 80,
+    "name": "slate",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.038204371589236,
+     0.054480276435339814,
+     1
+    ],
+    "metal": 0.5299999713897705,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 81,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 82,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 83,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 84,
+    "name": "bone",
+    "linear_rgba": [
+     0.5775804404214573,
+     0.4910208498384856,
+     0.37626212298046485,
+     1
+    ],
+    "metal": 0.20999999344348907,
+    "rough": 0.46000000834465027,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 85,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 86,
+    "name": "gun",
+    "linear_rgba": [
+     0.036889450395083165,
+     0.04231141061442144,
+     0.04666508633021928,
+     1
+    ],
+    "metal": 0.5799999833106995,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 87,
+    "name": "",
+    "linear_rgba": [
+     0.9734452903978066,
+     0.15292615198613213,
+     0.3049873140591091,
+     0.46
+    ],
+    "metal": 0,
+    "rough": 0.9,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_unlit": {}
+    },
+    "alpha": "BLEND",
+    "double_sided": false
+   },
+   {
+    "index": 88,
+    "name": "",
+    "linear_rgba": [
+     1,
+     0.6653872982754769,
+     0.5583403896257968,
+     1
+    ],
+    "metal": 0,
+    "rough": 0.9,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {
+     "KHR_materials_unlit": {}
+    },
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 89,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 90,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 91,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 92,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 93,
+    "name": "gun",
+    "linear_rgba": [
+     0.036889450395083165,
+     0.04231141061442144,
+     0.04666508633021928,
+     1
+    ],
+    "metal": 0.5799999833106995,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 94,
+    "name": "gun facet",
+    "linear_rgba": [
+     0.48514994004665124,
+     0.450785782828426,
+     0.3712376804636741,
+     1
+    ],
+    "metal": 0.55,
+    "rough": 0.46,
+    "normalTexture": null,
+    "emission": [
+     0.0388119952037321,
+     0.03606286262627408,
+     0.02969901443709393
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 95,
+    "name": "orange",
+    "linear_rgba": [
+     0.9301108583738498,
+     0.4178850708380236,
+     0.08228270712149792,
+     1
+    ],
+    "metal": 0.18,
+    "rough": 0.46,
+    "normalTexture": null,
+    "emission": [
+     0.17672106309103147,
+     0.07939816345922449,
+     0.015633714353084603
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 96,
+    "name": "bone",
+    "linear_rgba": [
+     0.8796223968851662,
+     0.7529422167708612,
+     0.508881320845802,
+     1
+    ],
+    "metal": 0.18,
+    "rough": 0.46,
+    "normalTexture": null,
+    "emission": [
+     0.16712825540818158,
+     0.14305902118646363,
+     0.09668745096070237
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 97,
+    "name": "Tether witness mark",
+    "linear_rgba": [
+     0.8148465722120952,
+     0.450785782828426,
+     0.14412847084818123,
+     1
+    ],
+    "metal": 0.28,
+    "rough": 0.54,
+    "normalTexture": null,
+    "emission": [
+     0.14126329113044458,
+     0.05286064701616471,
+     0.010960094003125918
+    ],
+    "extensions": {
+     "KHR_materials_emissive_strength": {
+      "emissiveStrength": 0.36
+     }
+    },
+    "alpha": "OPAQUE",
+    "double_sided": false
+   },
+   {
+    "index": 98,
+    "name": "gray",
+    "linear_rgba": [
+     0.34191442489801843,
+     0.3049873140591091,
+     0.2501582847191642,
+     1
+    ],
+    "metal": 0.4099999964237213,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 99,
+    "name": "iron",
+    "linear_rgba": [
+     0.054480276435339814,
+     0.05612849004241121,
+     0.06847816983662762,
+     1
+    ],
+    "metal": 0.75,
+    "rough": 0.33000001311302185,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 100,
+    "name": "dark",
+    "linear_rgba": [
+     0.018500220124016652,
+     0.02028856305209031,
+     0.026241221889696346,
+     1
+    ],
+    "metal": 0.6200000047683716,
+    "rough": 0.4000000059604645,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 101,
+    "name": "blue",
+    "linear_rgba": [
+     0.033104766565152086,
+     0.04231141061442144,
+     0.07618538147321911,
+     1
+    ],
+    "metal": 0.47999998927116394,
+    "rough": 0.4300000071525574,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 102,
+    "name": "steel",
+    "linear_rgba": [
+     0.12743768042608497,
+     0.11953842797895521,
+     0.10224173307914941,
+     1
+    ],
+    "metal": 0.7799999713897705,
+    "rough": 0.30000001192092896,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 103,
+    "name": "gun facet",
+    "linear_rgba": [
+     0.08865558627723595,
+     0.10224173307914941,
+     0.10946171076915331,
+     1
+    ],
+    "metal": 0.550000011920929,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 104,
+    "name": "gun",
+    "linear_rgba": [
+     0.036889450395083165,
+     0.04231141061442144,
+     0.04666508633021928,
+     1
+    ],
+    "metal": 0.5799999833106995,
+    "rough": 0.47999998927116394,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 105,
+    "name": "orange",
+    "linear_rgba": [
+     0.46778379610254284,
+     0.14702726648767014,
+     0.02028856305209031,
+     1
+    ],
+    "metal": 0.4300000071525574,
+    "rough": 0.3700000047683716,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 106,
+    "name": "slate",
+    "linear_rgba": [
+     0.02955683443236377,
+     0.038204371589236,
+     0.054480276435339814,
+     1
+    ],
+    "metal": 0.5299999713897705,
+    "rough": 0.41999998688697815,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 107,
+    "name": "black",
+    "linear_rgba": [
+     0.00802319310605526,
+     0.008568125776946545,
+     0.011612244881689548,
+     1
+    ],
+    "metal": 0.3199999928474426,
+    "rough": 0.5199999809265137,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   },
+   {
+    "index": 108,
+    "name": "alloy",
+    "linear_rgba": [
+     0.16826939582824707,
+     0.15592646598815918,
+     0.13563333451747894,
+     1
+    ],
+    "metal": 0.7400000095367432,
+    "rough": 0.36000001430511475,
+    "normalTexture": null,
+    "emission": [
+     0,
+     0,
+     0
+    ],
+    "extensions": {},
+    "alpha": "OPAQUE",
+    "double_sided": true
+   }
+  ]
+ }
+}

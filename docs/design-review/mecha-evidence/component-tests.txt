@@ -1,0 +1,45 @@
+✔ relaxed flight joints reproduce every Blender limb vertex with the single airframe scale (356.1316ms)
+✔ both ends of the eight Blender limb beams remain seated in real bearing meshes while aiming and regripping (161.1173ms)
+✔ rifle uses its real outlet, has six pulses per E-pack, and refills away from its page (501.0347ms)
+✔ the same two modules pass the right shoulder in order before the wrist can fire (363.6584ms)
+✔ rapid slot changes finish the current transfer then honor the last selection (112.8877ms)
+✔ two captive rifle packs alternate socket and charging bay with a clear exchange stroke (160.8172ms)
+✔ blade sweeps with the shoulder; only the tether head scores and it returns (273.6646ms)
+✔ during sideways drift only the head scores at the start and at the crest of the hammer swing (440.4782ms)
+✔ the hand leads the hammer around the short loop and into release (74.2801ms)
+✔ the hammer leaves the loop in motion and the reel draws a bend from the hand to the head (75.5252ms)
+✔ melee wind-ups, cuts and returns use the visible hand and weapon trajectory (150.105ms)
+✔ a tube round travels from the real barrel, and its kick enters vehicle momentum (75.5358ms)
+✔ detachable units leave mass and rack, retain world poses across weapon switching, score and recharge (97.8174ms)
+✔ carried mass changes acceleration without changing installed nozzle limits (3.2776ms)
+✔ remote slots slew during departure, inhibit a misaligned volley, and face the rack before seating (107.6901ms)
+✔ the three units rise and slide back along the three sockets without rotating inside the rack (74.2419ms)
+✔ mid-sweep release retains the moving limbs’ angular momentum and does not kick the torso (119.0331ms)
+✔ the close kit keeps an articulated shield on the left forearm during weapon swaps (410.7627ms)
+✔ authored outlets sit on the simulated ray and the folded relay wings clear adjacent units (46.7541ms)
+✔ one physical module moves between the rack and grip; blade, weight and remote slit use the simulated outlet (83.2719ms)
+✔ the model studio seats the support hand for the shoulder weapons (119.9951ms)
+✔ the long blade stands upright and each tool meets its own hand or shoulder (59.1417ms)
+✔ mesh contact depth remains in world metres when a cached assembly rotates, scales and separates (4.2486ms)
+✔ all seven opponents retain every authored mesh and emit from their facing sensors (228.3758ms)
+✔ remodelled enemy elbows transport their wrist and live plume levels follow the nozzle bank (28.7382ms)
+✔ the free hand clears the hip jets during a one-handed hammer cast under thrust (503.8365ms)
+✔ the opposing pads sit on the outside of both grips; moving fingers clear the supporting handle during acquisition, release and a diagonal reversal (120.3681ms)
+✔ the supporting wrist leaves its grip when the carrying arm is at a stop (48.6774ms)
+✔ both shoulder weapons brake into the grip, wrap fingers in sequence and can reverse during withdrawal (172.8134ms)
+✔ a melee stroke moves the free arm and scissors the hips, then releases them for the next weapon (281.8977ms)
+✔ sword and hammer use different guiding fingers and seat all five tips for the loaded stroke (297.1434ms)
+✔ all six translations produce straight thrust about the authored hull, with compensating jets (7.2713ms)
+✔ each pure turning command uses opposite thrusts with zero net translation (0.4691ms)
+✔ shared translation/turn capacity grants the requested priority and honors each physical limit (0.3334ms)
+✔ off-center simultaneous force and torque match the momentum actually integrated into the body (10.9919ms)
+✔ actual model outlets, orientations and plume visibility agree with telemetry in three maneuvers (333.7551ms)
+✔ editable geometry preserves visible triangles, dimensions and animated grips of the drawn model (133.7454ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2803.2265

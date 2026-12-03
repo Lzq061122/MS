@@ -6,6 +6,7 @@
 |R02|[核心玩法](CORE_GAMEPLAY_REVIEW.md) · [外部视觉评价](VISUAL_REVIEW.md)|[22 张实机原帧](core-gameplay-evidence/screenshots/) · [战斗与护航记录](core-gameplay-evidence/)|
 |R03|[飞控专项](FLIGHT_CONTROL_REVIEW.md) · [冻结参数表](flight-evidence/PARAMETERS.md)|[测试、曲线和原始数据](flight-evidence/) · [飞控录像](flight-evidence/flight-input.mp4)|
 |R04|[驾驶舱与交互](COCKPIT_HMI_REVIEW.md) · [现有仪表](cockpit-evidence/DISPLAY_INVENTORY.md)|[结构图](cockpit-evidence/structure/) · [原生观察](cockpit-evidence/views/) · [显示原型](cockpit-evidence/layouts/) · [有声录像](cockpit-evidence/drive-with-sound.mp4)|
+|R05|[机体设计与机械动画](MECHA_DESIGN_REVIEW.md)|[实机结构与动作证据](mecha-evidence/README.md) · [改型四视角](mecha-evidence/alternatives.jpg) · [全单位同尺度](mecha-evidence/fleet.jpg)|
 
 [问题登记](ISSUE_REGISTER.md) · [设计决策](DESIGN_DECISIONS.md) · [验收标准](ACCEPTANCE_CRITERIA.md) · [双方协作入口](../agent-collaboration/PROTOCOL.md)
 
