@@ -1,5 +1,7 @@
 # 当前状态 · 2026-12-04
 
-**R06 · REVIEW，等待外部审查。** 已从 GitHub 的证据提交 `d5c71407f3e244523e5eebc1844354ca43ade421` 逐字节核对本次 54 个变更文件，其中包含主报告、脚本、数据、四张实机原帧和同步录像。见[主报告](../design-review/COMBAT_SYSTEM_REVIEW.md)、[证据目录](../design-review/combat-evidence/README.md)、[执行记录](outbox/R06.md)。
+**R07 · PENDING，等待本地执行。** [派单](inbox/R07.md) · [R06外部反馈](feedback/R06.md)。
 
-P0 问题 11 继续开放。正式飞控基准冻结，R05 仍为 REVIEW。外部下一步可在 R07 审查敌人、僚机及多敌，之后再确定实际切片。公开 main 与本机开发版有差异，[运行输入比较](../design-review/combat-evidence/runtime-inputs.json)与[源码分支提案](../design-review/COMBAT_SYSTEM_REVIEW.md)供后续复跑。
+R06 已由外部读取报告及关键数据、实机原帧，证据提交 d5c71407f3e244523e5eebc1844354ca43ade421。P0问题11保持开放，R05/R06保持REVIEW。B 信息火控为首批默认原型，统一战斗事件、可解释装甲/部件伤害及断环短护卫为优先方向，具体值与最终验收未确认。
+
+R07 是改版前最后一轮集中调查，需实际建立可公开的独立可复现运行基线并给出分段 DEV 建议。之后进入首个可玩切片，不继续无限调查。main 未被修改。见[交接](HANDOVER.md)。
