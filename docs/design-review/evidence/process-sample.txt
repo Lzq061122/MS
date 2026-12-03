@@ -1,0 +1,18 @@
+Project FPS: 160 (6.25 mspf)
+Project FPS: 160 (6.25 mspf)
+Project FPS: 160 (6.25 mspf)
+Project FPS: 160 (6.25 mspf)
+Project FPS: 160 (6.25 mspf)
+Project FPS: 160 (6.25 mspf)
+Project FPS: 160 (6.25 mspf)
+Project FPS: 160 (6.25 mspf)
+Project FPS: 160 (6.25 mspf)
+Project FPS: 160 (6.25 mspf)
+Project FPS: 160 (6.25 mspf)
+
+Name                           ProcessId WorkingSetSize
+----                           --------- --------------
+godot.windows.opt.tools.64.exe     20448      330633216
+node.exe                           38752      169340928
+
+

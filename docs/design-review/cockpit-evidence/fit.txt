@@ -1,0 +1,5 @@
+analog: 347146 vertices, housing clearance 61.62 mm
+linear: 301712 vertices, housing clearance 57.98 mm
+panorama: 235195 vertices, housing clearance 56.75 mm
+1043 visible neutral hardware meshes clear all three cabin installations.
+18 nozzle exits × 5 rays × 180 sampled poses are unobstructed.

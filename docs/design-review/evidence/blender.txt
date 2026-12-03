@@ -1,0 +1,9 @@
+00:00.594  blend            | Read blend: "E:\Agent\Regz\assets\砾鸥-Blender\砾鸥-18米.blend"
+<temporary-directory>\model.py:8: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat=bpy.data.materials.new("Preview");mat.use_nodes=True
+BLENDER 5.3.0
+MASTER 3 1006 985 26 0 0
+SANDBOX 3 1 1 [16, 16] 1 ReviewArmAction
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

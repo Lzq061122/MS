@@ -1,0 +1,28 @@
+[
+  {
+    "weapon": "rifle",
+    "fired": true,
+    "mass": 37110,
+    "deltaSpeed": 0,
+    "deltaMomentum": [
+      0,
+      0,
+      0
+    ],
+    "instantArmAngleChange": 0,
+    "instantWristAngleChange": 0
+  },
+  {
+    "weapon": "bazooka",
+    "fired": true,
+    "mass": 37110,
+    "deltaSpeed": 0.1266504985179197,
+    "deltaMomentum": [
+      17747.618171645925,
+      -17206.976566137284,
+      373.12709946243797
+    ],
+    "instantArmAngleChange": 0,
+    "instantWristAngleChange": 0
+  }
+]

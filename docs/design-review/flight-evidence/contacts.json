@@ -1,0 +1,257 @@
+[
+  {
+    "label": "6m gate frontal",
+    "hit": false,
+    "from": [
+      0,
+      0,
+      40
+    ],
+    "wanted": [
+      0,
+      0,
+      0
+    ],
+    "finalChest": [
+      0,
+      0,
+      0
+    ],
+    "residualSpeed": 20,
+    "geometry": [
+      -5.00525903701782,
+      4.08080196380615
+    ]
+  },
+  {
+    "label": "6m gate yaw 90 degrees (local z becomes lateral)",
+    "hit": false,
+    "from": [
+      0,
+      0,
+      40
+    ],
+    "wanted": [
+      0,
+      0,
+      0
+    ],
+    "finalChest": [
+      0,
+      0,
+      0
+    ],
+    "residualSpeed": 20,
+    "geometry": [
+      -7.55703353881836,
+      4.31500005722046
+    ]
+  },
+  {
+    "label": "6m gate moving roll pose",
+    "hit": false,
+    "from": [
+      0,
+      0,
+      40
+    ],
+    "wanted": [
+      0,
+      0,
+      0
+    ],
+    "finalChest": [
+      0,
+      0,
+      0
+    ],
+    "residualSpeed": 20,
+    "geometry": [
+      -14.277889251709,
+      3.75910592079163
+    ]
+  },
+  {
+    "label": "6m gate extended saber pose",
+    "hit": false,
+    "from": [
+      0,
+      0,
+      40
+    ],
+    "wanted": [
+      0,
+      0,
+      0
+    ],
+    "finalChest": [
+      0,
+      0,
+      0
+    ],
+    "residualSpeed": 20,
+    "geometry": [
+      -8.4061393737793,
+      4.11551141738892
+    ]
+  },
+  {
+    "label": "right shoulder at column",
+    "hit": false,
+    "from": [
+      -8,
+      0,
+      0
+    ],
+    "wanted": [
+      0,
+      0,
+      0
+    ],
+    "finalChest": [
+      0,
+      0,
+      0
+    ],
+    "residualSpeed": 8,
+    "geometry": [
+      -4.08083915710449,
+      4.08080196380615
+    ]
+  },
+  {
+    "label": "raised left shield at column",
+    "hit": false,
+    "from": [
+      8,
+      0,
+      0
+    ],
+    "wanted": [
+      0,
+      0,
+      0
+    ],
+    "finalChest": [
+      0,
+      0,
+      0
+    ],
+    "residualSpeed": 8,
+    "geometry": [
+      -3.58014535903931,
+      0.957968056201935
+    ]
+  },
+  {
+    "label": "backpack at wall",
+    "hit": false,
+    "from": [
+      0,
+      0,
+      -8
+    ],
+    "wanted": [
+      0,
+      0,
+      0
+    ],
+    "finalChest": [
+      0,
+      0,
+      0
+    ],
+    "residualSpeed": 8,
+    "geometry": [
+      0.791998445987701,
+      4.31500005722046
+    ]
+  },
+  {
+    "label": "carried launcher at wall",
+    "hit": false,
+    "from": [
+      0,
+      0,
+      8
+    ],
+    "wanted": [
+      0,
+      0,
+      0
+    ],
+    "finalChest": [
+      0,
+      0,
+      0
+    ],
+    "residualSpeed": 8,
+    "geometry": [
+      -8.1483325958252,
+      0.869257211685181
+    ]
+  },
+  {
+    "label": "80 m/s thin wall",
+    "hit": true,
+    "from": [
+      0,
+      0,
+      8
+    ],
+    "wanted": [
+      0,
+      0,
+      -8
+    ],
+    "finalChest": [
+      0,
+      0,
+      2.7001000014901155
+    ],
+    "residualSpeed": 0,
+    "geometry": ""
+  },
+  {
+    "label": "yard first gantry clear central lane",
+    "hit": false,
+    "from": [
+      0,
+      0,
+      -40
+    ],
+    "wanted": [
+      0,
+      0,
+      -72
+    ],
+    "finalChest": [
+      0,
+      0,
+      -72
+    ],
+    "residualSpeed": 40,
+    "geometry": ""
+  },
+  {
+    "label": "yard first gantry direct strike",
+    "hit": true,
+    "from": [
+      42,
+      0,
+      -40
+    ],
+    "wanted": [
+      42,
+      0,
+      -72
+    ],
+    "finalChest": [
+      42,
+      0,
+      -50.349900762939455
+    ],
+    "residualSpeed": 0,
+    "geometry": ""
+  }
+]

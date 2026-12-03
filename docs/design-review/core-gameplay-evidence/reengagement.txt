@@ -1,0 +1,30 @@
+Godot native / custom / station / ma / close rifle / no wing. L pressed once on entry. Values per row: phase, tracking and source; simulation seconds; telemetry range (not a live enemy measurement when source is none); true pilot-to-enemy separation; speed; fuel; hull; shots; mesh hits; terminal result. Sections log changes of phase/contact and completion.
+
+Fast return; accelerate until <250 m, then brake and fire, 80 s cap
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+RECONTACT ["0 acquiring optical",0.1,87.55815,87.3393478393555,0.47492,99.9494293989207,100.0,0.0,0.0,""]
+RECONTACT ["0 locked optical",0.5,88.1231,87.9044494628906,2.37461,99.7465860272161,100.0,0.0,0.0,""]
+RECONTACT ["0 lost memory",9.4,304.91585,305.034973144531,44.6427,95.2099034071856,100.0,0.0,0.0,""]
+RECONTACT ["1 lost memory",10.0,332.40201,333.32275390625,45.61013,94.7788076086177,100.0,0.0,0.0,""]
+RECONTACT ["1 lost none",14.3,80.0,404.248138427734,14.89851,87.1113072799278,100.0,0.0,0.0,""]
+RECONTACT ["1 acquiring optical",17.4,292.75351,292.606292724609,58.52103,81.5764318587702,100.0,0.0,0.0,""]
+RECONTACT ["1 locked optical",17.8,268.38051,268.230773925781,64.14974,80.8620635429698,100.0,0.0,0.0,""]
+RECONTACT ["2 locked optical",18.2,241.81159,241.656753540039,68.12131,80.2933067914457,100.0,1.0,1.0,""]
+RECONTACT ["2 locked memory",22.0,11.58499,11.4193916320801,58.60891,78.9597289568967,88.0,6.0,6.0,""]
+RECONTACT ["2 lost memory",22.1,12.65662,12.8954057693481,58.34933,78.8803997580859,88.0,6.0,6.0,""]
+RECONTACT ["2 lost none",26.9,80.0,252.722991943359,42.80172,75.1535330230766,88.0,14.0,6.0,""]
+
+Speed-limited return; approach at approx. 9-11 m/s, brake and fire below 289 m
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+RECONTACT ["0 acquiring optical",0.1,87.55815,87.3393478393555,0.47492,99.9494293989207,100.0,0.0,0.0,""]
+RECONTACT ["0 locked optical",0.5,88.1231,87.9044494628906,2.37461,99.7465860272161,100.0,0.0,0.0,""]
+RECONTACT ["0 lost memory",9.4,304.91585,305.034973144531,44.6427,95.2099034071856,100.0,0.0,0.0,""]
+RECONTACT ["1 lost memory",10.0,332.40201,333.32275390625,45.61013,94.7788076086177,100.0,0.0,0.0,""]
+RECONTACT ["1 lost none",14.3,80.0,407.578552246094,8.23294,87.9571242422779,100.0,0.0,0.0,""]
+RECONTACT ["1 lost optical",25.4,300.23001,300.097473144531,9.71418,87.7675397683746,100.0,0.0,0.0,""]
+RECONTACT ["1 acquiring optical",25.5,299.17147,299.039031982422,9.71418,87.7675387400904,100.0,0.0,0.0,""]
+RECONTACT ["1 locked optical",25.9,294.92436,294.792144775391,9.71418,87.7649037518702,100.0,0.0,0.0,""]
+RECONTACT ["2 locked optical",26.6,287.45655,287.315460205078,9.46421,87.7149868491434,100.0,1.0,1.0,""]
+RECONTACT ["2 locked optical",34.775,259.3127,259.185394287109,0.0,86.6590382325743,100.0,13.0,13.0,"success"]

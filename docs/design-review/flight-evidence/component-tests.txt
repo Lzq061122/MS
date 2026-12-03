@@ -1,0 +1,42 @@
+✔ an unchanged linear velocity carries through free rotation; braking takes distance (44.4104ms)
+✔ without jets an articulated sweep recoils and retracing the movement restores heading (16.9507ms)
+✔ joint travel limits constrain rotation until external jets supply the residual (19.5476ms)
+✔ the second grip must physically arrive; occupied arm and gripping limits change maneuver (25.1552ms)
+✔ hold overrides align, roll remains manual, and the requested sightline stays inertial (13.7668ms)
+✔ straight thrust follows the current chest direction; trim and boost do not reset velocity (9.198ms)
+✔ a mouse pitch command still changes elevation when pointing out of the side of the torso (0.3301ms)
+✔ actual mesh hands, support handle and device stay on their physics poses through a grasp (278.4718ms)
+✔ the free hand clears the hip jets during a one-handed hammer cast under thrust (432.5945ms)
+✔ the opposing pads sit on the outside of both grips; moving fingers clear the supporting handle during acquisition, release and a diagonal reversal (106.4391ms)
+✔ the supporting wrist leaves its grip when the carrying arm is at a stop (41.4876ms)
+✔ both shoulder weapons brake into the grip, wrap fingers in sequence and can reverse during withdrawal (162.3457ms)
+✔ a melee stroke moves the free arm and scissors the hips, then releases them for the next weapon (273.5785ms)
+✔ sword and hammer use different guiding fingers and seat all five tips for the loaded stroke (275.9309ms)
+✔ a fast hull meets either side of a thin wall and retains tangential drift and eye offset (1.9119ms)
+✔ a grazing hull catches exposed panel edges and corners even when its centre ray clears (1.7154ms)
+✔ a turning torso can reach a wall even while the centre of mass stays clear (0.3821ms)
+✔ transformed instanced hardware collides at its rendered locations; a visual overlay leaves a clear passage (1.6742ms)
+✔ a two-wall corner removes both inward velocity components without locking the free axis (0.852ms)
+✔ a hull fits through the bastion mouth and comes to rest on the recessed shutter (80.897ms)
+✔ all six translations produce straight thrust about the authored hull, with compensating jets (6.1112ms)
+✔ each pure turning command uses opposite thrusts with zero net translation (0.3576ms)
+✔ shared translation/turn capacity grants the requested priority and honors each physical limit (0.2663ms)
+✔ off-center simultaneous force and torque match the momentum actually integrated into the body (7.7579ms)
+✔ actual model outlets, orientations and plume visibility agree with telemetry in three maneuvers (276.0916ms)
+✔ editable geometry preserves visible triangles, dimensions and animated grips of the drawn model (115.4994ms)
+✔ optical tracking needs a clear view from the sensor and takes time to reacquire (1.7359ms)
+✔ ballistic aim uses relative drift, and impossible or expired intercepts provide no firing solution (0.1602ms)
+✔ panel detail follows head dwell and the hold key latches at contact; movement can interrupt a reach (5.7918ms)
+✔ only raised shield geometry catches front shots and clear sightlines still damage the chassis (479.525ms)
+✔ spent propellant preserves drift, empty energy and empty magazines block real shots (116.7087ms)
+✔ one enemy ray stops on the player shield, an intercepting ally, or the escort ship (357.2255ms)
+✔ regular sortie attackers continue past three real hits until the player hull is disabled (96.7361ms)
+✔ sortie launcher carries four rounds plus one reload, retaining empty state until a new sortie (179.8496ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1457.4723

@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.40 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+AUDIO driver=WASAPI clips=21 ambience=["cabin", "rocket", "turbine"]
+REGULAR TRAINING: mode=training lesson=<null> locked={ "status": "locked", "label": "光学跟踪", "progress": 1.0, "lead": [-1.98810031024988, 5.00174995437502, -61.0002865467553] } target=折肩
+COMBAT short sample rendered frames=1339 real_seconds=8.50606 audio_peak_db=-10.8744449615479 shots=1.0 hits=1.0 render objects=763.0 draw calls=648.0 video_mem_bytes=92417127.0

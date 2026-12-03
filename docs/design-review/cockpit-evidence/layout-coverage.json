@@ -1,0 +1,14 @@
+{
+  "01-glass": {
+    "all_percent": 1.831,
+    "center60x60_percent": 3.333
+  },
+  "02-edge": {
+    "all_percent": 10.754,
+    "center60x60_percent": 3.333
+  },
+  "03-tactical": {
+    "all_percent": 8.857,
+    "center60x60_percent": 3.333
+  }
+}

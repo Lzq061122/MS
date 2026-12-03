@@ -1,0 +1,2271 @@
+{
+  "configurations": {
+    "bare": {
+      "mass": 34050,
+      "center": [
+        0.05717,
+        -2.5032,
+        -0.19618
+      ],
+      "inertiaColumnMajor": [
+        558620.56475,
+        -621.66783,
+        15294.02374,
+        -621.66783,
+        195952.26144,
+        35951.26422,
+        15294.02374,
+        35951.26422,
+        578691.61053
+      ]
+    },
+    "close/rifle": {
+      "mass": 36780,
+      "center": [
+        0.02305,
+        -2.07099,
+        0.1109
+      ],
+      "inertiaColumnMajor": [
+        618882.46487,
+        -12655.31431,
+        -6632.89697,
+        -12655.31431,
+        215838.35112,
+        21951.84831,
+        -6632.89697,
+        21951.84831,
+        658396.13786
+      ]
+    },
+    "close/saber": {
+      "mass": 36780,
+      "center": [
+        0.0885,
+        -2.17013,
+        0.30635
+      ],
+      "inertiaColumnMajor": [
+        620083.03264,
+        -14503.41323,
+        -30842.88496,
+        -14503.41323,
+        238813.48422,
+        -11600.8303,
+        -30842.88496,
+        -11600.8303,
+        647209.54065
+      ]
+    },
+    "close/hammer": {
+      "mass": 36780,
+      "center": [
+        0.07667,
+        -2.2815,
+        0.02078
+      ],
+      "inertiaColumnMajor": [
+        631610.61536,
+        -6726.92454,
+        -14605.79256,
+        -6726.92454,
+        267092.17318,
+        2851.93935,
+        -14605.79256,
+        2851.93935,
+        633281.19295
+      ]
+    },
+    "remote/rifle": {
+      "mass": 37110,
+      "center": [
+        -0.11424,
+        -2.0992,
+        0.2592
+      ],
+      "inertiaColumnMajor": [
+        624686.71672,
+        882.43247,
+        30961.24228,
+        882.43247,
+        234330.13289,
+        19664.41153,
+        30961.24228,
+        19664.41153,
+        655377.14166
+      ]
+    },
+    "remote/bazooka": {
+      "mass": 37110,
+      "center": [
+        0.25117,
+        -2.04649,
+        0.12382
+      ],
+      "inertiaColumnMajor": [
+        639931.91019,
+        -31504.38755,
+        -7357.73631,
+        -31504.38755,
+        236982.36745,
+        26662.92546,
+        -7357.73631,
+        26662.92546,
+        661200.99005
+      ]
+    },
+    "remote/off-rack": {
+      "mass": 36450,
+      "center": [
+        -0.11631,
+        -2.18009,
+        0.21037
+      ],
+      "inertiaColumnMajor": [
+        606138.92828,
+        1225.37457,
+        31168.27563,
+        1225.37457,
+        229002.81921,
+        27760.65475,
+        31168.27563,
+        27760.65475,
+        641343.7105
+      ]
+    },
+    "remote/empty-ledgers": {
+      "mass": 37110,
+      "center": [
+        -0.11424,
+        -2.0992,
+        0.2592
+      ],
+      "inertiaColumnMajor": [
+        624686.71672,
+        882.43247,
+        30961.24228,
+        882.43247,
+        234330.13289,
+        19664.41153,
+        30961.24228,
+        19664.41153,
+        655377.14166
+      ]
+    }
+  },
+  "ports": [
+    {
+      "id": "main-L",
+      "label": "左主喷管",
+      "position": [
+        -1.28505,
+        -1.0585,
+        2.9281
+      ],
+      "forceAxis": [
+        0,
+        0,
+        -1
+      ],
+      "exhaust": [
+        0,
+        0,
+        1
+      ],
+      "normal_N": 90232.5,
+      "boost_N": 171441.75
+    },
+    {
+      "id": "main-R",
+      "label": "右主喷管",
+      "position": [
+        1.28505,
+        -1.0585,
+        2.9281
+      ],
+      "forceAxis": [
+        0,
+        0,
+        -1
+      ],
+      "exhaust": [
+        0,
+        0,
+        1
+      ],
+      "normal_N": 90232.5,
+      "boost_N": 171441.75
+    },
+    {
+      "id": "lat-FR",
+      "label": "前腰右横喷",
+      "position": [
+        1.47245,
+        -1.0585,
+        -1.12648
+      ],
+      "forceAxis": [
+        -1,
+        0,
+        0
+      ],
+      "exhaust": [
+        1,
+        0,
+        0
+      ],
+      "normal_N": 90232.5,
+      "boost_N": 171441.75
+    },
+    {
+      "id": "lat-FL",
+      "label": "前腰左横喷",
+      "position": [
+        -1.47245,
+        -1.0585,
+        -1.12648
+      ],
+      "forceAxis": [
+        1,
+        0,
+        0
+      ],
+      "exhaust": [
+        -1,
+        0,
+        0
+      ],
+      "normal_N": 90232.5,
+      "boost_N": 171441.75
+    },
+    {
+      "id": "lat-AR",
+      "label": "后腰右横喷",
+      "position": [
+        2.35592,
+        -1.0585,
+        2.13967
+      ],
+      "forceAxis": [
+        -1,
+        0,
+        0
+      ],
+      "exhaust": [
+        1,
+        0,
+        0
+      ],
+      "normal_N": 90232.5,
+      "boost_N": 171441.75
+    },
+    {
+      "id": "lat-AL",
+      "label": "后腰左横喷",
+      "position": [
+        -2.35592,
+        -1.0585,
+        2.13967
+      ],
+      "forceAxis": [
+        1,
+        0,
+        0
+      ],
+      "exhaust": [
+        -1,
+        0,
+        0
+      ],
+      "normal_N": 90232.5,
+      "boost_N": 171441.75
+    },
+    {
+      "id": "vert-LU",
+      "label": "左舷上喷",
+      "position": [
+        -1.53938,
+        -0.0144,
+        2.13967
+      ],
+      "forceAxis": [
+        0,
+        -1,
+        0
+      ],
+      "exhaust": [
+        0,
+        1,
+        0
+      ],
+      "normal_N": 81720,
+      "boost_N": 155268
+    },
+    {
+      "id": "vert-LD",
+      "label": "左舷下喷",
+      "position": [
+        -1.53938,
+        -2.10259,
+        2.13967
+      ],
+      "forceAxis": [
+        0,
+        1,
+        0
+      ],
+      "exhaust": [
+        0,
+        -1,
+        0
+      ],
+      "normal_N": 81720,
+      "boost_N": 155268
+    },
+    {
+      "id": "vert-RU",
+      "label": "右舷上喷",
+      "position": [
+        1.53938,
+        -0.0144,
+        2.13967
+      ],
+      "forceAxis": [
+        0,
+        -1,
+        0
+      ],
+      "exhaust": [
+        0,
+        1,
+        0
+      ],
+      "normal_N": 81720,
+      "boost_N": 155268
+    },
+    {
+      "id": "vert-RD",
+      "label": "右舷下喷",
+      "position": [
+        1.53938,
+        -2.10259,
+        2.13967
+      ],
+      "forceAxis": [
+        0,
+        1,
+        0
+      ],
+      "exhaust": [
+        0,
+        -1,
+        0
+      ],
+      "normal_N": 81720,
+      "boost_N": 155268
+    },
+    {
+      "id": "ax-DLA",
+      "label": "下背包左后喷",
+      "position": [
+        -0.17402,
+        -2.97268,
+        1.88534
+      ],
+      "forceAxis": [
+        0,
+        0,
+        -1
+      ],
+      "exhaust": [
+        0,
+        0,
+        1
+      ],
+      "normal_N": 85125,
+      "boost_N": 161737.5
+    },
+    {
+      "id": "ax-DRA",
+      "label": "下背包右后喷",
+      "position": [
+        0.17402,
+        -2.97268,
+        1.88534
+      ],
+      "forceAxis": [
+        0,
+        0,
+        -1
+      ],
+      "exhaust": [
+        0,
+        0,
+        1
+      ],
+      "normal_N": 85125,
+      "boost_N": 161737.5
+    },
+    {
+      "id": "ax-DLF",
+      "label": "下背包左前喷",
+      "position": [
+        -0.17402,
+        -2.97268,
+        -1.98318
+      ],
+      "forceAxis": [
+        0,
+        0,
+        1
+      ],
+      "exhaust": [
+        0,
+        0,
+        -1
+      ],
+      "normal_N": 85125,
+      "boost_N": 161737.5
+    },
+    {
+      "id": "ax-DRF",
+      "label": "下背包右前喷",
+      "position": [
+        0.17402,
+        -2.97268,
+        -1.98318
+      ],
+      "forceAxis": [
+        0,
+        0,
+        1
+      ],
+      "exhaust": [
+        0,
+        0,
+        -1
+      ],
+      "normal_N": 85125,
+      "boost_N": 161737.5
+    },
+    {
+      "id": "ax-ULA",
+      "label": "上舱肩左后喷",
+      "position": [
+        -1.63308,
+        0.85569,
+        1.87196
+      ],
+      "forceAxis": [
+        0,
+        0,
+        -1
+      ],
+      "exhaust": [
+        0,
+        0,
+        1
+      ],
+      "normal_N": 85125,
+      "boost_N": 161737.5
+    },
+    {
+      "id": "ax-URA",
+      "label": "上舱肩右后喷",
+      "position": [
+        1.63308,
+        0.85569,
+        1.87196
+      ],
+      "forceAxis": [
+        0,
+        0,
+        -1
+      ],
+      "exhaust": [
+        0,
+        0,
+        1
+      ],
+      "normal_N": 85125,
+      "boost_N": 161737.5
+    },
+    {
+      "id": "ax-ULF",
+      "label": "上舱肩左前喷",
+      "position": [
+        -1.07087,
+        0.85569,
+        -1.43436
+      ],
+      "forceAxis": [
+        0,
+        0,
+        1
+      ],
+      "exhaust": [
+        0,
+        0,
+        -1
+      ],
+      "normal_N": 85125,
+      "boost_N": 161737.5
+    },
+    {
+      "id": "ax-URF",
+      "label": "上舱肩右前喷",
+      "position": [
+        1.07087,
+        0.85569,
+        -1.43436
+      ],
+      "forceAxis": [
+        0,
+        0,
+        1
+      ],
+      "exhaust": [
+        0,
+        0,
+        -1
+      ],
+      "normal_N": 85125,
+      "boost_N": 161737.5
+    }
+  ],
+  "runs": {
+    "acc-z-1-10": {
+      "t": 1.35833,
+      "delta": [
+        0,
+        0,
+        -6.83248
+      ],
+      "speed": 10.06009,
+      "minSpeed": 0.06172,
+      "maxSpeed": 10.06009,
+      "peakAccel": 7.4062,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 1.27344,
+      "energyNet": 0
+    },
+    "acc-z-1-20": {
+      "t": 2.70833,
+      "delta": [
+        0,
+        0,
+        -27.16249
+      ],
+      "speed": 20.05846,
+      "minSpeed": 0.06172,
+      "maxSpeed": 20.05846,
+      "peakAccel": 7.4062,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 2.53906,
+      "energyNet": 0
+    },
+    "acc-z-1-40": {
+      "t": 5.40833,
+      "delta": [
+        0,
+        0,
+        -108.31592
+      ],
+      "speed": 40.05519,
+      "minSpeed": 0.06172,
+      "maxSpeed": 40.05519,
+      "peakAccel": 7.4062,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 5.07031,
+      "energyNet": 0
+    },
+    "acc-z--1-10": {
+      "t": 4.00833,
+      "delta": [
+        0,
+        0,
+        20.08014
+      ],
+      "speed": 10.0192,
+      "minSpeed": 0.02083,
+      "maxSpeed": 10.0192,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 1.06686,
+      "energyNet": 0
+    },
+    "acc-z--1-20": {
+      "t": 8.00833,
+      "delta": [
+        0,
+        0,
+        80.15368
+      ],
+      "speed": 20.01757,
+      "minSpeed": 0.02083,
+      "maxSpeed": 20.01757,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 2.13151,
+      "energyNet": 0
+    },
+    "acc-z--1-40": {
+      "t": 16.00833,
+      "delta": [
+        0,
+        0,
+        320.28116
+      ],
+      "speed": 40.0143,
+      "minSpeed": 0.02083,
+      "maxSpeed": 40.0143,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 4.26079,
+      "energyNet": 0
+    },
+    "acc-x-1-10": {
+      "t": 3.275,
+      "delta": [
+        16.3837,
+        0,
+        0
+      ],
+      "speed": 10.00531,
+      "minSpeed": 0.02546,
+      "maxSpeed": 10.00531,
+      "peakAccel": 3.05506,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 1.74154,
+      "energyNet": 0
+    },
+    "acc-x-1-20": {
+      "t": 6.55,
+      "delta": [
+        65.53479,
+        0,
+        0
+      ],
+      "speed": 20.01062,
+      "minSpeed": 0.02546,
+      "maxSpeed": 20.01062,
+      "peakAccel": 3.05506,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 3.48308,
+      "energyNet": 0
+    },
+    "acc-x-1-40": {
+      "t": 13.1,
+      "delta": [
+        262.13917,
+        0,
+        0
+      ],
+      "speed": 40.02125,
+      "minSpeed": 0.02546,
+      "maxSpeed": 40.02125,
+      "peakAccel": 3.05506,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 6.96616,
+      "energyNet": 0
+    },
+    "acc-x--1-10": {
+      "t": 3.275,
+      "delta": [
+        -16.3837,
+        0,
+        0
+      ],
+      "speed": 10.00531,
+      "minSpeed": 0.02546,
+      "maxSpeed": 10.00531,
+      "peakAccel": 3.05506,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 1.74154,
+      "energyNet": 0
+    },
+    "acc-x--1-20": {
+      "t": 6.55,
+      "delta": [
+        -65.53479,
+        0,
+        0
+      ],
+      "speed": 20.01062,
+      "minSpeed": 0.02546,
+      "maxSpeed": 20.01062,
+      "peakAccel": 3.05506,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 3.48308,
+      "energyNet": 0
+    },
+    "acc-x--1-40": {
+      "t": 13.1,
+      "delta": [
+        -262.13917,
+        0,
+        0
+      ],
+      "speed": 40.02125,
+      "minSpeed": 0.02546,
+      "maxSpeed": 40.02125,
+      "peakAccel": 3.05506,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 6.96616,
+      "energyNet": 0
+    },
+    "acc-y-1-10": {
+      "t": 3.60833,
+      "delta": [
+        0,
+        18.08048,
+        0
+      ],
+      "speed": 10.02151,
+      "minSpeed": 0.02314,
+      "maxSpeed": 10.02151,
+      "peakAccel": 2.77732,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 2.16751,
+      "energyNet": 0
+    },
+    "acc-y-1-20": {
+      "t": 7.20833,
+      "delta": [
+        0,
+        72.15499,
+        0
+      ],
+      "speed": 20.01988,
+      "minSpeed": 0.02314,
+      "maxSpeed": 20.01988,
+      "peakAccel": 2.77732,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 4.33002,
+      "energyNet": 0
+    },
+    "acc-y-1-40": {
+      "t": 14.40833,
+      "delta": [
+        0,
+        288.28639,
+        0
+      ],
+      "speed": 40.01662,
+      "minSpeed": 0.02314,
+      "maxSpeed": 40.01662,
+      "peakAccel": 2.77732,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 8.65504,
+      "energyNet": 0
+    },
+    "acc-y--1-10": {
+      "t": 3.60833,
+      "delta": [
+        0,
+        -18.08048,
+        0
+      ],
+      "speed": 10.02151,
+      "minSpeed": 0.02314,
+      "maxSpeed": 10.02151,
+      "peakAccel": 2.77732,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 2.16751,
+      "energyNet": 0
+    },
+    "acc-y--1-20": {
+      "t": 7.20833,
+      "delta": [
+        0,
+        -72.15499,
+        0
+      ],
+      "speed": 20.01988,
+      "minSpeed": 0.02314,
+      "maxSpeed": 20.01988,
+      "peakAccel": 2.77732,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 4.33002,
+      "energyNet": 0
+    },
+    "acc-y--1-40": {
+      "t": 14.40833,
+      "delta": [
+        0,
+        -288.28639,
+        0
+      ],
+      "speed": 40.01662,
+      "minSpeed": 0.02314,
+      "maxSpeed": 40.01662,
+      "peakAccel": 2.77732,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 8.65504,
+      "energyNet": 0
+    },
+    "back-10": {
+      "t": 3.98333,
+      "delta": [
+        0,
+        0,
+        -20.00289
+      ],
+      "speed": 0.04329,
+      "minSpeed": 0.04329,
+      "maxSpeed": 9.97917,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 1.06021,
+      "energyNet": 0
+    },
+    "X-10": {
+      "t": 3.98333,
+      "delta": [
+        0,
+        0,
+        -20.00289
+      ],
+      "speed": 0.04329,
+      "minSpeed": 0.04329,
+      "maxSpeed": 9.97917,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 1.06021,
+      "energyNet": 0
+    },
+    "jets-X-10": {
+      "t": 3.98333,
+      "delta": [
+        0,
+        0,
+        -20.00289
+      ],
+      "speed": 0.04329,
+      "minSpeed": 0.04329,
+      "maxSpeed": 9.97917,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 1.06021,
+      "energyNet": 0
+    },
+    "flip-10": {
+      "t": 4.61667,
+      "delta": [
+        -1.4172,
+        -0.03409,
+        -39.10749
+      ],
+      "speed": 2.26747,
+      "minSpeed": 2.26747,
+      "maxSpeed": 10,
+      "peakAccel": 7.4062,
+      "peakOmega": 74.09353,
+      "err": 7.90361,
+      "fuel": 3.33509,
+      "energyNet": 0,
+      "turnTime": 3.21667,
+      "residualAtLongitudinalZero": 2.2936
+    },
+    "flip-X-10": {
+      "t": 5.33333,
+      "delta": [
+        -2.24157,
+        -0.03758,
+        -39.11137
+      ],
+      "speed": 0.03652,
+      "minSpeed": 0.03652,
+      "maxSpeed": 10,
+      "peakAccel": 7.4062,
+      "peakOmega": 74.09353,
+      "err": 2.50531,
+      "fuel": 3.70282,
+      "energyNet": 0,
+      "turnTime": 3.21667,
+      "residualAtLongitudinalZero": 2.2936
+    },
+    "reverse-10": {
+      "t": 8.00833,
+      "delta": [
+        0,
+        0,
+        0.07034
+      ],
+      "speed": 10.01757,
+      "minSpeed": 0.00163,
+      "maxSpeed": 10.01757,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 2.13151,
+      "energyNet": 0
+    },
+    "back-20": {
+      "t": 7.98333,
+      "delta": [
+        0,
+        0,
+        -80.01265
+      ],
+      "speed": 0.04492,
+      "minSpeed": 0.04492,
+      "maxSpeed": 19.97917,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 2.12485,
+      "energyNet": 0
+    },
+    "X-20": {
+      "t": 7.98333,
+      "delta": [
+        0,
+        0,
+        -80.01265
+      ],
+      "speed": 0.04492,
+      "minSpeed": 0.04492,
+      "maxSpeed": 19.97917,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 2.12485,
+      "energyNet": 0
+    },
+    "jets-X-20": {
+      "t": 7.98333,
+      "delta": [
+        0,
+        0,
+        -80.01265
+      ],
+      "speed": 0.04492,
+      "minSpeed": 0.04492,
+      "maxSpeed": 19.97917,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 2.12485,
+      "energyNet": 0
+    },
+    "flip-20": {
+      "t": 5.975,
+      "delta": [
+        -4.98444,
+        -0.05017,
+        -91.9771
+      ],
+      "speed": 2.62348,
+      "minSpeed": 2.62348,
+      "maxSpeed": 20,
+      "peakAccel": 7.4062,
+      "peakOmega": 74.09353,
+      "err": 2.61943,
+      "fuel": 5.2202,
+      "energyNet": 0,
+      "turnTime": 3.21667,
+      "residualAtLongitudinalZero": 2.64951
+    },
+    "flip-X-20": {
+      "t": 6.8,
+      "delta": [
+        -6.08632,
+        -0.07428,
+        -91.9654
+      ],
+      "speed": 0.04612,
+      "minSpeed": 0.04612,
+      "maxSpeed": 20,
+      "peakAccel": 7.4062,
+      "peakOmega": 74.09353,
+      "err": 1.21746,
+      "fuel": 5.74933,
+      "energyNet": 0,
+      "turnTime": 3.21667,
+      "residualAtLongitudinalZero": 2.64951
+    },
+    "reverse-20": {
+      "t": 16.00833,
+      "delta": [
+        0,
+        0,
+        0.1145
+      ],
+      "speed": 20.0143,
+      "minSpeed": 0.00326,
+      "maxSpeed": 20.0143,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 4.26079,
+      "energyNet": 0
+    },
+    "back-40": {
+      "t": 15.98333,
+      "delta": [
+        0,
+        0,
+        -320.05175
+      ],
+      "speed": 0.04819,
+      "minSpeed": 0.04819,
+      "maxSpeed": 39.97917,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 4.25414,
+      "energyNet": 0
+    },
+    "X-40": {
+      "t": 15.98333,
+      "delta": [
+        0,
+        0,
+        -320.05175
+      ],
+      "speed": 0.04819,
+      "minSpeed": 0.04819,
+      "maxSpeed": 39.97917,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 4.25414,
+      "energyNet": 0
+    },
+    "jets-X-40": {
+      "t": 15.98333,
+      "delta": [
+        0,
+        0,
+        -320.05175
+      ],
+      "speed": 0.04819,
+      "minSpeed": 0.04819,
+      "maxSpeed": 39.97917,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 4.25414,
+      "energyNet": 0
+    },
+    "flip-40": {
+      "t": 8.675,
+      "delta": [
+        -11.49507,
+        -0.33943,
+        -238.24778
+      ],
+      "speed": 2.23296,
+      "minSpeed": 2.23296,
+      "maxSpeed": 40,
+      "peakAccel": 7.4062,
+      "peakOmega": 74.09353,
+      "err": 0.21625,
+      "fuel": 7.95372,
+      "energyNet": 0,
+      "turnTime": 3.21667,
+      "residualAtLongitudinalZero": 2.25575
+    },
+    "flip-X-40": {
+      "t": 9.375,
+      "delta": [
+        -12.29224,
+        -0.38134,
+        -238.24065
+      ],
+      "speed": 0.03241,
+      "minSpeed": 0.03241,
+      "maxSpeed": 40,
+      "peakAccel": 7.4062,
+      "peakOmega": 74.09353,
+      "err": 0.20235,
+      "fuel": 8.35899,
+      "energyNet": 0,
+      "turnTime": 3.21667,
+      "residualAtLongitudinalZero": 2.25575
+    },
+    "reverse-40": {
+      "t": 32.00833,
+      "delta": [
+        0,
+        0,
+        0.1245
+      ],
+      "speed": 40.00778,
+      "minSpeed": 0.00653,
+      "maxSpeed": 40.00778,
+      "peakAccel": 2.49959,
+      "peakOmega": 0,
+      "err": 0,
+      "fuel": 8.51937,
+      "energyNet": 0
+    },
+    "yaw-limbs-15": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 28.77334,
+      "err": 0.71012,
+      "fuel": 0,
+      "energyNet": 0,
+      "first5": 0.54167,
+      "stable": 1.49167,
+      "err1": 1.9257,
+      "fuel5": 0,
+      "maxWorldH": 0
+    },
+    "yaw-limbs-90": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 41.2659,
+      "err": 67.56429,
+      "fuel": 0,
+      "energyNet": 0,
+      "first5": null,
+      "stable": null,
+      "err1": 68.92221,
+      "fuel5": 0,
+      "maxWorldH": 0
+    },
+    "yaw-limbs-180": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 48.49993,
+      "err": 149.59626,
+      "fuel": 0,
+      "energyNet": 0,
+      "first5": null,
+      "stable": null,
+      "err1": 152.58338,
+      "fuel5": 0,
+      "maxWorldH": 0
+    },
+    "yaw-jets-15": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 22.96155,
+      "err": 0,
+      "fuel": 0.36532,
+      "energyNet": 0,
+      "first5": 0.64167,
+      "stable": 1.375,
+      "err1": 1.27667,
+      "fuel5": 0.36532,
+      "maxWorldH": 86279.14223
+    },
+    "yaw-jets-90": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 60.08704,
+      "err": 0,
+      "fuel": 1.03298,
+      "energyNet": 0,
+      "first5": 1.95,
+      "stable": 2.425,
+      "err1": 54.53372,
+      "fuel5": 1.03295,
+      "maxWorldH": 230853.49837
+    },
+    "yaw-jets-180": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 60.15821,
+      "err": 0.00006,
+      "fuel": 3.37918,
+      "energyNet": 0,
+      "first5": 3.40833,
+      "stable": 4.00833,
+      "err1": 140.68036,
+      "fuel5": 3.37897,
+      "maxWorldH": 502024.46531
+    },
+    "yaw-both-15": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 27.95443,
+      "err": 0.01335,
+      "fuel": 0.48145,
+      "energyNet": 0,
+      "first5": 0.525,
+      "stable": 1.36667,
+      "err1": 1.6707,
+      "fuel5": 0.43406,
+      "maxWorldH": 36325.50616
+    },
+    "yaw-both-90": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 59.4099,
+      "err": 0.02127,
+      "fuel": 2.45307,
+      "energyNet": 0,
+      "first5": 1.93333,
+      "stable": 6.925,
+      "err1": 42.45478,
+      "fuel5": 2.20207,
+      "maxWorldH": 265064.73864
+    },
+    "yaw-both-180": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 74.09353,
+      "err": 0.06505,
+      "fuel": 3.48025,
+      "energyNet": 0,
+      "first5": 3.21667,
+      "stable": 7.85,
+      "err1": 132.57218,
+      "fuel5": 2.29215,
+      "maxWorldH": 344616.49184
+    },
+    "yaw-wrist-hit-15": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 27.69042,
+      "err": 0.0129,
+      "fuel": 0.46821,
+      "energyNet": 0,
+      "first5": 0.525,
+      "stable": 1.375,
+      "err1": 1.68192,
+      "fuel5": 0.41909,
+      "maxWorldH": 35944.5797
+    },
+    "yaw-wrist-hit-90": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 59.4111,
+      "err": 0.02064,
+      "fuel": 2.44965,
+      "energyNet": 0,
+      "first5": 1.93333,
+      "stable": 6.89167,
+      "err1": 42.43355,
+      "fuel5": 2.20003,
+      "maxWorldH": 265001.07103
+    },
+    "yaw-wrist-hit-180": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 71.26285,
+      "err": 0.07453,
+      "fuel": 3.47804,
+      "energyNet": 0,
+      "first5": 3.23333,
+      "stable": 7.04167,
+      "err1": 132.58026,
+      "fuel5": 2.22824,
+      "maxWorldH": 334229.58361
+    },
+    "yaw-shield-15": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 26.35839,
+      "err": 0.00557,
+      "fuel": 0.76052,
+      "energyNet": 72,
+      "first5": 0.65,
+      "stable": 1.25833,
+      "err1": 0.66496,
+      "fuel5": 0.74978,
+      "maxWorldH": 131784.74862
+    },
+    "yaw-shield-90": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 60.25248,
+      "err": 0.00304,
+      "fuel": 1.29844,
+      "energyNet": 72,
+      "first5": 1.975,
+      "stable": 2.64167,
+      "err1": 53.34204,
+      "fuel5": 1.27719,
+      "maxWorldH": 216918.36911
+    },
+    "yaw-shield-180": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 58.9371,
+      "err": 0.02332,
+      "fuel": 3.94138,
+      "energyNet": 72,
+      "first5": 3.50833,
+      "stable": 4.60833,
+      "err1": 136.72868,
+      "fuel5": 3.79126,
+      "maxWorldH": 682317.73753
+    },
+    "yaw-remote-rifle-15": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 23.27793,
+      "err": 0.00292,
+      "fuel": 0.27733,
+      "energyNet": 0,
+      "first5": 0.60833,
+      "stable": 1.63333,
+      "err1": 1.99937,
+      "fuel5": 0.27413,
+      "maxWorldH": 52246.74523
+    },
+    "yaw-remote-rifle-90": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 59.12815,
+      "err": 0.00526,
+      "fuel": 1.42673,
+      "energyNet": 0,
+      "first5": 1.93333,
+      "stable": 3.78333,
+      "err1": 44.49417,
+      "fuel5": 1.41491,
+      "maxWorldH": 249756.07605
+    },
+    "yaw-remote-rifle-180": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 60.67317,
+      "err": 0.02457,
+      "fuel": 3.26049,
+      "energyNet": 0,
+      "first5": 3.45833,
+      "stable": 4.725,
+      "err1": 132.43691,
+      "fuel5": 3.13221,
+      "maxWorldH": 519238.9254
+    },
+    "yaw-bazooka-15": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 22.9299,
+      "err": 0.00236,
+      "fuel": 0.28812,
+      "energyNet": 0,
+      "first5": 0.60833,
+      "stable": 1.60833,
+      "err1": 1.96587,
+      "fuel5": 0.28539,
+      "maxWorldH": 54439.35213
+    },
+    "yaw-bazooka-90": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 58.7195,
+      "err": 0.00658,
+      "fuel": 1.64305,
+      "energyNet": 0,
+      "first5": 1.96667,
+      "stable": 3.86667,
+      "err1": 45.84827,
+      "fuel5": 1.63269,
+      "maxWorldH": 269996.12513
+    },
+    "yaw-bazooka-180": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 60.02077,
+      "err": 0.02926,
+      "fuel": 4.07516,
+      "energyNet": 0,
+      "first5": 3.45,
+      "stable": 5.95833,
+      "err1": 132.87759,
+      "fuel5": 3.36597,
+      "maxWorldH": 758011.8418
+    },
+    "yaw-exchange-15": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 153.89435,
+      "err": 0.00066,
+      "fuel": 3.75887,
+      "energyNet": 0,
+      "first5": 1.15,
+      "stable": 3.625,
+      "err1": 11.72909,
+      "fuel5": 3.70824,
+      "maxWorldH": 343800.94155
+    },
+    "yaw-exchange-90": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 209.10825,
+      "err": 0.01381,
+      "fuel": 3.18269,
+      "energyNet": 0,
+      "first5": 1.55,
+      "stable": 3.59167,
+      "err1": 79.84451,
+      "fuel5": 3.10352,
+      "maxWorldH": 340394.22564
+    },
+    "yaw-exchange-180": {
+      "t": 12,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 166.92634,
+      "err": 0.02447,
+      "fuel": 5.84453,
+      "energyNet": 0,
+      "first5": 3.69167,
+      "stable": 5.58333,
+      "err1": 138.3742,
+      "fuel5": 5.68887,
+      "maxWorldH": 684078.41966
+    },
+    "axis-yaw--1-false": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 60.57829,
+      "err": 0.0309,
+      "fuel": 2.38609,
+      "energyNet": 0
+    },
+    "axis-yaw-1-false": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 59.3924,
+      "err": 0.15789,
+      "fuel": 2.42522,
+      "energyNet": 0
+    },
+    "axis-pitch--1-false": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 57.96908,
+      "err": 0.05812,
+      "fuel": 2.93938,
+      "energyNet": 0
+    },
+    "axis-pitch-1-false": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 57.02849,
+      "err": 0.02935,
+      "fuel": 3.57744,
+      "energyNet": 0
+    },
+    "axis-roll--1-false": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 64.52621,
+      "err": 1.61897,
+      "fuel": 3.39172,
+      "energyNet": 0
+    },
+    "axis-roll-1-false": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 61.58785,
+      "err": 0.07911,
+      "fuel": 2.77889,
+      "energyNet": 0
+    },
+    "axis-yaw--1-true": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 60.30485,
+      "err": 0.06445,
+      "fuel": 1.76582,
+      "energyNet": 0.00007
+    },
+    "axis-yaw-1-true": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 59.3757,
+      "err": 0.11081,
+      "fuel": 1.50511,
+      "energyNet": 0.00014
+    },
+    "axis-pitch--1-true": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 58.46537,
+      "err": 0.06034,
+      "fuel": 2.92352,
+      "energyNet": 0.00024
+    },
+    "axis-pitch-1-true": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 57.06936,
+      "err": 0.03205,
+      "fuel": 3.19464,
+      "energyNet": 0.00047
+    },
+    "axis-roll--1-true": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 65.4802,
+      "err": 0.04262,
+      "fuel": 2.95726,
+      "energyNet": 0.00375
+    },
+    "axis-roll-1-true": {
+      "t": 8,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 61.07863,
+      "err": 0.43374,
+      "fuel": 2.58314,
+      "energyNet": 0.00274
+    },
+    "wrist-step-0": {
+      "t": 1,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 4.14678,
+      "err": 12.16927,
+      "fuel": 0.05314,
+      "energyNet": 0,
+      "firstGunWithin1": 0.31667,
+      "wristFactor": 1
+    },
+    "wrist-step-1": {
+      "t": 1,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 3.98619,
+      "err": 12.17213,
+      "fuel": 0.05293,
+      "energyNet": 0,
+      "firstGunWithin1": 0.325,
+      "wristFactor": 0.79
+    },
+    "wrist-step-2": {
+      "t": 1,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 3.58179,
+      "err": 12.17681,
+      "fuel": 0.05257,
+      "energyNet": 0,
+      "firstGunWithin1": 0.33333,
+      "wristFactor": 0.5800000000000001
+    },
+    "track-0": {
+      "t": 6,
+      "delta": [
+        0,
+        0,
+        0
+      ],
+      "speed": 0,
+      "minSpeed": 0,
+      "maxSpeed": 0,
+      "peakAccel": 0,
+      "peakOmega": 2.28923,
+      "err": 8.56254,
+      "fuel": 0.07599,
+      "energyNet": 36.75,
+      "shots": 7,
+      "hits": 7,
+      "rmsGunError": 1.11202
+    },
+    "track-5": {
+      "t": 6,
+      "delta": [
+        30,
+        0,
+        0
+      ],
+      "speed": 5,
+      "minSpeed": 5,
+      "maxSpeed": 5,
+      "peakAccel": 0,
+      "peakOmega": 8.5239,
+      "err": 8.32256,
+      "fuel": 0.17538,
+      "energyNet": 36.75,
+      "shots": 7,
+      "hits": 7,
+      "rmsGunError": 0.79439
+    },
+    "track-12": {
+      "t": 6,
+      "delta": [
+        72,
+        0,
+        0
+      ],
+      "speed": 12,
+      "minSpeed": 12,
+      "maxSpeed": 12,
+      "peakAccel": 0,
+      "peakOmega": 20.14268,
+      "err": 6.94009,
+      "fuel": 0.67747,
+      "energyNet": 36.75,
+      "shots": 7,
+      "hits": 7,
+      "rmsGunError": 0.91707
+    },
+    "track-20": {
+      "t": 6,
+      "delta": [
+        120,
+        0,
+        0
+      ],
+      "speed": 20,
+      "minSpeed": 20,
+      "maxSpeed": 20,
+      "peakAccel": 0,
+      "peakOmega": 25.90243,
+      "err": 8.33841,
+      "fuel": 1.18319,
+      "energyNet": 36.75,
+      "shots": 7,
+      "hits": 7,
+      "rmsGunError": 1.51469
+    },
+    "compound": {
+      "t": 4,
+      "delta": [
+        14.47121,
+        -3.98862,
+        -8.46105
+      ],
+      "speed": 11.64494,
+      "minSpeed": 0,
+      "maxSpeed": 11.64494,
+      "peakAccel": 5.66503,
+      "peakOmega": 69.84376,
+      "err": 1.17399,
+      "fuel": 5.05303,
+      "energyNet": 0
+    }
+  },
+  "angularPeaks": {
+    "yaw -1 boost=false": {
+      "deg_s2": 2360.31425,
+      "deg_s": 60.57737,
+      "t90": null,
+      "t180": null
+    },
+    "yaw 1 boost=false": {
+      "deg_s2": 2073.67091,
+      "deg_s": 59.39208,
+      "t90": null,
+      "t180": null
+    },
+    "pitch -1 boost=false": {
+      "deg_s2": 372.83407,
+      "deg_s": 56.93422,
+      "t90": null,
+      "t180": null
+    },
+    "pitch 1 boost=false": {
+      "deg_s2": 361.74876,
+      "deg_s": 57.02269,
+      "t90": null,
+      "t180": null
+    },
+    "roll -1 boost=false": {
+      "deg_s2": 647.4748,
+      "deg_s": 62.82882,
+      "t90": 2.31667,
+      "t180": 3.86667
+    },
+    "roll 1 boost=false": {
+      "deg_s2": 291.64001,
+      "deg_s": 61.09934,
+      "t90": 2.33333,
+      "t180": 3.875
+    },
+    "yaw -1 boost=true": {
+      "deg_s2": 2287.3185,
+      "deg_s": 60.30306,
+      "t90": null,
+      "t180": null
+    },
+    "yaw 1 boost=true": {
+      "deg_s2": 1931.9286,
+      "deg_s": 59.32684,
+      "t90": null,
+      "t180": null
+    },
+    "pitch -1 boost=true": {
+      "deg_s2": 419.85853,
+      "deg_s": 56.73631,
+      "t90": null,
+      "t180": null
+    },
+    "pitch 1 boost=true": {
+      "deg_s2": 411.08763,
+      "deg_s": 57.0649,
+      "t90": null,
+      "t180": null
+    },
+    "roll -1 boost=true": {
+      "deg_s2": 629.70968,
+      "deg_s": 63.2089,
+      "t90": 1.93333,
+      "t180": 3.44167
+    },
+    "roll 1 boost=true": {
+      "deg_s2": 311.42092,
+      "deg_s": 61.07767,
+      "t90": 1.9,
+      "t180": 3.41667
+    }
+  },
+  "conservation": [
+    {
+      "cycles": 1,
+      "peakWorld": 0,
+      "peakInternal": 19897.7308,
+      "peakTurn": 0.62839,
+      "finalHeadingError": 0.00022,
+      "finalOmega": 0,
+      "fuel": 0
+    },
+    {
+      "cycles": 10,
+      "peakWorld": 0,
+      "peakInternal": 19897.7308,
+      "peakTurn": 0.6303,
+      "finalHeadingError": 0.00219,
+      "finalOmega": 0,
+      "fuel": 0
+    },
+    {
+      "cycles": 40,
+      "peakWorld": 0,
+      "peakInternal": 19897.7308,
+      "peakTurn": 0.63666,
+      "finalHeadingError": 0.00875,
+      "finalOmega": 0,
+      "fuel": 0
+    }
+  ],
+  "wrist": [
+    {
+      "hits": 0,
+      "t": 0.00833,
+      "error": 11.91679,
+      "wrist": [
+        0,
+        -0.00153,
+        0
+      ],
+      "chest": 0.00432
+    },
+    {
+      "hits": 0,
+      "t": 0.05,
+      "error": 10.2514,
+      "wrist": [
+        -0.00001,
+        -0.03208,
+        0
+      ],
+      "chest": 0.08966
+    },
+    {
+      "hits": 0,
+      "t": 0.1,
+      "error": 6.69132,
+      "wrist": [
+        -0.00007,
+        -0.09732,
+        0
+      ],
+      "chest": 0.26735
+    },
+    {
+      "hits": 0,
+      "t": 0.2,
+      "error": 2.72675,
+      "wrist": [
+        -0.00026,
+        -0.1694,
+        0
+      ],
+      "chest": 0.43287
+    },
+    {
+      "hits": 0,
+      "t": 0.5,
+      "error": 0.12862,
+      "wrist": [
+        -0.0007,
+        -0.21398,
+        0
+      ],
+      "chest": 0.3888
+    },
+    {
+      "hits": 0,
+      "t": 1,
+      "error": 0.04153,
+      "wrist": [
+        -0.00104,
+        -0.21312,
+        0
+      ],
+      "chest": 0.16931
+    },
+    {
+      "hits": 1,
+      "t": 0.00833,
+      "error": 11.93426,
+      "wrist": [
+        0,
+        -0.00121,
+        0
+      ],
+      "chest": 0.00342
+    },
+    {
+      "hits": 1,
+      "t": 0.05,
+      "error": 10.61852,
+      "wrist": [
+        -0.00001,
+        -0.02535,
+        0
+      ],
+      "chest": 0.07075
+    },
+    {
+      "hits": 1,
+      "t": 0.1,
+      "error": 7.2366,
+      "wrist": [
+        -0.00006,
+        -0.08733,
+        0
+      ],
+      "chest": 0.24045
+    },
+    {
+      "hits": 1,
+      "t": 0.2,
+      "error": 2.95283,
+      "wrist": [
+        -0.00025,
+        -0.16532,
+        0
+      ],
+      "chest": 0.42518
+    },
+    {
+      "hits": 1,
+      "t": 0.5,
+      "error": 0.14428,
+      "wrist": [
+        -0.00069,
+        -0.21378,
+        0
+      ],
+      "chest": 0.3927
+    },
+    {
+      "hits": 1,
+      "t": 1,
+      "error": 0.04174,
+      "wrist": [
+        -0.00103,
+        -0.21317,
+        0
+      ],
+      "chest": 0.17217
+    },
+    {
+      "hits": 2,
+      "t": 0.00833,
+      "error": 11.95174,
+      "wrist": [
+        0,
+        -0.00089,
+        0
+      ],
+      "chest": 0.00251
+    },
+    {
+      "hits": 2,
+      "t": 0.05,
+      "error": 10.98569,
+      "wrist": [
+        -0.00001,
+        -0.01861,
+        0
+      ],
+      "chest": 0.05188
+    },
+    {
+      "hits": 2,
+      "t": 0.1,
+      "error": 8.23014,
+      "wrist": [
+        -0.00005,
+        -0.06912,
+        0
+      ],
+      "chest": 0.19026
+    },
+    {
+      "hits": 2,
+      "t": 0.2,
+      "error": 3.36474,
+      "wrist": [
+        -0.00022,
+        -0.15787,
+        0
+      ],
+      "chest": 0.40992
+    },
+    {
+      "hits": 2,
+      "t": 0.5,
+      "error": 0.17292,
+      "wrist": [
+        -0.00067,
+        -0.21338,
+        0
+      ],
+      "chest": 0.3989
+    },
+    {
+      "hits": 2,
+      "t": 1,
+      "error": 0.04204,
+      "wrist": [
+        -0.00103,
+        -0.21326,
+        0
+      ],
+      "chest": 0.17685
+    }
+  ]
+}

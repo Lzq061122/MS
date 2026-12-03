@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.40 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+PHYSICAL_START 0.0 0.0 true
+PHYSICAL_SHOT 0.0 0.03333 1.0 光束步枪未触及折肩 acquiring
+PHYSICAL_SHOT 0.0 0.33333 2.0 光束步枪未触及折肩 acquiring
+PHYSICAL_SHOT 0.0 0.65833 3.0 光束步枪未触及折肩 locked
+PHYSICAL_SHOT 0.0 0.98333 4.0 光束步枪触及折肩胸板 · 1 格剩余 locked
+PHYSICAL_SHOT 0.0 1.30833 5.0 光束步枪触及折肩胸板 · 0 格剩余 locked
+PHYSICAL_END 0.0 1.30833 5.0 2.0 砾鸥胜出
+PHYSICAL_START 0.1 0.1 true
+PHYSICAL_SHOT 0.1 0.10833 1.0 光束步枪未触及折肩 acquiring
+PHYSICAL_SHOT 0.1 0.43333 2.0 光束步枪未触及折肩 locked
+PHYSICAL_SHOT 0.1 0.75833 3.0 光束步枪被断桥或残骸挡住 locked
+PHYSICAL_SHOT 0.1 1.08333 4.0 光束步枪被断桥或残骸挡住 locked
+PHYSICAL_SHOT 0.1 1.40833 5.0 光束步枪触及折肩胸板 · 1 格剩余 lost
+PHYSICAL_SHOT 0.1 1.73333 6.0 光束步枪被断桥或残骸挡住 lost
+PHYSICAL_END 0.1 15.60833 24.0 1.0 折肩胜出
+PHYSICAL_START 0.4 0.4 true
+PHYSICAL_SHOT 0.4 0.40833 1.0 光束步枪未触及折肩 acquiring
+PHYSICAL_SHOT 0.4 0.73333 2.0 光束步枪被断桥或残骸挡住 locked
+PHYSICAL_SHOT 0.4 1.05833 3.0 光束步枪被断桥或残骸挡住 locked
+PHYSICAL_SHOT 0.4 1.38333 4.0 光束步枪触及折肩胸板 · 1 格剩余 lost
+PHYSICAL_SHOT 0.4 1.70833 5.0 光束步枪被断桥或残骸挡住 lost
+PHYSICAL_SHOT 0.4 2.03333 6.0 光束步枪被断桥或残骸挡住 lost
+PHYSICAL_END 0.4 22.0 33.0 1.0 

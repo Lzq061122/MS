@@ -1,0 +1,86 @@
+{
+  "analog-down": [
+    0.0,
+    0.0
+  ],
+  "analog-front": [
+    45.05,
+    7.16
+  ],
+  "analog-left": [
+    10.75,
+    0.0
+  ],
+  "analog-panel": [
+    21.7,
+    6.28
+  ],
+  "analog-rear-quarter": [
+    0.0,
+    0.0
+  ],
+  "analog-right": [
+    10.75,
+    0.0
+  ],
+  "analog-up": [
+    7.56,
+    0.0
+  ],
+  "linear-down": [
+    0.01,
+    0.0
+  ],
+  "linear-front": [
+    68.8,
+    7.17
+  ],
+  "linear-left": [
+    51.33,
+    0.73
+  ],
+  "linear-panel": [
+    52.4,
+    4.33
+  ],
+  "linear-rear-quarter": [
+    37.48,
+    0.0
+  ],
+  "linear-right": [
+    56.63,
+    0.0
+  ],
+  "linear-up": [
+    19.52,
+    0.0
+  ],
+  "panorama-down": [
+    0.0,
+    0.0
+  ],
+  "panorama-front": [
+    57.52,
+    9.49
+  ],
+  "panorama-left": [
+    37.43,
+    0.0
+  ],
+  "panorama-panel": [
+    27.54,
+    8.43
+  ],
+  "panorama-rear-quarter": [
+    23.7,
+    0.0
+  ],
+  "panorama-right": [
+    37.5,
+    0.0
+  ],
+  "panorama-up": [
+    23.74,
+    0.0
+  ]
+}

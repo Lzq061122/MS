@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.40 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+DEFAULT station free
+LAUNCH true lesson={ "stage": 1.0, "completed": 0.0, "total": 5.0, "title": "前向推进", "hint": "按住 W 向前推进，让速度达到 5 米/秒。", "finished": false }
+W 5.12262
+DRIFT 5.18434
+X 0.0
+PAUSE true
+CAB analog
+CAB linear
+L locked
+FINISH 步枪已命中黄色信标。
+飞行 0 分 07 秒　武器使用 1 次　命中 1 次
+首飞课完成 5 / 5 项 首飞课完成

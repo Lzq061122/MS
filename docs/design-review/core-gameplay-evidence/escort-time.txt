@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+
+patrol 1-depart t=0.0 fuel=100.0 ship=5.0
+patrol 1-escort t=2.275 fuel=98.1 ship=5.0
+patrol 1-search t=115.675 fuel=84.8 ship=5.0
+patrol 2-escort t=118.8 fuel=81.9 ship=5.0
+patrol 2-search t=246.71667 fuel=77.2 ship=5.0
+patrol 2-engage t=249.23333 fuel=75.2 ship=5.0
+contact pod locked source=optical shots=5.0 hits=3.0 confirmed=1.0 distance=51.4
+contact pod locked source=optical shots=12.0 hits=10.0 confirmed=2.0 distance=74.3
+patrol 3-escort t=258.71667 fuel=71.2 ship=5.0
+patrol 4-escort t=342.35833 fuel=62.6 ship=5.0
+patrol 4-engage t=471.475 fuel=58.1 ship=5.0
+contact boat locked source=optical shots=18.0 hits=15.0 confirmed=1.0 distance=94.7
+patrol 5-escort t=480.0 fuel=50.0 ship=5.0
+patrol 5-search t=580.31667 fuel=45.3 ship=5.0
+patrol 6-escort t=584.4 fuel=41.6 ship=5.0
+patrol 6-return t=652.675 fuel=28.0 ship=5.0
+patrol 6-complete t=663.95833 fuel=22.7 ship=5.0
+END time=663.95833 result=success failures=0
+depart [2.275, 0.233, 0.0, 0.233, 0.0]
+escort [622.667, 534.3, 0.0, 534.3, 0.0]
+search [9.725, 0.0, 0.0, 0.117, 0.0]
+engage [18.008, 0.0, 0.0, 0.483, 16.325]
+return [11.283, 0.358, 0.0, 0.358, 0.0]
+longest no input 33.367 longest same thrust axes 33.367 axis changes 796 ticks 5533
+final 1.2s of docking [('662.75833', '6.03627', '7.65569162368774'), ('662.875', '5.18744', '7.00558423995972'), ('663.0', '5.18744', '6.3634352684021'), ('663.11667', '4.34462', '5.81517362594604'), ('663.23333', '3.70071', '5.35396718978882'), ('663.35833', '3.64527', '4.9000039100647'), ('663.475', '2.79342', '4.5272068977356'), ('663.6', '2.76351', '4.18176603317261'), ('663.71667', '2.76351', '3.85968089103699'), ('663.83333', '2.76351', '3.53765654563904')]

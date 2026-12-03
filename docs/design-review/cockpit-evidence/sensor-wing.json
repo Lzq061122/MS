@@ -1,0 +1,52 @@
+[
+  {
+    "age": 0.1,
+    "angle_from_chest_to_last_contact": 3.04488808670793,
+    "angle_from_view_to_last_contact": 10.5727264389241,
+    "hp": 100.0,
+    "sample": "front",
+    "source": "optical",
+    "time": 0.25,
+    "wall_dark": false
+  },
+  {
+    "age": 0.0,
+    "angle_from_chest_to_last_contact": 2.29031824239572,
+    "angle_from_view_to_last_contact": 129.619955955052,
+    "hp": 100.0,
+    "sample": "look 129 degrees off front",
+    "source": "optical",
+    "time": 0.75,
+    "wall_dark": false
+  },
+  {
+    "age": 0.1,
+    "angle_from_chest_to_last_contact": 2.01314169535719,
+    "angle_from_view_to_last_contact": 129.246549513127,
+    "hp": 100.0,
+    "sample": "panoramic wall switched off",
+    "source": "optical",
+    "time": 1.0,
+    "wall_dark": true
+  },
+  {
+    "age": 0.1,
+    "angle_from_chest_to_last_contact": 91.7998598036141,
+    "angle_from_view_to_last_contact": 91.1165062073435,
+    "hp": 100.0,
+    "sample": "chest turned 90 degrees",
+    "source": "wing",
+    "time": 5.05,
+    "wall_dark": false
+  },
+  {
+    "age": 0.05,
+    "angle_from_chest_to_last_contact": 90.1040126251591,
+    "angle_from_view_to_last_contact": 3.37230686495083,
+    "hp": 100.0,
+    "sample": "look back toward previous fix without turning chest",
+    "source": "wing",
+    "time": 5.45,
+    "wall_dark": false
+  }
+]

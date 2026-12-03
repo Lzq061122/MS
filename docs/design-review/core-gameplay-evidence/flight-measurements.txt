@@ -1,0 +1,21 @@
+LINEAR {"equip":"close","axis":"z","boost":false,"mass":36780,"accelTime":2.708,"reached":20.058,"coast1s":20.058,"stopTime":8.008,"stopDistance":80.481,"fuel":95.329}
+LINEAR {"equip":"close","axis":"z","boost":true,"mass":36780,"accelTime":1.425,"reached":20.052,"coast1s":20.052,"stopTime":4.217,"stopDistance":42.333,"fuel":95.329}
+LINEAR {"equip":"close","axis":"x","boost":false,"mass":36780,"accelTime":6.55,"reached":20.011,"coast1s":20.011,"stopTime":6.542,"stopDistance":65.535,"fuel":93.038}
+LINEAR {"equip":"close","axis":"x","boost":true,"mass":36780,"accelTime":3.45,"reached":20.026,"coast1s":20.026,"stopTime":3.442,"stopDistance":34.544,"fuel":93.037}
+LINEAR {"equip":"remote","axis":"z","boost":false,"mass":37110,"accelTime":2.725,"reached":20.002,"coast1s":20.002,"stopTime":8.058,"stopDistance":80.75,"fuel":95.077}
+LINEAR {"equip":"remote","axis":"z","boost":true,"mass":37110,"accelTime":1.442,"reached":20.106,"coast1s":20.106,"stopTime":4.267,"stopDistance":42.943,"fuel":95.05}
+LINEAR {"equip":"remote","axis":"x","boost":false,"mass":37110,"accelTime":6.608,"reached":20.009,"coast1s":20.009,"stopTime":6.6,"stopDistance":66.114,"fuel":92.962}
+LINEAR {"equip":"remote","axis":"x","boost":true,"mass":37110,"accelTime":3.483,"reached":20.04,"coast1s":20.04,"stopTime":3.475,"stopDistance":34.902,"fuel":92.955}
+TURN {"mode":"both","deg":15,"angle1":13.329,"maxProgress":15,"first5":0.525,"firstSettled":1.367,"fuel5":0.434,"H":34.11}
+TURN {"mode":"both","deg":180,"angle1":47.428,"maxProgress":179.998,"first5":3.217,"firstSettled":7.058,"fuel5":2.292,"H":155.504}
+ROLL {"mode":"both","times":{"90":2.333,"180":3.875,"360":6.85},"total30":1752.532}
+TURN {"mode":"jets","deg":15,"angle1":13.723,"maxProgress":15,"first5":0.642,"firstSettled":1.375,"fuel5":0.365,"H":0}
+TURN {"mode":"jets","deg":180,"angle1":39.32,"maxProgress":180,"first5":3.408,"firstSettled":4.008,"fuel5":3.379,"H":0.062}
+ROLL {"mode":"jets","times":{"90":2.875,"180":4.367,"360":7.358},"total30":1722.383}
+TURN {"mode":"limbs","deg":15,"angle1":13.074,"maxProgress":14.299,"first5":0.542,"firstSettled":1.492,"fuel5":0,"H":0}
+TURN {"mode":"limbs","deg":180,"angle1":27.417,"maxProgress":30.408,"first5":null,"firstSettled":null,"fuel5":0,"H":0}
+ROLL {"mode":"limbs","times":{},"total30":23.406}
+SUSTAINED both 7.85
+SUSTAINED jets 4.008
+SUSTAINED limbs not in 30 seconds
+FREE W 60 seconds 444.372
