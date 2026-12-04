@@ -3,3 +3,4 @@
 - [CI-001 负责人原始创意：机设、开场至出击](01_CREATIVE_INTENT/CI-001-ENTRY-AND-LAUNCH.md)
 - [DD-001 设计整理及待讨论事项](03_GAME_DESIGN/DD-001-ENTRY-AND-LAUNCH.md)
 规则：原始要求、外部建议、未确认事项分别标记；原始创意增量追加，修改通过后续编号记录，保留原意及否决原因。未经负责人确认，外部建议不得当作既定需求。第三方资产仅在核实模型及底层IP、使用和再分发权利后纳入可发布版本。
+- [CI-002 世界观方向：高达原作世界](01_CREATIVE_INTENT/CI-002-WORLD-DIRECTION.md)
