@@ -120,7 +120,12 @@ export function fitSurveyor(bones){
     const pack=fairing(chest,'Survey mast root '+side,[s*.83,.49,.48],[[-.15,.29,.18,1.18],[.05,.43,.14,1.28],[1.05,.46,.19,1.18],[1.40,.32,.27,.93]],'iron','drive');
     pack.rotation.z=-s*.13;
     fairing(chest,'Survey engine saddle '+side,[s*1.68,-.44,.83],[[-.47,.34,-.07,1.07],[-.27,.50,-.12,1.45],[.34,.55,-.28,1.39],[.65,.29,.10,1.13]],'slate','drive');
-    strut(chest,[s*1.09,.35,.33],[s*1.85,-.28,.93],.19,'iron','Engine trunnion').userData.combatPart='drive';
+    // The sensor carrier clamps onto a load-spreading collar at the tank, with
+    // a second pickup at the chest. The brace no longer ends on a bare silver limb.
+    const collar=fairing(chest,'Survey engine mounting collar '+side,[s*1.49,-.28,.81],[[-.23,.29,-.12,.66],[-.12,.38,-.20,.77],[.15,.34,-.22,.72],[.26,.22,-.12,.55]],'iron','drive');
+    collar.rotation.z=-s*.20;
+    strut(chest,[s*1.03,.43,.44],[s*1.58,-.20,.94],.17,'edge','Forward engine pickup').userData.combatPart='drive';
+    strut(chest,[s*.92,.55,1.12],[s*1.55,-.21,1.29],.15,'slate','Aft engine pickup').userData.combatPart='drive';
     const blade=face(chest,'Folding array blade '+side,[[-.23,-.30],[.21,-.44],[.48,.18],[.63,2.23],[.47,2.84],[-.03,2.55],[-.31,.61]],[s*1.05,1.22,1.26],.34,'slate','drive');
     blade.rotation.z=-s*.36;
     for(let i=0;i<4;i++)face(blade,'Array receiver strip '+i,[[-.22,0],[-.21,.17],[.42,.23],[.44,.05]],[.10,.58+i*.38,-.035],.032,'edge','drive');

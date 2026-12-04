@@ -13,6 +13,7 @@ var indicators:Dictionary={}
 var screens:Array=[]
 var devices:Dictionary={}
 var arms:Array=[]
+var gloves:Array=[]
 var legs:Array=[]
 var flight_hat:Node3D
 var hat_rest:=Vector3.ZERO
@@ -124,6 +125,8 @@ func glass(owner:Node3D,code:int,at:Vector3,yaw:float,pitch:float,w:float)->void
 	housing(pod,Vector3(0,0,.013),w+.018,h+.018,.031,INK)
 	var vp:=SubViewport.new()
 	vp.size=Vector2i(512,288)
+	vp.size_2d_override=vp.size
+	vp.size_2d_override_stretch=true
 	vp.disable_3d=true
 	vp.render_target_update_mode=SubViewport.UPDATE_ONCE
 	add_child(vp)
@@ -186,6 +189,12 @@ func build(target)->void:
 	var tasksign:=box(self,Vector3(.69,-.245,-.74),Vector3(.036,.013,.019),AMBER)
 	tasksign.rotation.y=-.3
 	look_indicator=tasksign
+	for side in [-1.,1.]:
+		var annunciator=housing(self,Vector3(side*.852,.610,-.938),.148,.056,.045,INK)
+		annunciator.rotation=Vector3(.17,-side*.46,0.)
+		var key:="sensor" if side<0 else "actuator"
+		engraved(annunciator,Vector3(-.019,.0,.027),"光学" if side<0 else "机动",.016,PAPER_COLOR)
+		indicators[key]=box(annunciator,Vector3(.050,0,.029),Vector3(.015,.025,.005),STEEL)
 	flight_hat=get_part("rightThumbRocker")
 	if flight_hat:hat_rest=flight_hat.position
 	for side in [-1,1]:
@@ -250,6 +259,19 @@ func update_frame(s:Dictionary)->void:
 	if manual>0:
 		reaching="pin"
 		weight=manual
+	# Open the gripped fingers as the left hand clears its control. Digit transforms
+	# are refreshed from the worker first, so interruptions blend back to the live grip.
+	if manual<=0:
+		# Worker packets omit unchanged joints. Explicit neutral restores the grip
+		# after a service reach even when the next packet only updates the eyes.
+		left_hand.rotate_object_local(Vector3.UP,-.66*weight)
+		for i in 4:
+			var finger:Node3D=get_part("leftFinger"+str(i))
+			finger.rotation.y=(1.0 if i==0 else .42)*weight
+		var thumb:Node3D=get_part("leftThumb")
+		var rocker:Node3D=get_part("leftThumbRocker")
+		thumb.rotation.z=(rocker.rotation.z*.013/.22)+.24*weight
+	for glove in gloves:glove.update_pose()
 	for key in devices:
 		devices[key].position.z=.026-.003*smoothstep(.82,1.,weight) if key==reaching else .026
 	if weight>0 and tip:
@@ -257,22 +279,36 @@ func update_frame(s:Dictionary)->void:
 		var location:=cap.to_global(Vector3(0,0,.0045))
 		var offset:Vector3=location-tip.global_position
 		left_carrier.position=left_carrier.get_parent().global_basis.inverse()*offset*weight
+		left_carrier.position+=Vector3(-.050,.022,.012)*sin(PI*weight)
 		if weight>.99:active_touch_error=tip.global_position.distance_to(location)
 	for pair in arms:solve_arm(pair)
 	for pair in legs:solve_leg(pair,s)
-	var wanted_glance:float=.20*weight
-	head_mount.rotation.y=lerp(head_mount.rotation.y,wanted_glance,1.-exp(-12.*dt))
+	# Helmet and ear defenders move with their wearer. An eye-only yaw put
+	# the stationary ear cup 13 cm directly in front of both side views.
+	head_mount.global_basis=rig.camera.global_basis
 	for key in devices:
 		devices[key].material_override=material(GOLD_COLOR if reaching==key and weight>.88 else (AMBER if key=="power" else PAINT))
 	var sys=s.get("sortie")
-	var active:Dictionary={"power":armed,"comms":wing is Dictionary,"fault":sys is Dictionary and serial>0 and (sys.drive<70 or sys.wrist<70 or sys.hull<95),"pin":s.get("pinned")!=null,"fire_bus":s.fireControl.status=="locked","drive_bus":s.thrust>.03}
+	var active:Dictionary={"sensor":rig.wall.material_override.get_shader_parameter("display_on"),"actuator":sys is Dictionary and sys.drive>=70,"power":armed,"comms":wing is Dictionary,"fault":sys is Dictionary and serial>0 and (sys.drive<70 or sys.wrist<70 or sys.hull<95),"pin":s.get("pinned")!=null,"fire_bus":s.fireControl.status=="locked","drive_bus":s.thrust>.03}
 	for key in indicators:indicators[key].material_override=material((GOLD_COLOR if key=="fault" else Color("#84debd")) if active[key] else Color("#39474a"))
 	previous=s
 	last_serial=serial
 	last_page+=dt
 	if last_page>=.09 or t<.03:
 		last_page=0
-		for pair in screens:
+		for i in screens.size():
+			var pair:Array=screens[i]
+			var glass_mesh:MeshInstance3D=screen_glass[i]
+			# A display approached or rendered at 4K can exceed 512 physical pixels.
+			# Step infrequently between exact multiples of its design canvas.
+			var half:Vector2=glass_mesh.mesh.size*.5
+			if not rig.camera.is_position_behind(glass_mesh.global_position):
+				var a:Vector2=rig.camera.unproject_position(glass_mesh.to_global(Vector3(-half.x,0,0)))
+				var b:Vector2=rig.camera.unproject_position(glass_mesh.to_global(Vector3(half.x,0,0)))
+				var width:float=a.distance_to(b)*get_viewport().scaling_3d_scale
+				var view:SubViewport=pair[1]
+				if width>265 and view.size.x==512:view.size=Vector2i(1024,576)
+				elif width<212 and view.size.x>512:view.size=Vector2i(512,288)
 			pair[0].frame=s
 			pair[0].large=rig.large_type
 			pair[0].contrast=rig.high_contrast

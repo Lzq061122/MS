@@ -349,6 +349,8 @@ test('melee wind-ups, cuts and returns use the visible hand and weapon trajector
 
 test('a tube round travels from the real barrel, and its kick enters vehicle momentum',()=>{
   const { f,arms,range,tick,aimAtMarker }=rig('remote');
+  const events=[];
+  range.onEffects(e=>events.push(e));
   arms.select('bazooka');tick(2);
   f.attitudeJets=true;
   aimAtMarker({align:true});
@@ -357,6 +359,8 @@ test('a tube round travels from the real barrel, and its kick enters vehicle mom
   assert.equal(arms.trigger(),true);
   assert.equal(arms.state.rounds,3);
   assert.equal(range.projectileCount,1);
+  const shot=events.find(e=>e.kind==='muzzle' && e.device==='训练筒弹');
+  assert.equal(shot.shellId,range.visualModels.shells[0].id);
   assert.equal(range.hits,0);
   assert.ok(f.velocity.dot(f.weaponDirection)<0);
   assert.ok(f.worldMomentum.length()>0);
@@ -366,6 +370,24 @@ test('a tube round travels from the real barrel, and its kick enters vehicle mom
   assert.equal(range.hits,1);
   assert.equal(range.projectileCount,0);
   assert.ok(f.position.distanceTo(p)>.1);
+  assert.equal(events.find(e=>e.kind==='surface' && e.device==='训练筒弹').shellId,shot.shellId);
+});
+
+test('both cassette hatches open during real replenishment and return to their stops',()=>{
+  const {arms,hull,tick}=rig('remote');
+  arms.select('bazooka');
+  tick(2);
+  const doors=['L','R'].map(side=>hull.root.getObjectByName('cassetteHinge'+side));
+  for(let i=0;i<4;i++){
+    assert.equal(arms.trigger(),true);
+    tick(.90);
+  }
+  assert.equal(arms.state.rounds,0);
+  assert.ok(doors[0].rotation.z>.54 && doors[1].rotation.z<-.54);
+  tick(2.6);
+  assert.equal(arms.state.rounds,4);
+  assert.equal(doors[0].rotation.z,0);
+  assert.ok(Math.abs(doors[1].rotation.z)<1e-8);
 });
 
 test('detachable units leave mass and rack, retain world poses across weapon switching, score and recharge',()=>{

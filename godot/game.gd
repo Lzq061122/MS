@@ -79,6 +79,7 @@ var selection := 0
 var tick_pending := false
 var configuring := false
 var restarting := false
+@onready var desktop_mouse: bool = get_tree().get_script() == null and DisplayServer.get_name() != "headless" and OS.get_environment("REGZ_ISOLATED_TEST") != "1"
 var running := false
 var started := false
 var damage_display_until := 0
@@ -568,6 +569,8 @@ func _received(packet: Dictionary) -> void:
 				var clip:=""
 				if fx.kind=="muzzle":
 					clip="funnels" if fx.get("device")=="浮游光束" else "bazooka" if fx.get("device")=="训练筒弹" else "rifle"
+				elif fx.kind=="surface" and fx.get("device","")=="训练筒弹":
+					if fx.get("owner")!="enemy" or packet.get("opticalVisible",false):clip="shell-contact"
 				elif fx.kind=="shield":clip="strike"
 				elif fx.kind=="shed":clip="hull-hit" if fx.disabled else "strike"
 				if not clip.is_empty():
@@ -736,6 +739,8 @@ func _toggle_wall() -> void:
 
 
 func _start() -> void:
+	if desktop_mouse and not get_window().has_focus():
+		return
 	if state.is_empty() or configuring or running or not sortie_report.is_empty() or history_open:
 		return
 	if not started:
@@ -767,7 +772,10 @@ func _start() -> void:
 			deck.board()
 		_terminal_mount()
 	rig.show()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if deck.boarding and not rig.first_draw.active:
+		rig.first_draw.prepare(rig,deck,func():return running and deck.boarding and not quitting)
+	if desktop_mouse:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_play("button")
 	for tone in ambience.values():
 		tone.play()
@@ -777,7 +785,8 @@ func _pause() -> void:
 	if not running:
 		return
 	running = false
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if desktop_mouse:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	commands.clear()
 	shot = false
 	deck.stow()
@@ -957,7 +966,7 @@ func _notification(what: int) -> void:
 	if what==NOTIFICATION_WM_CLOSE_REQUEST and is_inside_tree():
 		_quit_game()
 		return
-	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+	if desktop_mouse and what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		restarting = false
 		if running:
 			_pause()
@@ -969,6 +978,7 @@ func _process(delta: float) -> void:
 		rig.hide()
 		rig.surround.render_target_update_mode=SubViewport.UPDATE_DISABLED
 		return
+	if rig.first_draw.active and not deck.boarding:rig.first_draw.reveal(rig)
 	if not rig.visible:rig.show()
 	if not state.is_empty():
 		wall_button.disabled = rig.active_cabin != "panorama"
@@ -986,12 +996,12 @@ func _process(delta: float) -> void:
 			diagnostic_rect.offset_right = minf(menu.size.x * .5 - 8,diagnostic_rect.offset_left + 475)
 			diagnostic_rect.offset_top = -165
 			diagnostic_rect.offset_bottom = 130
-		rig.update_displays(delta,show_model and not inspect_hand,rear,inspect_hand)
+		if not rig.first_draw.active:rig.update_displays(delta,show_model and not inspect_hand,rear,inspect_hand)
 		if running:
 			_set_loop("cabin",.13)
 			_set_loop("rocket",float(state.thrust)*.35)
 			_set_loop("turbine",float(state.jet)*.20)
-	if running and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if desktop_mouse and running and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		_pause()
 
 
@@ -1046,6 +1056,7 @@ func _input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				return
 		if deck.enabled and key in [KEY_ESCAPE,KEY_SPACE] and deck.skip():
+			rig.first_draw.reveal(rig)
 			get_viewport().set_input_as_handled()
 			return
 		if key==KEY_F10 and not running:

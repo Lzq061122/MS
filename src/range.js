@@ -429,7 +429,7 @@ export function createRange(scene) {
       const touch=distance>0?firstContact(projectile.mesh.position,stepVector,distance):null;
       projectile.time+=dt;
       if(touch||projectile.time>=7) {
-        if(touch)register(touch,'训练筒弹');
+        if(touch)register(touch,'训练筒弹',projectile.mesh.id);
         scene.remove(projectile.mesh);
         shells.splice(i,1);
       } else projectile.mesh.position.add(stepVector);
@@ -493,10 +493,10 @@ export function createRange(scene) {
       drill.encounter.report(contact ? device + '被断桥或残骸挡住' : device + '未触及折肩');
     return register(contact, device);
   }
-  function register(contact, device) {
+  function register(contact, device, shellId=null) {
     if(contact){
       const normal=contact.face.normal.clone().transformDirection(contact.object.matrixWorld);
-      emit({kind:'surface',position:contact.point.toArray(),direction:normal.toArray(),device,
+      emit({kind:'surface',position:contact.point.toArray(),direction:normal.toArray(),device,shellId,
         owner:contact.object.userData.target===drill.target&&drill.target?'enemy':'world'});
     }
     if (!contact?.object.userData.target || drill.encounter?.state.outcome) return false;
@@ -508,7 +508,7 @@ export function createRange(scene) {
       if(before) {
         const after=drill.encounter.state.enemy;
         const part=['chest','drive','wrist'].find(k=>after[k]>before[k]);
-        if(part)emit({kind:'shed',owner:'enemy',part,position:contact.point.toArray(),direction:contact.face.normal.clone().transformDirection(contact.object.matrixWorld).toArray(),velocity:drill.target.velocity.toArray(),center:drill.target.position.toArray(),
+        if(part)emit({kind:'shed',owner:'enemy',part,shellId,node:contact.object.name,position:contact.point.toArray(),direction:contact.face.normal.clone().transformDirection(contact.object.matrixWorld).toArray(),velocity:drill.target.velocity.toArray(),center:drill.target.position.toArray(),
           angular:drill.angularVelocity.toArray(),node:contact.object.name,disabled:after.chest>=2||after.drive>0&&after.wrist>0});
       }
       return true;
@@ -537,8 +537,8 @@ export function createRange(scene) {
     return touch?register(touch,device):null;
   }
   function launch(origin,direction,drift) {
-    emit({kind:'muzzle',position:origin.toArray(),direction:direction.toArray(),device:'训练筒弹'});
     const mesh=new THREE.Mesh(shellShape,shellPaint);
+    emit({kind:'muzzle',position:origin.toArray(),direction:direction.toArray(),device:'训练筒弹',shellId:mesh.id});
     mesh.name='训练筒弹';
     mesh.layers.set(EXTERIOR_LAYER);
     mesh.position.copy(origin);

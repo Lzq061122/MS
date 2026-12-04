@@ -1,7 +1,7 @@
 import {dressReefForExport} from '../src/reefDockDress.js';
 import {createForgeFrame} from '../src/forgeFrames.js';
 import {embedForgeMaterials} from './forge-textures.mjs';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { deflateSync, crc32 } from 'node:zlib';
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
@@ -141,7 +141,13 @@ async function exportModel(root, filename, folder, manifest) {
     if (node.isInstancedMesh) bakeInstances(node);
   }
   const glb = await new GLTFExporter().parseAsync(model,{onlyVisible:false,binary:true,trs:true});
-  await writeFile(new URL(filename+'.glb',folder),await embedForgeMaterials(glb));
+  let packed=await embedForgeMaterials(glb);
+  if(filename.startsWith('hull-')){
+    const {fitGullSkin}=await import('./fit-gull-skin.mjs');
+    const shell=await readFile(new URL('../assets/gull-refit/Gull-A.glb',import.meta.url));
+    packed=fitGullSkin(packed,shell,manifest[filename]);
+  }
+  await writeFile(new URL(filename+'.glb',folder),packed);
 }
 
 export async function buildGodotAssets(folder) {

@@ -21,7 +21,7 @@ static func apply_saved(g:Node)->void:
 static func apply(g:Node,v:Dictionary)->void:
 	var w:Window=g.get_window()
 	var size_id:=clampi(int(v["size"]),0,SIZES.size()-1)
-	var mode:=clampi(int(v.window),0,2)
+	var mode:=1 if OS.get_environment("REGZ_ISOLATED_TEST")=="1" else clampi(int(v.window),0,2)
 	if DisplayServer.get_name()!="headless":
 		w.mode=Window.MODE_FULLSCREEN if mode==2 else Window.MODE_WINDOWED
 		if mode!=2:

@@ -23,7 +23,7 @@ func bus_for(clip:String) -> StringName:
 	match clip:
 		"rocket","turbine","hull-hit","latch","valve","air":
 			return &"Drive"
-		"rifle","bazooka","saber","saber-on","saber-hit","hammer","retract","strike","funnels","drill":
+		"rifle","bazooka","shell-contact","saber","saber-on","saber-hit","hammer","retract","strike","funnels","drill":
 			return &"Weapons"
 		_:
 			return &"Cockpit"

@@ -435,6 +435,7 @@ export class Armament {
     const s=this.state,id=s.selected,refill=id==='rifle'?this.rifleRefill:id==='bazooka'?this.bazookaRefill:0;
     for(const u of s.units)u.readyToFire=u.phase==='deployed'&&u.link&&u.energy>=READY_COST
       && u.aligned && this.timers.funnels<=0;
+    s.bazookaService=this.bazookaRefill>0?1-this.bazookaRefill/3.4:0;
     s.cooldown=Math.max(refill,this.timers[id]);
     s.phase=this.action||(refill>0?'reloading':s.cooldown>0?'cooling':'ready');
     const t=s.exchange?.progress ?? 0;

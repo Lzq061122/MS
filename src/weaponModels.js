@@ -1,6 +1,7 @@
 import { Group } from 'three';
 import { readBlenderMeshes } from './blenderMeshes.js';
 import models from './generated/weaponBlender.js';
+import serviceSkins from './generated/gullWeaponSkin.js';
 import { FUNNEL_EMITTER, RACK_MOUNT } from './armamentLayout.js';
 import { GULL_SCALE } from './gullFrame.js';
 
@@ -10,7 +11,7 @@ export const muzzlePoints = {
 
 // The authored equipment faces +Z. Seat the rigid shell at the simulated exit.
 function fit(parent, asset, source, target, size, keep = () => true) {
-  const art = readBlenderMeshes(models[asset]);
+  const art = readBlenderMeshes(serviceSkins[asset] ?? models[asset]);
   art.name = 'Blender-' + asset;
   for (const part of [...art.children]) if (!keep(part.name)) part.removeFromParent();
   art.rotation.y = Math.PI;
@@ -56,7 +57,21 @@ export function mountWeapon(module, id) {
   }
   const datums = { rifle:[0,.023,2.40265], bazooka:[0,.063,3.52362], saber:[0,.12,.48783] };
   const scales = { rifle:.90, bazooka:.78, saber:.80 };
-  fit(module,id,datums[id],muzzlePoints[id],scales[id],name=>!/^(独立右手握把|装机参考 )/.test(name));
+  const art=fit(module,id,datums[id],muzzlePoints[id],scales[id],name=>!/^(独立右手握把|装机参考 )/.test(name));
+  if(id==='bazooka'){
+    // Upper hinge follows the actual refill cycle. The rear load cell and outlet stay seated.
+    for(const sign of [-1,1]){
+      const side=sign<0?'L':'R', pivot=new Group();
+      pivot.name='cassetteHinge'+side;
+      pivot.position.set(-sign*.295/.78,(.445-art.position.y)/.78,(.83+art.position.z)/.78);
+      art.add(pivot);
+      for(const name of ['Hinged service door','Cartridge access inset','Cartridge service plate','Cartridge door latch']){
+        const leaf=art.getObjectByName(name+' '+side);
+        leaf.position.sub(pivot.position);
+        pivot.add(leaf);
+      }
+    }
+  }
 }
 
 export function mountRack(group, id) {

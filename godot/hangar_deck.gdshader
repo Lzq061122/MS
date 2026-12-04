@@ -34,7 +34,7 @@ void fragment(){
 		float contact=smoothstep(6.7,9.0,distance(p,vec2(6.6,-2.6)));
 		color*=mix(.68,1.,contact);
 	}
-	ALBEDO=color;
+	ALBEDO=OUTPUT_IS_SRGB?color:mix(color/12.92,pow((color+.055)/1.055,vec3(2.4)),step(vec3(.04045),color));
 	METALLIC=.36+.14*stud;
 	ROUGHNESS=rough;
 }

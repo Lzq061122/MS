@@ -3,7 +3,7 @@ render_mode unshaded, cull_front, fog_disabled;
 
 uniform bool display_on = true;
 uniform bool show_seams = true;
-uniform sampler2D feed : filter_linear, repeat_disable;
+uniform sampler2D feed : source_color, filter_linear, repeat_disable;
 
 void fragment() {
 	vec2 tile = UV * vec2(12.0, 6.0);

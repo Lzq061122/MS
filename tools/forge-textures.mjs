@@ -8,7 +8,8 @@ export async function embedForgeMaterials(input){
   const materials=model.materials??[];
   const actors=new Set(materials.map(m=>/^forge-(atlas|aether)-\d+$/.exec(m.name)?.[1]).filter(Boolean));
   const liveries=materials.filter(m=>m.name?.startsWith('fleet-stencil-'));
-  if(!actors.size&&!liveries.length)return bytes;
+  const weapons=materials.filter(m=>m.name?.startsWith('gull-weapon-'));
+  if(!actors.size&&!liveries.length&&!weapons.length)return bytes;
   const parts=[bytes.subarray(28+length)];
   let size=parts[0].length;
   model.images??=[];model.textures??=[];
@@ -49,6 +50,16 @@ export async function embedForgeMaterials(input){
       if(actor==='atlas'&&i===3){mat.emissiveFactor=[.032,.026,.012];pbr.baseColorFactor=[.13,.14,.12,1];}
       if(pbr.baseColorTexture){pbr.metallicFactor=actor==='aether'?.30:.42;pbr.roughnessFactor=.92;}
       Object.assign(target,mat);
+    }
+  }
+  if(weapons.length){
+    const folder=new URL('../assets/gull-weapons/',import.meta.url);
+    const [color,orm,normal]=await Promise.all(['color','orm','normal'].map(name=>texture(new URL(name+'.png',folder),'image/png')));
+    for(const mat of weapons){
+      mat.pbrMetallicRoughness={baseColorFactor:[1,1,1,1],baseColorTexture:{index:color},
+        metallicRoughnessTexture:{index:orm},metallicFactor:1,roughnessFactor:1};
+      mat.normalTexture={index:normal,scale:.6};
+      mat.occlusionTexture={index:orm};
     }
   }
   for(const mat of liveries){

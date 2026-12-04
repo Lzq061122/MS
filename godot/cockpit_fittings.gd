@@ -121,7 +121,8 @@ func pressure_cell():
 	var visor=cab.part(cab.head_mount,visor_mesh,cab.material(Color("#273e49"),true),Vector3(0,-.017,-.013))
 	visor.scale.z=1.07
 	for s in [-1.,1.]:
-		cab.rod(cab.head_mount,Vector3(s*.127,-.027,.005),Vector3(s*.141,-.027,.005),.047,GRAPHITE)
+		var earpiece=cab.rod(cab.head_mount,Vector3(s*.127,-.027,.005),Vector3(s*.141,-.027,.005),.047,GRAPHITE)
+		earpiece.name="HelmetCommsCupLeft" if s<0 else "HelmetCommsCupRight"
 		cab.rod(cab.head_mount,Vector3(s*.14,-.027,.005),Vector3(s*.144,-.027,.005),.025,STEEL)
 		cab.box(cab.head_mount,Vector3(s*.134,-.026,-.028),Vector3(.009,.012,.023),GOLD)
 		rail(cab.head_mount,[Vector3(s*.116,-.066,.033),Vector3(s*.126,-.10,.067),Vector3(s*.118,-.15,.073)],.009,SEAM)
@@ -199,22 +200,5 @@ func pilot(side:float,stem:String):
 		var a:=TAU*k/16.
 		rim.append(Vector3(.077*cos(a),.018,.078*sin(a)))
 	rail(base,rim,.0036,AGE_STEEL)
-	var palm_layers:Array=[]
-	for v in [[-.036,.016,.024],[-.026,.023,.032],[.006,.027,.035],[.031,.022,.03],[.043,.016,.019]]:
-		var row:Array=[]
-		for j in 16:
-			var t:=TAU*j/16.
-			row.append(Vector3(side*.006+cos(t)*v[1],v[0],.006+sin(t)*v[2]))
-		palm_layers.append(row)
 	remove_skin(knuckles)
-	var skin=loft(knuckles,palm_layers,SEAM,"GlovePalm")
-	skin.material_override=cab.fabric
-	for j in 4:
-		var finger=cab.get_part(stem+"Finger"+str(j))
-		if finger:
-			for skin_mesh in finger.get_children():
-				if skin_mesh is MeshInstance3D:skin_mesh.material_override=cab.material(Color("#48545b"))
-			var ridged=cab.housing(finger,Vector3(-side*.009,.006,-.018),.014,.013,.022,GRAPHITE)
-			ridged.rotation.y=side*.35
-		var seam=[Vector3(side*.018,-.028+j*.016,-.02),Vector3(side*.027,-.027+j*.016,.005),Vector3(side*.022,-.021+j*.016,.023)]
-		rail(knuckles,seam,.0016,STEEL)
+	cab.gloves.append(preload("res://crew_glove.gd").new(cab,int(side),stem))

@@ -10,7 +10,8 @@ def metrics(xs):
     if not xs:return {'n':0}
     ys=sorted(xs)
     return {'n':len(ys),'mean_ms':mean(ys),'p99_ms':ys[math.ceil(len(ys)*.99)-1],
-            'peak_ms':ys[-1], 'worst_1pct_fps':1000/mean(ys[-max(1,math.ceil(len(ys)*.01)):])}
+            'peak_ms':ys[-1], 'average_fps':1000/mean(ys),'over_16_67ms':sum(t>16.67 for t in ys),
+            'over_33_3ms':sum(t>33.3 for t in ys),'over_100ms':sum(t>100 for t in ys), 'worst_1pct_fps':1000/mean(ys[-max(1,math.ceil(len(ys)*.01)):])}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -57,7 +58,23 @@ def main():
     rss={}
     for _,all_processes in process['rows']:
         for name,size,_ in all_processes:rss[name]=max(size/1048576,rss.get(name,0))
-    summary={'label':tag,'refresh_hz':engine['screen_hz'],'report_errors':engine['errors'],'fights':engine['fights'],
+    events=engine.get('timeline_us',[])
+    trigger_delays=[]
+    trigger=None
+    for t,event in events:
+        if event=='action.trigger':trigger=t
+        elif event=='action.first_shot' and trigger is not None:
+            trigger_delays.append(round((t-trigger)/1000,3))
+            trigger=None
+    cpu={}
+    runtime=process['rows'][-1][0]-process['rows'][0][0]
+    for _,procs in process['rows']:
+        for name,_,time_s in procs:
+            cpu[name]=max(cpu.get(name,0),time_s)
+    summary={'presentation_condition':process.get('presentation_condition','visible desktop trial'),
+             'physical_display_available':'separate_desktop_windows' not in process,
+             'trigger_to_ack_ms':trigger_delays,'average_process_cpu_cores':{n:t/runtime for n,t in cpu.items()},
+             'label':tag,'refresh_hz':engine['screen_hz'],'report_errors':engine['errors'],'fights':engine['fights'],
              'windows_present_mode':sorted(set(r['PresentMode'] for r in presents if r['PresentMode'])),
              'gpu':engine['gpu'],'stage_display':stage_display,'segments':segments,'load_seconds':load,'peak_working_set_mib':rss}
     (d/f'{tag}-summary.json').write_text(json.dumps(summary,indent=2,ensure_ascii=False),encoding='utf8')

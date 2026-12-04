@@ -14,7 +14,7 @@ var large:=false
 var contrast:=false
 
 func say(x:float,y:float,value:String,px:int,tint:Color,width:float=-1):
-	draw_string(face,Vector2(x,y),value,HORIZONTAL_ALIGNMENT_LEFT,width,roundi(px*(1.13 if large else 1.)),tint)
+	draw_string(face,Vector2(x,y),value,HORIZONTAL_ALIGNMENT_LEFT,width,roundi(px*(1.20 if large else 1.)),tint)
 
 func line(points:Array,tint:Color,w:=2.):
 	draw_polyline(PackedVector2Array(points),tint,w,true)

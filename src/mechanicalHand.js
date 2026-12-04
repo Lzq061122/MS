@@ -42,11 +42,18 @@ export function mountHandles(carrier, mat) {
   const sleeve = new THREE.ExtrudeGeometry(shape, { depth: 0.92, bevelEnabled: false });
   sleeve.rotateX(-Math.PI / 2);
   sleeve.translate(0, -0.46, 0);
+  const gripPaint=mat.rubber.clone();
+  gripPaint.name='gull-weapon-rubber';
+  const uv=sleeve.attributes.uv, xyz=sleeve.attributes.position;
+  for(let i=0;i<uv.count;i++){
+    const u=Math.atan2(xyz.getX(i),xyz.getZ(i))/(2*Math.PI)+.5;
+    uv.setXY(i,(1.045+.91*u)/4,(.045+.91*(xyz.getY(i)/.92+.5))/2);
+  }
   for (const [side, x, y, z] of [
     ['right', -inboard, 0, 0.96 - reach],
     ['left', offset.x+inboard, offset.y, 0.96 + offset.z - reach],
   ]) {
-    const grip = new THREE.Mesh(sleeve, mat.rubber);
+    const grip = new THREE.Mesh(sleeve, gripPaint);
     grip.name = side === 'right' ? 'primaryHandle' : 'supportHandle';
     grip.position.set(x, y, z);
     device.add(grip);

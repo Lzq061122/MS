@@ -100,4 +100,5 @@ func run():
 		var file=FileAccess.open(output.path_join("native-check.json"),FileAccess.WRITE)
 		file.store_string(JSON.stringify({"errors":errors,"runs":results},"  "))
 	print("DEV-COMBAT ",JSON.stringify(results)," errors=",errors)
-	quit(0 if errors.is_empty() else 1)
+	if errors.is_empty():g._quit_game()
+	else:quit(1)

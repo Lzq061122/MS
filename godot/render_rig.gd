@@ -85,6 +85,7 @@ var wall: MeshInstance3D
 var next_frame: Dictionary = {}
 var scenes: Dictionary = {}
 var sortie_assets:=preload("res://sortie_assets.gd").new()
+var first_draw:=preload("res://first_flight_draw.gd").new()
 
 
 func _ready() -> void:
@@ -212,6 +213,13 @@ func _ready() -> void:
 		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		beam.material_override = glow
+		var sheath:=MeshInstance3D.new()
+		sheath.mesh=cylinder
+		sheath.material_override=glow.duplicate()
+		sheath.scale=Vector3(3.3,.999,3.3)
+		sheath.layers=EXTERIOR
+		sheath.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		beam.add_child(sheath)
 		add_child(beam)
 		beam.visible = false
 		beams.append(beam)
@@ -737,7 +745,10 @@ func apply_frame(frame: Dictionary) -> void:
 			var data: Array = frame.beams[i]
 			beam.transform = Transform3D(Basis(_quaternion(data[1])).scaled_local(Vector3(1,data[2],1)),_vector(data[0]))
 			var rgb := int(data[3])
-			beam.material_override.albedo_color = Color((rgb>>16)/255.0,((rgb>>8)&255)/255.0,(rgb&255)/255.0,data[4])
+			var tint:=Color((rgb>>16)/255.0,((rgb>>8)&255)/255.0,(rgb&255)/255.0,data[4])
+			var halo:MeshInstance3D=beam.get_child(0)
+			halo.material_override.albedo_color=Color(tint.r,tint.g,tint.b,tint.a*.19)
+			beam.material_override.albedo_color=tint.lerp(Color(1,1,1,tint.a),.48)
 	_sync_shells(frame.shells)
 	_draw_blade_trail(frame.bladeTrail)
 	_update_friendly_craft(frame)
@@ -745,7 +756,11 @@ func apply_frame(frame: Dictionary) -> void:
 		effects.reset()
 		disabled_flight.clear()
 	for event in frame.get("fx",[]):
-		effects.receive(event,enemy_instance if event.get("owner")=="enemy" else hull_instance,not chase_requested or event.get("owner")!="enemy" or frame.get("opticalVisible",false))
+		var hostile:bool=event.get("owner")=="enemy"
+		var hit_part:Node3D
+		if event.kind=="shed" and not str(event.get("node","")).is_empty():
+			hit_part=_named("enemy-"+active_enemy if hostile else "hull-"+active_loadout,enemy_nodes if hostile else hull_nodes,event.node)
+		effects.receive(event,enemy_instance if hostile else hull_instance,not chase_requested or not hostile or frame.get("opticalVisible",false),hit_part)
 		if event.kind=="shed" and event.disabled and (event.owner=="player" or enemy_nodes.has(0)):
 			var craft:Node3D=pilot if event.owner=="player" else enemy_nodes[0]
 			disabled_flight[event.owner]={"node":weakref(craft),"start":craft.global_transform,"time":Time.get_ticks_msec(),"velocity":_vector(event.velocity),"omega":_vector(event.angular)}
@@ -887,14 +902,14 @@ func _sync_shells(data: Array) -> void:
 		mesh.height = .46
 		var paint := StandardMaterial3D.new()
 		paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		paint.albedo_color = Color("#f6d5a5")
+		paint.albedo_color = Color("#d3c1a3")
 		projectile.mesh = mesh
 		projectile.material_override = paint
 		projectile.layers = EXTERIOR
 		for layer in 2:
 			var tail:=MeshInstance3D.new()
 			tail.mesh=effects.plume
-			tail.material_override=effects.paints.core if layer==0 else effects.paints.halo
+			tail.material_override=effects.paints.core if layer==0 else effects.paints.propellant
 			tail.scale=Vector3(.26,.26,1.15) if layer==0 else Vector3(.46,.46,1.9)
 			tail.position.z=.76 if layer==0 else 1.06
 			tail.layers=EXTERIOR

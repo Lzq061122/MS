@@ -44,6 +44,21 @@ def rifle():
     return snap + .8 * bark * np.exp(-t / .071) + .81 * ring + .92 * kick + .28 * wake
 
 
+def launcher():
+    t=clock(.77)
+    initial=noise(t,1150,6700,87)*np.exp(-t/.032)
+    body=np.sin(phase(53+74*np.exp(-t/.041)))*attack(t,.004)*np.exp(-t/.16)
+    hiss=noise(t,220,1850,88)*attack(t,.018)*np.exp(-t/.102)
+    return .49*initial+1.26*body+.57*hiss
+
+def shell_contact():
+    t=clock(.55)
+    tap=noise(t,700,6600,91)*np.exp(-t/.031)
+    modes=sum(volume*np.sin(2*np.pi*hz*t)*np.exp(-t/decay)
+              for hz,volume,decay in [(177,.63,.116),(382,.40,.076),(691,.22,.063),(1007,.16,.047)])
+    return .78*tap + modes + .30*noise(t,90,560,92)*np.exp(-t/.092)
+
+
 def saber_on():
     t = clock(.62)
     start = phase(np.interp(t, [0, .045, .09, .17, .62], [190, 610, 860, 320, 188]))
@@ -83,6 +98,6 @@ def render(name, signal, peak):
 
 
 if __name__ == "__main__":
-    for name, synth, peak in [("rifle", rifle, .84), ("saber-on", saber_on, .60),
+    for name, synth, peak in [("bazooka", launcher, .88), ("shell-contact", shell_contact, .77), ("rifle", rifle, .84), ("saber-on", saber_on, .60),
                               ("saber", saber, .81), ("saber-hit", saber_hit, .80)]:
         render(name, synth(), peak)

@@ -9,7 +9,7 @@ const CRADLE_LIGHT_LAYER := 1 << 12
 const EYE := Vector3(-1.1,8.6,33.2)
 const PAL := {
 	"deck":"60747d", "plate":"6b7e87", "lightplate":"bfcbc7", "structure":"2e404c",
-	"recess":"1b252b", "edge":"9aabae", "copper":"9d7751", "rail":"d8ad4c", "glass":"233946"
+	"canvas":"a4864e", "coverall":"424e53", "webbing":"384440", "visor":"24363f", "recess":"1b252b", "edge":"9aabae", "copper":"9d7751", "rail":"d8ad4c", "glass":"233946"
 }
 var scene_view := SubViewport.new()
 var panel_view := SubViewport.new()
@@ -28,6 +28,9 @@ var materials := {}
 var meshes := {}
 var face: Font
 var service_lamps: Array[MeshInstance3D] = []
+var service_arm:Node3D
+var wrench_joint:Node3D
+var maintenance_time:=0.0
 var ventilation:AudioStreamPlayer
 var berth_lamp: OmniLight3D
 var returned := false
@@ -170,6 +173,11 @@ func capsule(parent:Node3D,p:Vector3,r:float,h:float,finish:String)->MeshInstanc
 	part.position=p
 	return part
 
+func suit_limb(parent:Node3D,a:Vector3,b:Vector3,r:float,finish:String)->MeshInstance3D:
+	var limb:=capsule(parent,(a+b)*.5,r,a.distance_to(b)+r*.88,finish)
+	limb.quaternion=Quaternion(Vector3.UP,(b-a).normalized())
+	return limb
+
 func inscription(parent:Node3D,line:String,p:Vector3,height:float,color:Color) -> Label3D:
 	var label:=Label3D.new()
 	label.font=face
@@ -212,13 +220,14 @@ func _build_bay()->void:
 	wash.light_energy=1.04
 	wash.light_cull_mask=CRADLE_LIGHT_LAYER
 	var raking:=DirectionalLight3D.new()
+	raking.name="BayRakingLight"
 	world.add_child(raking)
 	raking.rotation_degrees=Vector3(-41,-39,0)
 	raking.light_color=Color("#dce7ed")
 	raking.light_energy=.57
 	raking.shadow_enabled=true
-	raking.shadow_bias=.14
-	raking.shadow_normal_bias=1.8
+	raking.shadow_bias=.060
+	raking.shadow_normal_bias=.78
 	raking.directional_shadow_max_distance=110
 	for setup in [[Vector3(-2,19,13),Vector3(6.2,8.5,-2.8),Color("#ffedd2"),2.0,44.0,false],
 			[Vector3(15.8,16,9),Vector3(6.6,8.0,-2.6),Color("#d9eaf3"),1.35,49.0,false],
@@ -235,6 +244,20 @@ func _build_bay()->void:
 		light.shadow_enabled=setup[5]
 	berth_model=preload("res://art/service_berth.glb").instantiate()
 	world.add_child(berth_model)
+	for part in berth_model.find_children("*","MeshInstance3D",true,false):
+		for i in part.mesh.get_surface_count():
+			var original=part.get_active_material(i)
+			if not original is StandardMaterial3D:continue
+			var id:String=original.resource_name.to_lower()
+			if id not in ["spine","liner","armor","piston","ochre","edge","deck"]:continue
+			var panel:=ShaderMaterial.new()
+			panel.shader=preload("res://berth_panels.gdshader")
+			panel.set_shader_parameter("coating",original.albedo_color)
+			panel.set_shader_parameter("metallic_base",original.metallic)
+			panel.set_shader_parameter("rough_base",original.roughness)
+			panel.set_shader_parameter("plate",id in ["liner","armor","deck"])
+			panel.set_shader_parameter("brushed",id in ["edge","piston"])
+			part.set_surface_override_material(i,panel)
 	var floor_panel:=box(world,Vector3(53,.8,97),Vector3(0,-.45,-7),"deck")
 	var tread:=ShaderMaterial.new()
 	tread.shader=preload("res://hangar_deck.gdshader")
@@ -278,22 +301,34 @@ func _build_bay()->void:
 	worker.name="DeckTechnician"
 	worker.position=Vector3(3.25,0,7.25)
 	worker.rotation.y=.6
-	var jacket:=capsule(worker,Vector3(0,1.20,0),.216,.60,"rail")
+	var jacket:=capsule(worker,Vector3(0,1.20,0),.216,.60,"canvas")
 	jacket.scale.z=.72
 	box(worker,Vector3(.35,.07,.27),Vector3(0,1.03,0),"lightplate")
 	box(worker,Vector3(.33,.064,.25),Vector3(0,.94,0),"structure")
 	var helmet:=capsule(worker,Vector3(0,1.61,0),.15,.34,"lightplate")
 	helmet.scale.z=1.06
-	box(worker,Vector3(.24,.105,.10),Vector3(0,1.61,.115),"glass")
+	var visor:=capsule(worker,Vector3(0,1.604,.046),.148,.30,"visor")
+	visor.scale=Vector3(.99,.40,.96)
+	var collar:=cylinder(worker,Vector3(0,1.464,0),.143,.052,"webbing")
+	collar.scale.z=.90
+	for side in [-1.,1.]:
+		var strap:=box(worker,Vector3(.035,.315,.025),Vector3(side*.102,1.212,.14),"webbing")
+		strap.rotation.z=side*.20
+		box(strap,Vector3(.041,.043,.014),Vector3(0,-.037,.017),"edge")
+		box(worker,Vector3(.085,.072,.031),Vector3(side*.116,1.09,.155),"canvas")
+		var hearing:=capsule(worker,Vector3(side*.142,1.598,.006),.054,.118,"structure")
+		hearing.scale.x=.41
+		box(worker,Vector3(.025,.056,.035),Vector3(side*.158,1.603,.012),"canvas")
 	for side in [-1.,1.]:
 		box(worker,Vector3(.045,.21,.02),Vector3(side*.10,1.26,.147),"lightplate")
 		var knee:=Vector3(side*.13,.48,.03)
-		rod(worker,Vector3(side*.10,.94,0),knee,.16,"structure")
-		rod(worker,knee,Vector3(side*.16,.16,.005),.14,"plate")
+		suit_limb(worker,Vector3(side*.10,.94,0),knee,.095,"coverall")
+		suit_limb(worker,knee,Vector3(side*.16,.16,.005),.079,"coverall")
+		capsule(worker,knee+Vector3(0,0,.046),.077,.152,"webbing").scale.z=.54
 		var elbow:=Vector3(side*.27,1.08,.07)
-		rod(worker,Vector3(side*.18,1.38,0),elbow,.13,"rail")
+		suit_limb(worker,Vector3(side*.18,1.38,0),elbow,.075,"canvas")
 		var hand:=Vector3(side*.19,.94,.25)
-		rod(worker,elbow,hand,.12,"rail")
+		suit_limb(worker,elbow,hand,.063,"canvas")
 		capsule(worker,hand,.066,.15,"structure")
 		box(worker,Vector3(.18,.13,.30),Vector3(side*.16,.08,.045),"recess")
 	box(worker,Vector3(.32,.035,.22),Vector3(0,.95,.25),"plate")
@@ -301,6 +336,52 @@ func _build_bay()->void:
 	world.add_child(second)
 	second.position=Vector3(15.3,5.5,-1.1)
 	second.rotation.y=-1.7
+	# A tethered service driver over the foreground cart. Only the shoulder and
+	# forearm move: the technician's boots remain planted on the flight deck.
+	for item in worker.get_children():
+		if item is MeshInstance3D and item.position.x>.16 and item.position.y>.9 and item.position.y<1.38:
+			item.hide()
+	service_arm=Node3D.new()
+	worker.add_child(service_arm)
+	service_arm.position=Vector3(.18,1.38,0)
+	suit_limb(service_arm,Vector3.ZERO,Vector3(.095,-.24,.075),.075,"canvas")
+	wrench_joint=Node3D.new()
+	service_arm.add_child(wrench_joint)
+	wrench_joint.position=Vector3(.095,-.24,.075)
+	suit_limb(wrench_joint,Vector3.ZERO,Vector3(-.022,-.11,.186),.063,"canvas")
+	capsule(wrench_joint,Vector3(-.022,-.11,.186),.056,.115,"structure")
+	var tool:=box(wrench_joint,Vector3(.075,.085,.19),Vector3(-.022,-.107,.235),"plate")
+	rod(tool,Vector3(0,0,.05),Vector3(0,0,.18),.028,"edge")
+	# Set the service coupling from the extended driver's actual endpoint.
+	service_arm.rotation=Vector3(-.31,.10,0)
+	wrench_joint.rotation=Vector3(-.14,0,0)
+	var drive_tip:=tool.to_global(Vector3(0,0,.18))
+	var fitting:=Node3D.new()
+	worker.add_child(fitting)
+	fitting.global_transform=Transform3D(tool.global_basis,drive_tip)
+	box(fitting,Vector3(.32,.22,.055),Vector3(0,0,.061),"plate")
+	box(fitting,Vector3(.064,.064,.032),Vector3(0,0,.018),"rail")
+	for sign in [-1.,1.]:
+		box(fitting,Vector3(.025,.15,.014),Vector3(sign*.127,.0,.027),"recess")
+		for row in [0,1]:box(fitting,Vector3(.02,.012,.017),Vector3(sign*.127,-.062+.124*row,.023),"edge")
+	box(fitting,Vector3(.10,.012,.010),Vector3(.0,.071,.029),"rail")
+	rod(fitting,Vector3(0,0,.034),Vector3(0,0,.0),.037,"recess")
+	var rack_foot:=worker.to_local(drive_tip)
+	for sign in [-1.,1.]:
+		var foot:=Vector3(rack_foot.x+sign*.12,.09,rack_foot.z+.042)
+		rod(worker,foot,Vector3(foot.x,rack_foot.y-.068,foot.z),.032,"structure")
+		box(worker,Vector3(.09,.07,.11),foot,"recess")
+	service_arm.rotation=Vector3.ZERO
+	wrench_joint.rotation=Vector3.ZERO
+	# Local work light belongs to the inspection cart, below cockpit and craft eyelines.
+	var lamp:=box(worker,Vector3(.23,.11,.08),Vector3(-.33,.91,.47),"edge")
+	box(lamp,Vector3(.193,.073,.014),Vector3(0,.005,.045),"lightplate")
+	var work:=OmniLight3D.new()
+	work.name="FittingWorkLamp"
+	lamp.add_child(work)
+	work.light_color=Color("#ffe8bd")
+	work.light_energy=.72
+	work.omni_range=2.4
 
 	# The boarding sleeve is stowed above the service platform and lowers during transfer.
 	var seal:=Node3D.new()
@@ -535,6 +616,12 @@ func end_inspection()->void:
 func _process(dt:float)->void:
 	if not enabled:return
 	transition_time+=dt
+	if service_arm and wrench_joint:
+		maintenance_time=fmod(maintenance_time+dt,7.6)
+		var reach:=smoothstep(.20,1.55,maintenance_time)*(1.-smoothstep(4.55,6.15,maintenance_time))
+		var ratchet:=sin((maintenance_time-1.55)*7.)*smoothstep(1.55,2.02,maintenance_time)*(1.-smoothstep(3.9,4.35,maintenance_time))
+		service_arm.rotation=Vector3(-.31*reach,.10*reach,0)
+		wrench_joint.rotation=Vector3(-.14*reach,.07*ratchet,.14*ratchet)
 	if ventilation:
 		ventilation.volume_db=-24.0-(16.0*smoothstep(.22,1.55,transition_time) if boarding else 0.0)
 	focus_amount=move_toward(focus_amount,1.0 if detail_view else 0.0,dt*3.6)

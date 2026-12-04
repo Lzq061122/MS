@@ -16,7 +16,7 @@ async function timestamp(url) {
 async function needsBuild() {
   const built = await timestamp(modelStamp);
   if (!built || !await timestamp(new URL('nodes.json',assets))) return true;
-  for await (const file of glob(['src/**/*.js','src/**/*.json','assets/forge/**/*','assets/fleet/*','tools/forge-textures.mjs','assets/audio/*.ogg','tools/*godot*.mjs','package-lock.json'],{cwd:root})) {
+  for await (const file of glob(['src/**/*.js','src/**/*.json','assets/forge/**/*','assets/fleet/*','assets/gull-refit/Gull-A.glb','tools/fit-gull-skin.mjs','assets/gull-weapons/*.png','tools/forge-textures.mjs','assets/audio/*.ogg','tools/*godot*.mjs','package-lock.json'],{cwd:root})) {
     if (await timestamp(new URL(file.replaceAll('\\','/'),root)) > built) return true;
   }
   return false;

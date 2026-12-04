@@ -161,7 +161,7 @@ export function createEnemyDrill(scene, scenery, exteriorLayer, emit=()=>{}) {
     const part=playerPart(contact.object);
     const blocked=systems?.receive(part,shieldFaces.has(contact.object)) ?? false;
     const point=contact.point.toArray();
-    emit({kind:blocked?'shield':'surface',owner:'player',position:point,direction:direction.clone().negate().toArray()});
+    emit({kind:blocked?'shield':'surface',owner:'player',node:contact.object.name,position:point,direction:direction.clone().negate().toArray()});
     if(systems && !blocked && (part!=='shell'||systems.defeated)){
       emit({kind:'shed',owner:'player',part,position:point,direction:direction.clone().negate().toArray(),velocity:flight.velocity.toArray(),center:flight.position.toArray(),
         angular:flight.angularVelocity.clone().applyQuaternion(flight.orientation).toArray(),node:contact.object.name,disabled:systems.defeated});

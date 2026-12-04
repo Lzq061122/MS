@@ -162,16 +162,13 @@ export function makeArmament(k,device,root,legacy,leftElbow,prepare) {
     modules[id]=node;
   }
   const updateRifleCharger=mountRifleCharger(modules.rifle,k);
+  const cassetteDoors=['L','R'].map(side=>modules.bazooka.getObjectByName('cassetteHinge'+side));
   for(const [id,mount] of Object.entries(mounts)){
     modules[id].add(mount);
     mount.scale.setScalar(1);
     if(id==='bazooka')mount.position.fromArray(LAUNCHER_LIFT).negate();
   }
-  beam(modules.rifle,[.15,.46,.14],[.37,.43,1.29],.24,.21,k.blue);
-  beam(modules.rifle,[.37,.43,1.26],[.37,.40,2.25],.27,.26,k.blue);
   band(k,modules.rifle,.37,.40,2.28,.31,.32,.18,k.dark).name='rifleShoulderPad';
-  k.rod(modules.bazooka,[0,.14,.27],[0,.14,2.94],.238,k.blue);
-  k.rod(modules.bazooka,[0,.14,2.65],[0,.14,3.17],.265,k.dark);
   band(k,modules.bazooka,0,-.13,2.79,.45,.18,.64,k.blue);
   band(k,modules.bazooka,0,-.29,2.83,.49,.14,.64,k.dark).name='bazookaShoulderSaddle';
   const links=[];
@@ -277,6 +274,10 @@ export function makeArmament(k,device,root,legacy,leftElbow,prepare) {
   }
   function set(s,gripRoll) {
     updateRifleCharger(s);
+    const service=s?.bazookaService ?? 0;
+    const opening=THREE.MathUtils.smootherstep(service,0,.22)*(1-THREE.MathUtils.smootherstep(service,.72,1));
+    cassetteDoors[0].rotation.z=.58*opening;
+    cassetteDoors[1].rotation.z=-.58*opening;
     const loadout=s?.loadout, active=loadout==='close'||loadout==='remote';
     const held=s?.held || (s?.selected==='funnels'?'rifle':s?.selected) || 'rifle';
     exchange=s?.exchange ?? null;
