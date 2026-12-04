@@ -1,0 +1,29 @@
+✔ rifle uses its real outlet, has six pulses per E-pack, and refills away from its page (406.7817ms)
+✔ the same two modules pass the right shoulder in order before the wrist can fire (347.1863ms)
+✔ rapid slot changes finish the current transfer then honor the last selection (113.9944ms)
+✔ two captive rifle packs alternate socket and charging bay with a clear exchange stroke (148.1954ms)
+✔ blade sweeps with the shoulder; only the tether head scores and it returns (302.6883ms)
+✔ during sideways drift only the head scores at the start and at the crest of the hammer swing (447.2561ms)
+✔ the hand leads the hammer around the short loop and into release (68.9685ms)
+✔ the hammer leaves the loop in motion and the reel draws a bend from the hand to the head (79.1107ms)
+✔ melee wind-ups, cuts and returns use the visible hand and weapon trajectory (146.9536ms)
+✔ a tube round travels from the real barrel, and its kick enters vehicle momentum (91.4761ms)
+✔ detachable units leave mass and rack, retain world poses across weapon switching, score and recharge (101.7204ms)
+✔ carried mass changes acceleration without changing installed nozzle limits (1.11ms)
+✔ remote slots slew during departure, inhibit a misaligned volley, and face the rack before seating (87.5499ms)
+✔ the three units rise and slide back along the three sockets without rotating inside the rack (77.8142ms)
+✔ mid-sweep release retains the moving limbs’ angular momentum and does not kick the torso (117.5632ms)
+✔ mouse travel survives a frame with a fast movement (2.294ms)
+✔ each side can win using actual chest surfaces; opposite drifts change the same swing (732.5445ms)
+✔ damage expires without refresh, simultaneous exits draw, and crossing stops only inward motion (0.66ms)
+✔ a locked release fires from detached emitters without a trigger and pays each cost (376.161ms)
+✔ cover, stale reports and target changes cannot grant a free shot (752.8948ms)
+✔ loss of link, low unit power and manual recall recover each attachment (305.8182ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2692.7611

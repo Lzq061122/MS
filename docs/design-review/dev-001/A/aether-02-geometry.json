@@ -1,0 +1,106 @@
+{
+  "file": "aether-02.glb",
+  "meshcount": 1,
+  "nodes": 21,
+  "triangles": 24310,
+  "skins": [
+    [
+      "root",
+      "pelvis",
+      "chest",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R"
+    ]
+  ],
+  "materials": [
+    "AETHER white steel — reactor emission",
+    "AETHER opaque smoked glass — reactor emission",
+    "AETHER graphite actuators",
+    "AETHER brushed white steel",
+    "AETHER wrist reactor emission"
+  ],
+  "meshNames": [
+    "AETHER_RigidArmor"
+  ],
+  "firstNodes": [
+    "head",
+    "hand.L",
+    "forearm.L",
+    "upper_arm.L",
+    "shoulder.L",
+    "hand.R",
+    "Muzzle_R",
+    "forearm.R",
+    "upper_arm.R",
+    "shoulder.R",
+    "chest",
+    "foot.L",
+    "shin.L",
+    "thigh.L",
+    "foot.R",
+    "shin.R",
+    "thigh.R",
+    "pelvis",
+    "root",
+    "AETHER_02_Armor",
+    "AETHER_02_RIG"
+  ],
+  "clips": [
+    "Backflip",
+    "Collapse",
+    "DodgeRoll",
+    "HitChest",
+    "HitHead",
+    "KneelFire",
+    "Knockback",
+    "PunchCombo",
+    "Run",
+    "Sentinel",
+    "Walk"
+  ],
+  "images": [
+    [
+      "Aether_Emission",
+      "image/png",
+      132480
+    ],
+    [
+      "Aether_Normal",
+      "image/jpeg",
+      440827
+    ],
+    [
+      "Aether_BaseColor",
+      "image/jpeg",
+      756534
+    ],
+    [
+      "Aether_ORM",
+      "image/png",
+      1597214
+    ]
+  ],
+  "sha256": "ed91ecddff69d3de088e475dcf529a5ab410d04b5c61ddb394ed29f482e8ce41",
+  "attrs": [
+    "POSITION",
+    "NORMAL",
+    "TEXCOORD_0",
+    "TEXCOORD_1",
+    "TANGENT",
+    "JOINTS_0",
+    "WEIGHTS_0"
+  ]
+}

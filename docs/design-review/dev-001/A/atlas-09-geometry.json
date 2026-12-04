@@ -1,0 +1,104 @@
+{
+  "file": "atlas-09.glb",
+  "meshcount": 1,
+  "nodes": 21,
+  "triangles": 26519,
+  "skins": [
+    [
+      "root",
+      "pelvis",
+      "chest",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R"
+    ]
+  ],
+  "materials": [
+    "Armor_Reactor_Emission",
+    "Joint housings — blackened steel",
+    "Actuator collars — worn bronze",
+    "Cannon reactor emission"
+  ],
+  "meshNames": [
+    "ATLAS_Retopology_RigidSections"
+  ],
+  "firstNodes": [
+    "head",
+    "hand.L",
+    "forearm.L",
+    "upper_arm.L",
+    "shoulder.L",
+    "hand.R",
+    "Muzzle_R",
+    "forearm.R",
+    "upper_arm.R",
+    "shoulder.R",
+    "chest",
+    "foot.L",
+    "shin.L",
+    "thigh.L",
+    "foot.R",
+    "shin.R",
+    "thigh.R",
+    "pelvis",
+    "root",
+    "ATLAS_09_Armor",
+    "ATLAS_09_RIG"
+  ],
+  "clips": [
+    "Backflip",
+    "Collapse",
+    "HitChest",
+    "HitHead",
+    "KneelFire",
+    "Knockback",
+    "PunchCombo",
+    "Run",
+    "Sentinel",
+    "Walk"
+  ],
+  "images": [
+    [
+      "Atlas_Emission",
+      "image/png",
+      99441
+    ],
+    [
+      "Atlas_Normal",
+      "image/jpeg",
+      529840
+    ],
+    [
+      "Atlas_BaseColor",
+      "image/jpeg",
+      695886
+    ],
+    [
+      "Atlas_ORM",
+      "image/png",
+      1835160
+    ]
+  ],
+  "sha256": "e9e5ec9ffe17fa447992ce0a50f87a5023e6bb8e12bff554c23c130149cedb47",
+  "attrs": [
+    "POSITION",
+    "NORMAL",
+    "TEXCOORD_0",
+    "TEXCOORD_1",
+    "TANGENT",
+    "JOINTS_0",
+    "WEIGHTS_0"
+  ]
+}

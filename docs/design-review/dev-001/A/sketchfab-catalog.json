@@ -1,0 +1,74 @@
+[
+  {
+    "uid": "274590bb7d6541f08e4f9f7e440da596",
+    "name": "Zaku II (rigged)",
+    "faceCount": 100707,
+    "vertexCount": 59163,
+    "isDownloadable": true,
+    "animationCount": 0,
+    "license": {
+      "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+      "label": "CC Attribution",
+      "fullName": "Creative Commons Attribution",
+      "requirements": "Author must be credited. Commercial use is allowed.",
+      "url": "http://creativecommons.org/licenses/by/4.0/",
+      "slug": "by"
+    },
+    "viewerUrl": "https://sketchfab.com/3d-models/zaku-ii-rigged-274590bb7d6541f08e4f9f7e440da596",
+    "author": "Ryanwill679/TrashCG"
+  },
+  {
+    "uid": "59ce6dd6812d4688983a7fdb1bdee226",
+    "name": "MS-05 Zaku I",
+    "faceCount": 2335,
+    "vertexCount": 1409,
+    "isDownloadable": true,
+    "animationCount": 0,
+    "license": {
+      "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+      "label": "CC Attribution",
+      "fullName": "Creative Commons Attribution",
+      "requirements": "Author must be credited. Commercial use is allowed.",
+      "url": "http://creativecommons.org/licenses/by/4.0/",
+      "slug": "by"
+    },
+    "viewerUrl": "https://sketchfab.com/3d-models/ms-05-zaku-i-59ce6dd6812d4688983a7fdb1bdee226",
+    "author": "JUSTGAME"
+  },
+  {
+    "uid": "9388c47e10a947fba12d6a9412a28734",
+    "name": "RX-79[G] Gundam Ground Type",
+    "faceCount": 25158,
+    "vertexCount": 13065,
+    "isDownloadable": true,
+    "animationCount": 4,
+    "license": {
+      "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+      "label": "CC Attribution",
+      "fullName": "Creative Commons Attribution",
+      "requirements": "Author must be credited. Commercial use is allowed.",
+      "url": "http://creativecommons.org/licenses/by/4.0/",
+      "slug": "by"
+    },
+    "viewerUrl": "https://sketchfab.com/3d-models/rx-79g-gundam-ground-type-9388c47e10a947fba12d6a9412a28734",
+    "author": "Ryanwill679/TrashCG"
+  },
+  {
+    "uid": "85c329a2565043c58999afd43506c9a9",
+    "name": "Rx-93 Nu Gundam",
+    "faceCount": 115814,
+    "vertexCount": 59017,
+    "isDownloadable": true,
+    "animationCount": 2,
+    "license": {
+      "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+      "label": "CC Attribution",
+      "fullName": "Creative Commons Attribution",
+      "requirements": "Author must be credited. Commercial use is allowed.",
+      "url": "http://creativecommons.org/licenses/by/4.0/",
+      "slug": "by"
+    },
+    "viewerUrl": "https://sketchfab.com/3d-models/rx-93-nu-gundam-85c329a2565043c58999afd43506c9a9",
+    "author": "Ryanwill679/TrashCG"
+  }
+]

@@ -1,0 +1,24 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.40 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+DECK true tablet lowered, hinged and powered
+DECK true exit requests confirmation
+DECK true physical tablet click opened settings
+DECK true physical toggle changed actual audio control
+DECK true fitting page
+DECK true loadout popup opened in tablet
+DECK true actual loadout changed through projected popup
+DECK true airframe inspection
+DECK true drag rotated the actual equipped cradle
+DECK true inspection wheel changes viewing distance
+DECK true traditional fallback
+DECK true mission form
+DECK true selected custom sortie
+DECK true launch retracts terminal
+DECK true full boarding passage opens live piloting
+DECK true Escape pauses live sortie
+DECK true Escape resumes live sortie
+DECK true real withdrawal result displayed on returned tablet
+DECK true refit returned to hangar
+DECK true saved sortie reachable through tablet
+DECK true skip retract/boarding during second departure

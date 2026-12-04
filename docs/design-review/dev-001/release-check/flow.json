@@ -1,0 +1,107 @@
+[
+  {
+    "check": "tablet lowered, hinged and powered",
+    "ok": true,
+    "test_elapsed_msec": 1287
+  },
+  {
+    "check": "exit requests confirmation",
+    "ok": true,
+    "test_elapsed_msec": 1493
+  },
+  {
+    "check": "physical tablet click opened settings",
+    "ok": true,
+    "test_elapsed_msec": 1501
+  },
+  {
+    "check": "physical toggle changed actual audio control",
+    "ok": true,
+    "test_elapsed_msec": 1506
+  },
+  {
+    "check": "fitting page",
+    "ok": true,
+    "test_elapsed_msec": 1780
+  },
+  {
+    "check": "loadout popup opened in tablet",
+    "ok": true,
+    "test_elapsed_msec": 1880
+  },
+  {
+    "check": "actual loadout changed through projected popup",
+    "ok": true,
+    "test_elapsed_msec": 2099
+  },
+  {
+    "check": "airframe inspection",
+    "ok": true,
+    "test_elapsed_msec": 2343
+  },
+  {
+    "check": "drag rotated the actual equipped cradle",
+    "ok": true,
+    "test_elapsed_msec": 2518
+  },
+  {
+    "check": "inspection wheel changes viewing distance",
+    "ok": true,
+    "test_elapsed_msec": 2518
+  },
+  {
+    "check": "traditional fallback",
+    "ok": true,
+    "test_elapsed_msec": 2783
+  },
+  {
+    "check": "mission form",
+    "ok": true,
+    "test_elapsed_msec": 2820
+  },
+  {
+    "check": "selected custom sortie",
+    "ok": true,
+    "test_elapsed_msec": 2994
+  },
+  {
+    "check": "launch retracts terminal",
+    "ok": true,
+    "test_elapsed_msec": 3294
+  },
+  {
+    "check": "full boarding passage opens live piloting",
+    "ok": true,
+    "test_elapsed_msec": 3599
+  },
+  {
+    "check": "Escape pauses live sortie",
+    "ok": true,
+    "test_elapsed_msec": 3873
+  },
+  {
+    "check": "Escape resumes live sortie",
+    "ok": true,
+    "test_elapsed_msec": 3879
+  },
+  {
+    "check": "real withdrawal result displayed on returned tablet",
+    "ok": true,
+    "test_elapsed_msec": 4049
+  },
+  {
+    "check": "refit returned to hangar",
+    "ok": true,
+    "test_elapsed_msec": 4269
+  },
+  {
+    "check": "saved sortie reachable through tablet",
+    "ok": true,
+    "test_elapsed_msec": 4294
+  },
+  {
+    "check": "skip retract/boarding during second departure",
+    "ok": true,
+    "test_elapsed_msec": 4511
+  }
+]

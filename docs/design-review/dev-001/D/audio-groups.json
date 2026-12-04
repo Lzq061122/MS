@@ -1,0 +1,37 @@
+{
+  "driver": "WASAPI",
+  "errors": [],
+  "master_peaks": [
+    {
+      "Cockpit": 0.157611355185509,
+      "Drive": 0.259820878505707,
+      "Weapons": 0.916666626930237,
+      "muted": "none"
+    },
+    {
+      "Cockpit": 0.157611355185509,
+      "Drive": 0.0,
+      "Weapons": 0.916666626930237,
+      "muted": "Drive"
+    },
+    {
+      "Cockpit": 0.157611355185509,
+      "Drive": 0.259820878505707,
+      "Weapons": 0.0,
+      "muted": "Weapons"
+    },
+    {
+      "Cockpit": 0.0,
+      "Drive": 0.259820878505707,
+      "Weapons": 0.916666626930237,
+      "muted": "Cockpit"
+    }
+  ],
+  "persisted": {
+    "Cockpit": 100,
+    "Drive": 65,
+    "Weapons": 80
+  },
+  "thrust_after_input": 1.0,
+  "thrust_at_idle": 0.0
+}

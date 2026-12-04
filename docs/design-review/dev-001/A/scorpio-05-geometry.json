@@ -1,0 +1,121 @@
+{
+  "file": "scorpio-05.glb",
+  "meshcount": 1,
+  "nodes": 33,
+  "triangles": 30445,
+  "skins": [
+    [
+      "root",
+      "pelvis",
+      "chest",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "tail_01",
+      "tail_02",
+      "tail_03",
+      "tail_04",
+      "tail_05",
+      "tail_06",
+      "tail_07",
+      "tail_08",
+      "tail_09",
+      "tail_10",
+      "tail_11",
+      "stinger"
+    ]
+  ],
+  "materials": [
+    "SCORPIO blackened chitin, desert bronze — venom emission",
+    "SCORPIO graphite actuators",
+    "SCORPIO desert bronze trim",
+    "SCORPIO venom emission"
+  ],
+  "meshNames": [
+    "SCORPIO_RigidArmor"
+  ],
+  "firstNodes": [
+    "head",
+    "hand.L",
+    "forearm.L",
+    "upper_arm.L",
+    "shoulder.L",
+    "hand.R",
+    "forearm.R",
+    "upper_arm.R",
+    "shoulder.R",
+    "chest",
+    "foot.L",
+    "shin.L",
+    "thigh.L",
+    "foot.R",
+    "shin.R",
+    "thigh.R",
+    "Muzzle_Stinger",
+    "stinger",
+    "tail_11",
+    "tail_10",
+    "tail_09",
+    "tail_08",
+    "tail_07",
+    "tail_06",
+    "tail_05",
+    "tail_04",
+    "tail_03",
+    "tail_02",
+    "tail_01",
+    "pelvis"
+  ],
+  "clips": [
+    "Backflip",
+    "ClawSlash",
+    "KneelFire",
+    "Run",
+    "Sentinel",
+    "StingerStrike"
+  ],
+  "images": [
+    [
+      "Scorpio_Emission",
+      "image/png",
+      429571
+    ],
+    [
+      "Scorpio_Normal",
+      "image/jpeg",
+      567270
+    ],
+    [
+      "Scorpio_BaseColor",
+      "image/jpeg",
+      897844
+    ],
+    [
+      "Scorpio_ORM",
+      "image/png",
+      1571783
+    ]
+  ],
+  "sha256": "afb72490df0a7b0f4700403e21b4173f6d10e256e1bdcf358475b6aad053210d",
+  "attrs": [
+    "POSITION",
+    "NORMAL",
+    "TEXCOORD_0",
+    "TEXCOORD_1",
+    "TANGENT",
+    "JOINTS_0",
+    "WEIGHTS_0"
+  ]
+}
