@@ -45,6 +45,8 @@ var settings_page: VBoxContainer
 var fitting_page: VBoxContainer
 var terminal_title: Label
 var home_status: Label
+var home_mission: Label
+var home_action_slot: VBoxContainer
 var mission_field: OptionButton
 var exit_confirm: ConfirmationDialog
 var terminal_page := "home"
@@ -159,6 +161,7 @@ func _ready() -> void:
 			options.apply_saved(self)
 			options.build(settings_page,self)
 	_load_audio()
+	deck.install_ventilation()
 	bridge = Bridge.new()
 	bridge.received.connect(_received)
 	bridge.failed.connect(_bridge_failed)
@@ -178,22 +181,39 @@ func _button(line: String, handler: Callable) -> Button:
 	b.text = line
 	b.custom_minimum_size.y = 39
 	var panel:=StyleBoxFlat.new()
-	panel.bg_color=Color("#20383a")
-	panel.border_color=Color("#47706a")
+	panel.bg_color=Color("#1e3038")
+	panel.border_color=Color("#40555d")
 	panel.set_border_width_all(1)
-	panel.border_width_left=3
+	panel.border_width_left=1
 	panel.content_margin_left=14
 	panel.content_margin_right=12
 	b.add_theme_stylebox_override("normal",panel)
 	var lit:=panel.duplicate() as StyleBoxFlat
-	lit.bg_color=Color("#34564e")
+	lit.bg_color=Color("#344b53")
 	lit.border_color=Color("#c3d9bb")
 	b.add_theme_stylebox_override("hover",lit)
 	var down:=lit.duplicate() as StyleBoxFlat
-	down.bg_color=Color("#426653")
+	down.bg_color=Color("#50615e")
 	b.add_theme_stylebox_override("pressed",down)
 	b.pressed.connect(handler)
 	return b
+
+
+func _deck_link(caption:String,action:Callable)->Button:
+	var link:=_button(caption,action)
+	var line:=StyleBoxFlat.new()
+	line.bg_color=Color.TRANSPARENT
+	line.border_color=Color("#41545a")
+	line.border_width_bottom=1
+	line.content_margin_left=0
+	line.content_margin_right=4
+	link.add_theme_stylebox_override("normal",line)
+	link.add_theme_font_size_override("font_size",16)
+	link.add_theme_color_override("font_color",Color("#cbd8d9"))
+	link.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	link.custom_minimum_size.y=32
+	link.alignment=HORIZONTAL_ALIGNMENT_LEFT
+	return link
 
 
 func _choice(holder: Container, label: String, handler: Callable) -> OptionButton:
@@ -240,14 +260,14 @@ func _build_menu() -> void:
 	tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hangar_panel = PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#14282c")
-	style.border_color = Color("#3e5a60")
+	style.bg_color = Color("#17252d")
+	style.border_color = Color("#40525a")
 	style.set_border_width_all(1)
-	style.border_width_top = 4
-	style.content_margin_left = 22
-	style.content_margin_right = 22
-	style.content_margin_top = 12
-	style.content_margin_bottom = 12
+	style.border_width_top = 1
+	style.content_margin_left = 16
+	style.content_margin_right = 16
+	style.content_margin_top = 10
+	style.content_margin_bottom = 10
 	hangar_panel.add_theme_stylebox_override("panel",style)
 	menu.add_child(hangar_panel)
 	hangar_panel.anchor_bottom = 1
@@ -256,14 +276,14 @@ func _build_menu() -> void:
 	shell.add_theme_constant_override("separation",8)
 	hangar_panel.add_child(shell)
 	var heading := _row(shell)
-	var title := _label("砾港   /   整备控制",26,Color("#edf4ee"))
+	var title := _label("砾港    /    整备台 04",17,Color("#e7e4d8"))
 	terminal_title=title
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_child(title)
 	history_button = _button("返回平板",_terminal_back)
 	heading.add_child(history_button)
-	status = _label("启动飞控中",14,Color("#9edaca"))
-	shell.add_child(status)
+	status = _label("启动飞控中",13,Color("#a9c7bc"))
+	heading.add_child(status)
 	shell.add_child(HSeparator.new())
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -273,23 +293,19 @@ func _build_menu() -> void:
 	pages.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(pages)
 	home_page = _page(pages)
-	home_page.add_theme_constant_override("separation",13)
-	home_page.add_child(_label("砾鸥",34,Color("#eef3e8")))
-	home_status=_wrapped("砾鸥  /  近接配装",18,Color("#a1c5bb"))
+	home_page.add_theme_constant_override("separation",5)
+	home_mission=_label("自由驾驶",32,Color("#f4efdf"))
+	home_page.add_child(home_mission)
+	home_status=_wrapped("砾鸥　/　近接配装",16,Color("#a9bfc3"))
 	home_page.add_child(home_status)
-	for action in [["任务调度","sortie"],["机体与装备","fitting"],["驾驶与显示设置","settings"],["飞行履历","history"]]:
-		var button:=_button(action[0],_terminal_select.bind(action[1]))
-		button.custom_minimum_size.y=55
-		button.alignment=HORIZONTAL_ALIGNMENT_LEFT
-		button.add_theme_font_size_override("font_size",20)
-		home_page.add_child(button)
-	var leave:=_button("退出游戏",_confirm_exit)
-	var utilities:=_row(home_page)
-	leave.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	utilities.add_child(leave)
-	var access:=_button("传统菜单模式  ·  F10",_toggle_standard)
-	access.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	utilities.add_child(access)
+	home_action_slot=VBoxContainer.new()
+	home_page.add_child(home_action_slot)
+	var mission_links:=_row(home_page)
+	mission_links.add_child(_deck_link("任务调度",_terminal_select.bind("sortie")))
+	mission_links.add_child(_deck_link("机体与装备",_terminal_select.bind("fitting")))
+	var service_links:=_row(home_page)
+	service_links.add_child(_deck_link("驾驶与显示设置",_terminal_select.bind("settings")))
+	service_links.add_child(_deck_link("飞行履历",_terminal_select.bind("history")))
 	settings_page=_page(pages)
 	settings_page.add_child(_label("驾驶与显示设置",22,Color("#dfede1")))
 	var audio_toggle:=CheckButton.new()
@@ -302,6 +318,7 @@ func _build_menu() -> void:
 	audio_mix.add_controls(settings_page)
 	var screen_toggle:=_button("传统菜单 / 实体平板 · F10",_toggle_standard)
 	settings_page.add_child(screen_toggle)
+	settings_page.add_child(_button("退出游戏",_confirm_exit))
 	fitting_page=_page(pages)
 	fitting_page.add_child(_label("砾鸥   /   挂载整备",23,Color("#dfede1")))
 	mission_field=_choice(fitting_page,"武器架配置",_select_fitting)
@@ -372,8 +389,19 @@ func _build_menu() -> void:
 	start_actions = VBoxContainer.new()
 	shell.add_child(start_actions)
 	start_button = _button("登机出击",_start)
-	start_button.custom_minimum_size.y = 41
-	start_button.modulate = Color("#c7f4e1")
+	start_button.custom_minimum_size.y = 45
+	var dispatch:=StyleBoxFlat.new()
+	dispatch.bg_color=Color("#ddc387")
+	dispatch.content_margin_left=15
+	dispatch.content_margin_right=15
+	start_button.add_theme_stylebox_override("normal",dispatch)
+	var dispatch_hover:=dispatch.duplicate() as StyleBoxFlat
+	dispatch_hover.bg_color=Color("#f5dfaa")
+	start_button.add_theme_stylebox_override("hover",dispatch_hover)
+	start_button.add_theme_stylebox_override("pressed",dispatch_hover)
+	for tone in ["font_color","font_hover_color","font_pressed_color"]:
+		start_button.add_theme_color_override(tone,Color("#1d2b30"))
+	start_button.add_theme_font_size_override("font_size",20)
 	start_button.disabled = true
 	start_actions.add_child(start_button)
 	var nav := _row(start_actions)
@@ -381,9 +409,12 @@ func _build_menu() -> void:
 	reset_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	reset_button.hide()
 	nav.add_child(reset_button)
-	var help_button := _button("驾驶手册 · H",_toggle_help)
+	var help_button := _deck_link("驾驶手册 · H",_toggle_help)
 	help_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nav.add_child(help_button)
+	var leave:=_deck_link("退出游戏",_confirm_exit)
+	leave.alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	nav.add_child(leave)
 	exit_confirm=ConfirmationDialog.new()
 	exit_confirm.title="结束值勤"
 	exit_confirm.dialog_text="退出砾鸥并关闭游戏？"
@@ -494,13 +525,14 @@ func _received(packet: Dictionary) -> void:
 			rig.apply_frame(packet)
 			if not started or not sortie_report.is_empty():
 				deck.set_craft(rig.hull_instance,packet.loadout)
-				home_status.text="%s\n%s　·　%s" % ["近接配装" if packet.loadout=="close" else "远端配装",MODE_NAMES[mode_choice.current_tab],maps[map_choice.selected][1]]
+				home_mission.text=MODE_NAMES[mode_choice.current_tab]
+				home_status.text="%s　 /　 砾鸥 · %s" % [maps[map_choice.selected][1],"近接配装" if packet.loadout=="close" else "远端配装"]
 				mission_field.select(arm_choice.selected)
 				mission_field.disabled=arm_choice.disabled
 			hud.state = packet
 			start_button.disabled = not sortie_report.is_empty()
 			if not started:
-				status.text = "维修补给完成 · 可以再次出击" if ready_to_launch else "待命 · 选择模式和整备配置"
+				status.text = "补给完成" if ready_to_launch else "●  待命"
 			var message: String = packet.notice
 			if running and packet.get("mission") is Dictionary and previous.get("mission") is Dictionary and previous.mission.notice != packet.mission.notice:
 				message = packet.mission.notice
@@ -627,8 +659,14 @@ func _show_pages() -> void:
 	history_page.visible=history_open
 	history_button.visible=history_open or guide.visible or terminal_page!="home" and not paused
 	start_actions.visible=sortie_report.is_empty() and not history_open and not guide.visible and not settings_page.visible
+	if is_instance_valid(start_button):
+		var action_slot:Container=home_action_slot if home_page.visible else start_actions
+		if start_button.get_parent()!=action_slot:
+			start_button.reparent(action_slot,false)
+			action_slot.move_child(start_button,0)
+	deck.detail_view=not home_page.visible
 	if home_page.visible:
-		terminal_title.text="砾港   /   整备控制"
+		terminal_title.text="砾港    /    整备台 04"
 	elif report_page.visible:
 		terminal_title.text="砾港   /   返港记录"
 	else:

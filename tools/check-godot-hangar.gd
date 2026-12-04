@@ -96,6 +96,28 @@ func wait_state()->void:
 		await process_frame
 	verify(false,"worker returned selected frame")
 
+func berth_layout()->void:
+	var screen_area:=0.0
+	var points:=PackedVector2Array()
+	var panel:Vector2=deck.panel_view.get_visible_rect().size
+	for fraction in [Vector2.ZERO,Vector2.RIGHT,Vector2.ONE,Vector2.DOWN]:
+		points.append(deck.screen_point(panel*fraction))
+	for i in points.size():screen_area+=points[i].cross(points[(i+1)%points.size()])
+	screen_area=absf(screen_area)*.5/root.get_visible_rect().get_area()
+	verify(screen_area<.26,"at rest the physical screen occupies %.1f%% of the frame"%[screen_area*100])
+	var lowest:=INF
+	for piece in deck.craft.find_children("*","MeshInstance3D",true,false):
+		if not piece.mesh or not piece.is_visible_in_tree():continue
+		var bounds:AABB=piece.global_transform*piece.get_aabb()
+		if bounds.position.y>1.3:continue
+		for i in piece.mesh.get_surface_count():
+			for vertex in piece.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]:
+				lowest=minf(lowest,piece.to_global(vertex).y)
+	verify(absf(lowest-.465)<.015,"lowest visible vertex rests on the 0.465 m cradle at %.3f m"%lowest)
+	verify(deck.world.has_node("DeckTechnician") and game.start_button.get_parent()==game.home_action_slot,"technician present and the primary action belongs to the selected mission")
+	if DisplayServer.get_name()!="headless":
+		verify(deck.ventilation!=null and deck.ventilation.playing,"the service fans run in the bay")
+
 func run()->void:
 	root.unfocusable=true
 	change_scene_to_file("res://game.tscn")
@@ -107,6 +129,7 @@ func run()->void:
 	await wait_state()
 	await seconds(.95)
 	verify(deck.powered and game.home_page.visible,"tablet lowered, hinged and powered")
+	berth_layout()
 	await shot("02-ready")
 	await seconds(1.05)
 	await click_control(button("退出游戏"))
@@ -166,6 +189,7 @@ func run()->void:
 	await shot("06b-hatch")
 	await seconds(.39)
 	verify(game.running and not deck.enabled,"full boarding passage opens live piloting")
+	if deck.ventilation:verify(not deck.ventilation.playing,"hangar ventilation stops in space")
 	await seconds(.65)
 	await shot("07-sortie")
 	await seconds(.7)

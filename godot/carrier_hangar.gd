@@ -3,16 +3,20 @@ extends Control
 signal inspection_closed
 signal animation_skipped
 signal mechanism_cue(clip: String)
-const SCREEN_SIZE := Vector2(2.35,2.76)
-const UI_SIZE := Vector2i(600,704)
-const EYE := Vector3(.65,9.07,27.5)
+const SCREEN_SIZE := Vector2(1.94,1.66)
+const UI_SIZE := Vector2i(490,420)
+const CRADLE_LIGHT_LAYER := 1 << 12
+const EYE := Vector3(-1.1,8.6,33.2)
 const PAL := {
-	"deck":"344047", "plate":"495a5f", "lightplate":"a4b0a7", "structure":"232f34",
-	"recess":"131e23", "edge":"687678", "copper":"bc6842", "rail":"c18a45", "glass":"162529"
+	"deck":"60747d", "plate":"6b7e87", "lightplate":"bfcbc7", "structure":"2e404c",
+	"recess":"1b252b", "edge":"9aabae", "copper":"9d7751", "rail":"d8ad4c", "glass":"233946"
 }
 var scene_view := SubViewport.new()
 var panel_view := SubViewport.new()
 var world := Node3D.new()
+var berth_model: Node3D
+var detail_view := false
+var focus_amount := 0.0
 var camera := Camera3D.new()
 var tablet_anchor := Node3D.new()
 var tablet := Node3D.new()
@@ -24,11 +28,13 @@ var materials := {}
 var meshes := {}
 var face: Font
 var service_lamps: Array[MeshInstance3D] = []
+var ventilation:AudioStreamPlayer
 var berth_lamp: OmniLight3D
 var returned := false
 var gangway_shutters: Array[MeshInstance3D] = []
 var terminal_requested := true
 var arm_links: Array[MeshInstance3D] = []
+var cable: Array[MeshInstance3D] = []
 var hinge: Node3D
 var screen: MeshInstance3D
 var screen_material: StandardMaterial3D
@@ -110,6 +116,11 @@ func _ready() -> void:
 func _resize_view() -> void:
 	if size.x<2 or size.y<2: return
 	scene_view.size = Vector2i(get_viewport().get_texture().get_size())
+	if panel_view.size_2d_override==Vector2i.ZERO:
+		panel_view.size_2d_override=UI_SIZE
+		panel_view.size_2d_override_stretch=true
+	var pixel_ratio:=clampf(scene_view.size.y/840.0,1.0,2.8)
+	panel_view.size=Vector2i((Vector2(UI_SIZE)*pixel_ratio).round())
 	_pose_console()
 
 func box(parent: Node3D, dimensions: Vector3, point: Vector3, finish: String) -> MeshInstance3D:
@@ -127,7 +138,7 @@ func box(parent: Node3D, dimensions: Vector3, point: Vector3, finish: String) ->
 
 func rod(parent: Node3D,a:Vector3,b:Vector3,width:float,finish:String,depth:float=0.0) -> MeshInstance3D:
 	var piece := box(parent,Vector3(width,width if depth==0 else depth,a.distance_to(b)),(a+b)*.5,finish)
-	piece.look_at_from_position((a+b)*.5,b,Vector3.RIGHT if absf((b-a).normalized().y)>.96 else Vector3.UP)
+	piece.basis=Basis.looking_at(b-a,Vector3.RIGHT if absf((b-a).normalized().y)>.96 else Vector3.UP)
 	return piece
 
 func cylinder(parent:Node3D, p:Vector3,r:float,h:float,finish:String) -> MeshInstance3D:
@@ -176,135 +187,97 @@ func _build_bay()->void:
 	var env := WorldEnvironment.new()
 	var sky := Environment.new()
 	sky.background_mode=Environment.BG_COLOR
-	sky.background_color=Color("#25333a")
+	sky.background_color=Color("#384651")
+	var interior_sky:=Sky.new()
+	var radiance:=PanoramaSkyMaterial.new()
+	radiance.panorama=preload("res://art/berth_radiance.hdr")
+	interior_sky.sky_material=radiance
+	sky.sky=interior_sky
+	sky.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
+	sky.fog_enabled=true
+	sky.fog_density=.00185
+	sky.fog_light_color=Color("#45565e")
+	sky.fog_aerial_perspective=0.0
 	sky.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
-	sky.ambient_light_color=Color("#bbc9cb")
-	sky.ambient_light_energy=.70
+	sky.ambient_light_color=Color("#b9c7d4")
+	sky.ambient_light_energy=.83
 	env.environment=sky
 	world.add_child(env)
-	var key:=DirectionalLight3D.new()
-	world.add_child(key)
-	key.rotation_degrees=Vector3(-51,-32,0)
-	key.light_color=Color("#fae7d0")
-	key.light_energy=1.75
-	key.shadow_enabled=true
-	key.directional_shadow_max_distance=65
-	for pair in [[Vector3(11,14,-2),Color("#a0d5dc"),2.8],[Vector3(-6,9,2),Color("#efb384"),2.2]]:
-		var light:=OmniLight3D.new()
+	# Work lights focus on the parked aircraft; the darker structural bay
+	# leaves its pale armour readable against the rear pressure closures.
+	var wash:=DirectionalLight3D.new()
+	world.add_child(wash)
+	wash.rotation_degrees=Vector3(-32,-36,0)
+	wash.light_color=Color("#fce9cb")
+	wash.light_energy=1.04
+	wash.light_cull_mask=CRADLE_LIGHT_LAYER
+	var raking:=DirectionalLight3D.new()
+	world.add_child(raking)
+	raking.rotation_degrees=Vector3(-41,-39,0)
+	raking.light_color=Color("#dce7ed")
+	raking.light_energy=.57
+	raking.shadow_enabled=true
+	raking.shadow_bias=.14
+	raking.shadow_normal_bias=1.8
+	raking.directional_shadow_max_distance=110
+	for setup in [[Vector3(-2,19,13),Vector3(6.2,8.5,-2.8),Color("#ffedd2"),2.0,44.0,false],
+			[Vector3(15.8,16,9),Vector3(6.6,8.0,-2.6),Color("#d9eaf3"),1.35,49.0,false],
+			[Vector3(3,17,-10),Vector3(7.4,9,-2.6),Color("#dde8f6"),1.5,52.0,false]]:
+		var light:=SpotLight3D.new()
 		world.add_child(light)
-		light.position=pair[0]
-		light.light_color=pair[1]
-		light.light_energy=pair[2]
-		light.omni_range=23
-	var floor_panel:=box(world,Vector3(64,1,74),Vector3(0,-.56,0),"deck")
+		light.position=setup[0]
+		light.look_at(setup[1])
+		light.light_color=setup[2]
+		light.light_energy=setup[3]
+		light.spot_angle=setup[4]
+		light.spot_attenuation=.66
+		light.spot_range=44
+		light.shadow_enabled=setup[5]
+	berth_model=preload("res://art/service_berth.glb").instantiate()
+	world.add_child(berth_model)
+	var floor_panel:=box(world,Vector3(53,.8,97),Vector3(0,-.45,-7),"deck")
 	var tread:=ShaderMaterial.new()
 	tread.shader=preload("res://hangar_deck.gdshader")
 	floor_panel.material_override=tread
-	box(world,Vector3(60,25,.6),Vector3(0,11.6,-18.6),"structure")
-	box(world,Vector3(60,.5,58),Vector3(0,23.1,1),"structure")
-	for x in [-24.,-16.,-8.,0.,8.,16.,24.]:
-		box(world,Vector3(7.78,17.2,.30),Vector3(x,9.2,-18.12),"plate")
-		box(world,Vector3(7.54,.64,.32),Vector3(x,4.45,-17.91),"copper")
-		box(world,Vector3(.22,22,.60),Vector3(x-4,11,-17.8),"edge")
-		for y in [2.0,7.2,13.5]:
-			box(world,Vector3(7.5,.075,.13),Vector3(x,y,-17.88),"structure")
-	for z in [-16.,-8.,0.,8.,16.,24.]:
-		for side in [-1.,1.]:
-			var x:float=side*20.8
-			box(world,Vector3(.52,22,.6),Vector3(x,10.9,z),"plate")
-			rod(world,Vector3(x,16,z),Vector3(side*15.7,21.1,z),.41,"edge",.52)
-			box(world,Vector3(.52,1.8,7.7),Vector3(x,14,z),"structure")
-			box(world,Vector3(.34,.11,6.9),Vector3(side*19.9,13.9,z),"white")
-		box(world,Vector3(42,.46,.48),Vector3(0,20.94,z),"plate")
-		box(world,Vector3(42,.29,.48),Vector3(0,22.30,z),"plate")
-		for k in range(-5,5):
-			rod(world,Vector3(k*4,20.99,z),Vector3(k*4+2,22.26,z),.18,"edge")
-			rod(world,Vector3(k*4+2,22.26,z),Vector3(k*4+4,20.99,z),.18,"edge")
-		for lamp in [-11.,0.,11.]:
-			box(world,Vector3(5,.30,.82),Vector3(lamp,20.53,z),"recess")
-			box(world,Vector3(4.78,.095,.54),Vector3(lamp,20.34,z),"white")
-	for x in [-10.,15.]:
-		box(world,Vector3(1.65,.24,29),Vector3(x,5.38,-4),"edge")
-		box(world,Vector3(.08,.08,29),Vector3(x-.76,6.48,-4),"rail")
-		box(world,Vector3(.08,.08,29),Vector3(x-.76,5.94,-4),"edge")
-		for z in range(-16,11,3):
-			box(world,Vector3(.07,1.13,.07),Vector3(x-.76,5.97,z),"rail")
-			rod(world,Vector3(x+1.9,3.5,z),Vector3(x-.72,5.30,z),.15,"structure")
-	# The service lift is built to a 1.80 m crew member's reach; handrails rise 1.05 m.
-	for z in range(-12,7,3):
-		box(world,Vector3(33,.018,.09),Vector3(.5,-.037,z),"edge")
-	for x in [-6.,13.1]:
-		box(world,Vector3(.13,.028,21),Vector3(x,-.018,-2.5),"rail")
+	for placement in [[Vector3(-5,12,-23),Color("#d7e5ed"),1.2,23.],
+			[Vector3(4,8,-44),Color("#d0dbe1"),.9,25.]]:
+		var fixture:=OmniLight3D.new()
+		world.add_child(fixture)
+		fixture.position=placement[0]
+		fixture.light_color=placement[1]
+		fixture.light_energy=placement[2]
+		fixture.omni_range=placement[3]
 	world.add_child(turntable)
 	turntable.position=Vector3(6.6,0,-2.6)
 	cylinder(turntable,Vector3(0,.11,0),7.3,.28,"recess")
 	cylinder(turntable,Vector3(0,.30,0),6.88,.18,"edge")
-	cylinder(turntable,Vector3(0,.415,0),6.58,.10,"plate")
+	var lift_surface:=cylinder(turntable,Vector3(0,.415,0),6.58,.10,"plate")
+	var lift_finish:=tread.duplicate() as ShaderMaterial
+	lift_finish.set_shader_parameter("lift_surface",true)
+	lift_surface.material_override=lift_finish
+	for side in [-1.,1.]:
+		for i in range(4):
+			var point:=Vector3(side*(4.0+.28*i),.479,3.40-.34*i)
+			var stop:=box(turntable,Vector3(.13,.025,.45),point,"rail")
+			stop.rotation.y=-side*.6
 	for i in 32:
 		var a:=TAU*i/32
 		var tab:=box(turntable,Vector3(.12,.02,.37),Vector3(6.72*sin(a),.401,6.72*cos(a)),"rail" if i%4==0 else "recess")
 		tab.rotation.y=a
-	# Berth door crossed by pressure battens; the copper perimeter is the door seal.
-	for side in [-1.,1.]:
-		var x:float=4.0+side*4.15
-		box(world,Vector3(8.17,16.4,.42),Vector3(x,8.25,-17.45),"structure")
-		for bay in range(5):
-			var y:=1.6+3.18*bay
-			box(world,Vector3(7.79,2.91,.22),Vector3(x,y,-17.10),"plate")
-			box(world,Vector3(6.96,.09,.18),Vector3(x,y-.97,-16.92),"edge")
-			box(world,Vector3(.41,.41,.18),Vector3(x-side*3.39,y,-16.92),"recess")
-		box(world,Vector3(.19,16.6,.28),Vector3(4.0+side*8.42,8.25,-17.04),"copper")
-		for latch_y in [2.1,6.4,11.8]:
-			box(world,Vector3(.8,.31,.47),Vector3(4.0+side*.69,latch_y,-16.90),"edge")
-	for x in [-5.8,14.4]:
-		box(world,Vector3(.9,17,1.1),Vector3(x,8.5,-7.8),"plate")
-		box(world,Vector3(.24,15.8,.19),Vector3(x,8.4,-7.16),"edge")
-		box(world,Vector3(2.0,2.7,2.1),Vector3(x,13.0,-7.8),"rail")
-		box(world,Vector3(1.68,.18,4.1),Vector3(x,11.76,-6.42),"structure")
-		box(world,Vector3(.11,.085,3.55),Vector3(x-.7,11.61,-6.4),"amber")
-		for side in [-1.,1.]:
-			var p:=Vector3(x+side*.95,12.9,-7.8)
-			var reel:=cylinder(world,p,.85,.25,"structure")
-			reel.rotation.z=PI/2
-			var hub:=cylinder(world,p+Vector3(side*.17,0,0),.52,.16,"edge")
-			hub.rotation.z=PI/2
-			for i in 6:
-				var a:=TAU*i/6
-				box(world,Vector3(.023,.12,.12),p+Vector3(side*.27,.35*cos(a),.35*sin(a)),"rail")
-		for lamp_y in [9.0,10.2,11.4]:
-			service_lamps.append(box(world,Vector3(.27,.86,.10),Vector3(x+.63,lamp_y,-6.94),"amber"))
-		for rib in range(5):
-			box(world,Vector3(1.40,.12,.13),Vector3(x,12.37+.29*rib,-6.69),"structure")
-		var cable_x:float=x-.48
-		rod(world,Vector3(cable_x,12,-6.0),Vector3(cable_x,8.0,-6.0),.06,"structure")
-		rod(world,Vector3(cable_x+.38,12,-6.0),Vector3(cable_x+.38,8.0,-6.0),.06,"structure")
-		box(world,Vector3(.95,.40,.51),Vector3(cable_x+.19,8.01,-6),"copper")
-		for y in range(1,17):
-			box(world,Vector3(.6,.06,.09),Vector3(x,y,-7.12),"lightplate")
-	inscription(world,"B   /   04",Vector3(13.8,16.10,-17.07),1.80,Color("#b4c6bf"))
-	inscription(world,"砾港   ·   重装整备区",Vector3(13.8,14.63,-17.06),.46,Color("#d1dcd6"))
-	inscription(world,"EQUIPMENT  LOCK",Vector3(-11.9,6.12,-17.70),.48,Color("#e0cfac"))
-	for x in [-15.,-12.,-9.]:
-		box(world,Vector3(2.78,3.55,.45),Vector3(x,2.5,-17.53),"recess")
-		box(world,Vector3(2.47,3.22,.18),Vector3(x,2.47,-17.24),"plate")
-		box(world,Vector3(.39,.3,.12),Vector3(x+.7,2.5,-17.06),"edge")
-	# Portable work station and a helmeted service technician give the parked rig a scale.
-	var cart:=Node3D.new()
-	world.add_child(cart)
-	cart.position=Vector3(12.35,0,4.8)
-	box(cart,Vector3(2.3,1,.94),Vector3(0,.71,0),"copper")
-	box(cart,Vector3(2.43,.12,1.04),Vector3(0,1.28,0),"edge")
-	for y in [.57,.81,1.05]:
-		box(cart,Vector3(1.8,.16,.03),Vector3(0,y,.483),"recess")
-		box(cart,Vector3(1.55,.035,.06),Vector3(0,y+.025,.505),"edge")
-	for x in [-.85,.85]:
-		for z in [-.33,.33]:
-			var wheel:=cylinder(cart,Vector3(x,.22,z),.19,.14,"recess")
-			wheel.rotation.z=PI/2
+	# Separately wired status lamps are fixed to the service lift asset.
+	for x in [-3.65,14.05]:
+		for i in range(3):
+			service_lamps.append(box(world,Vector3(.10,.19,.09),Vector3(x+.89,11.89+.29*i,-5.96),"amber"))
+	inscription(world,"04",Vector3(-15.85,13.0,-11.98),1.78,Color("#edf1df"))
+	inscription(world,"03",Vector3(-15.85,13.0,-27.08),1.78,Color("#e2e7df"))
+	inscription(world,"02",Vector3(15.85,11.2,-42.28),1.78,Color("#e2e7df"))
+	inscription(world,"勤务调度",Vector3(-7.2,10.82,-17.55),.44,Color("#e0e7db"))
+	inscription(world,"04    整备升降台",Vector3(14.05,1.31,-6.10),.19,Color("#edeadd"))
 	var worker:=Node3D.new()
 	world.add_child(worker)
-	worker.position=Vector3(10.4,0,5.3)
-	worker.rotation.y=-.48
+	worker.name="DeckTechnician"
+	worker.position=Vector3(3.25,0,7.25)
+	worker.rotation.y=.6
 	var jacket:=capsule(worker,Vector3(0,1.20,0),.216,.60,"rail")
 	jacket.scale.z=.72
 	box(worker,Vector3(.35,.07,.27),Vector3(0,1.03,0),"lightplate")
@@ -324,6 +297,10 @@ func _build_bay()->void:
 		capsule(worker,hand,.066,.15,"structure")
 		box(worker,Vector3(.18,.13,.30),Vector3(side*.16,.08,.045),"recess")
 	box(worker,Vector3(.32,.035,.22),Vector3(0,.95,.25),"plate")
+	var second:=worker.duplicate(0) as Node3D
+	world.add_child(second)
+	second.position=Vector3(15.3,5.5,-1.1)
+	second.rotation.y=-1.7
 
 	# The boarding sleeve is stowed above the service platform and lowers during transfer.
 	var seal:=Node3D.new()
@@ -345,7 +322,7 @@ func _build_bay()->void:
 	berth_lamp.light_color=Color("#e9ac6a")
 	turntable.add_child(craft_berth)
 	craft_berth.position=Vector3(0,14.6,0)
-	craft_berth.rotation.y=PI-.56
+	craft_berth.rotation.y=PI-.38
 
 func set_craft(source:Node3D,id:String)->void:
 	if not is_instance_valid(source) or (is_instance_valid(craft) and craft_id==id): return
@@ -356,21 +333,38 @@ func set_craft(source:Node3D,id:String)->void:
 	craft_berth.add_child(craft)
 	craft.transform=source.transform
 	craft.visible=true
+	# The flight preview retains its real leg pose. Set the lowest visible sole
+	# vertex on the lift rather than guessing from a rotated mesh bounding box.
+	var sole:=INF
+	for part in craft.find_children("*","MeshInstance3D",true,false):
+		if not part.is_visible_in_tree() or not part.mesh:continue
+		if part.layers!=0:part.layers|=CRADLE_LIGHT_LAYER
+		var bounds:AABB=part.global_transform*part.get_aabb()
+		if bounds.position.y>1.75:continue
+		for i in part.mesh.get_surface_count():
+			var vertices:PackedVector3Array=part.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+			for vertex in vertices:
+				sole=minf(sole,part.to_global(vertex).y)
+	if is_finite(sole):
+		craft.position.y+=.465-sole
 	craft_id=id
 
 func _build_console()->void:
 	world.add_child(tablet_anchor)
 	tablet_anchor.add_child(tablet)
 	var s:=SCREEN_SIZE
-	box(tablet,Vector3(s.x+.19,s.y+.20,.16),Vector3(0,0,-.085),"structure")
-	box(tablet,Vector3(s.x+.12,.051,.20),Vector3(0,s.y*.5+.055,-.025),"edge")
-	box(tablet,Vector3(s.x+.12,.09,.20),Vector3(0,-s.y*.5-.048,-.025),"edge")
+	# Recessed glass, die-cast lip, four corner pads and a protected status lamp.
+	box(tablet,Vector3(s.x+.115,s.y+.13,.135),Vector3(0,0,-.093),"structure")
+	box(tablet,Vector3(s.x+.035,s.y+.034,.072),Vector3(0,0,-.047),"recess")
 	for side in [-1.,1.]:
-		box(tablet,Vector3(.065,s.y+.27,.225),Vector3(side*(s.x*.5+.095),0,-.045),"rail")
+		box(tablet,Vector3(.030,s.y+.039,.076),Vector3(side*(s.x*.5+.027),0,-.006),"edge")
 		for y in [-1.,1.]:
-			var stud:=cylinder(tablet,Vector3(side*(s.x*.5+.091),y*(s.y*.5+.04),.064),.027,.018,"recess")
+			var p:=Vector3(side*(s.x*.5+.043),y*(s.y*.5-.007),-.046)
+			box(tablet,Vector3(.08,.13,.17),p,"recess")
+			var stud:=cylinder(tablet,p+Vector3(0,0,.093),.012,.012,"edge")
 			stud.rotation.x=PI/2
-	box(tablet,Vector3(.34,.013,.033),Vector3(-s.x*.42,-s.y*.5-.035,.081),"cyan")
+		box(tablet,Vector3(s.x+.035,.028,.059),Vector3(0,side*(s.y*.5+.019),-.003),"edge")
+	box(tablet,Vector3(.13,.016,.027),Vector3(-s.x*.42,-s.y*.5-.062,.011),"cyan")
 	screen=MeshInstance3D.new()
 	var quad:=QuadMesh.new()
 	quad.size=s
@@ -384,9 +378,16 @@ func _build_console()->void:
 	screen.position.z=.014
 	hinge=cylinder(tablet_anchor,Vector3.ZERO,.145,.68,"copper")
 	hinge.rotation.z=PI/2
+	for side in [-1.,1.]:
+		var hub:=cylinder(hinge,Vector3(0,side*.361,0),.116,.072,"edge")
+		cylinder(hub,Vector3(0,side*.041,0),.064,.025,"recess")
 	for i in 2:
-		var link:=box(tablet_anchor,Vector3(.19,.25,1),Vector3.ZERO,"plate" if i==0 else "edge")
+		var link:=box(tablet_anchor,Vector3(.112,.137,1),Vector3.ZERO,"structure")
+		box(link,Vector3(.044,.09,.85),Vector3(.080,.0,.015),"edge")
+		box(link,Vector3(.039,.038,.92),Vector3(-.095,-.006,-.015),"recess")
 		arm_links.append(link)
+	for i in range(10):
+		cable.append(cylinder(tablet_anchor,Vector3.ZERO,.022,1.0,"recess"))
 	box(tablet_anchor,Vector3(1.06,.30,1.8),Vector3(0,4.18,-.62),"structure")
 	box(tablet_anchor,Vector3(1.38,.16,4.30),Vector3(0,4.47,-1.3),"edge")
 
@@ -394,14 +395,17 @@ func _pose_console()->void:
 	if not is_instance_valid(hinge):return
 	var aspect:=maxf(1.0,size.x/maxf(1.0,size.y))
 	# Keep the work tablet and craft in frame on common monitor aspect ratios.
-	var dz:=4.30
-	var x:= -tan(deg_to_rad(22.0))*dz*aspect*.50
-	tablet_anchor.position=EYE+Vector3(x,0,-dz)
+	var dz:=lerpf(4.65,3.05,focus_amount)
+	var half_height:=tan(deg_to_rad(22.0))*dz
+	var max_x:=maxf(0.0,half_height*aspect-SCREEN_SIZE.x*.55)
+	var x:=-minf(max_x,half_height*aspect*lerpf(.62,.46,focus_amount))
+	var y:=-half_height*lerpf(.36,.12,focus_amount)
+	tablet_anchor.position=EYE+Vector3(x,y,-dz)
 	var f:=smoothstep(0.0,1.0,open_fraction)
 	tablet.position=Vector3(0,(1-f)*4.05,-(1-f)*.65)
-	tablet.rotation=Vector3((1-f)*deg_to_rad(-70),deg_to_rad(4.0),0)
-	var p0:=Vector3(0,4.19,-.53)
-	var p2:=tablet.position+tablet.basis*Vector3(0,SCREEN_SIZE.y*.5+.08,-.04)
+	tablet.rotation=Vector3(deg_to_rad(-4.0-(1-f)*66),deg_to_rad(7.0),deg_to_rad(-1.1))
+	var p0:=Vector3(-.85,4.19,-.53)
+	var p2:=tablet.position+tablet.basis*Vector3(-.71,SCREEN_SIZE.y*.5+.047,-.04)
 	var p1:=p0.lerp(p2,.54)+Vector3(0,-.02,-.70-.46*f)
 	hinge.position=p1
 	var ends:=[p0,p1,p2]
@@ -413,12 +417,45 @@ func _pose_console()->void:
 		l.position=(a+b)*.5
 		l.look_at(tablet_anchor.to_global(b),Vector3.RIGHT)
 		l.scale.z=a.distance_to(b)
+	# The service loop bends around the knuckle as the arm folds.
+	var side:=Vector3(-.165,0,.025)
+	var top:=p0+side
+	var middle:=p1+side+Vector3(-.02,-.13,.04)
+	var end:=p2+side
+	var last:=top
+	for i in cable.size():
+		var t:=float((i%5)+1)/5.0
+		var next:=top.bezier_interpolate(top+Vector3(.02,-.25,.08),middle+Vector3(-.04,.18,-.16),middle,t) if i<5 else middle.bezier_interpolate(middle+Vector3(-.04,-.34,.03),end+Vector3(-.10,.16,.18),end,t)
+		var delta:=next-last
+		if delta.length_squared()>.00001:
+			cable[i].transform=Transform3D(Basis(Quaternion(Vector3.UP,delta.normalized())).scaled_local(Vector3(1,delta.length(),1)),(next+last)*.5)
+		last=next
 	var previous_power:=powered
 	powered=open_fraction>=.975 and not inspection and not boarding and terminal_requested
 	if powered and not previous_power:mechanism_cue.emit("latch")
 	screen.visible=powered
 	skip_hint.visible=not inspection and open_fraction<.975 and enabled and terminal_requested
 	inspection_hint.visible=inspection
+
+func install_ventilation()->void:
+	if DisplayServer.get_name()=="headless":return
+	var path:="res://art/berth_ventilation.wav"
+	var source:=load(path) as AudioStreamWAV if ResourceLoader.exists(path) else AudioStreamWAV.load_from_file(path)
+	if not source:return
+	source.loop_mode=AudioStreamWAV.LOOP_FORWARD
+	source.loop_end=roundi(source.get_length()*source.mix_rate)
+	ventilation=AudioStreamPlayer.new()
+	ventilation.stream=source
+	ventilation.bus=&"Drive"
+	ventilation.pitch_scale=.78
+	ventilation.volume_db=-24
+	add_child(ventilation)
+	if enabled:ventilation.play()
+
+func _exit_tree()->void:
+	if ventilation:
+		ventilation.stop()
+		ventilation.stream=null
 
 func mark_return(value:bool)->void:
 	returned=value
@@ -430,6 +467,7 @@ func mark_return(value:bool)->void:
 func open_deck()->void:
 	if enabled and not boarding:return
 	enabled=true
+	if ventilation:ventilation.play()
 	boarding=false
 	inspection=false
 	transition_time=0
@@ -454,6 +492,7 @@ func stow()->void:
 	gangway_shutters[0].get_parent().hide()
 	powered=false
 	enabled=false
+	if ventilation:ventilation.stop()
 	boarding=false
 	inspection=false
 	orbit_drag=false
@@ -493,6 +532,9 @@ func end_inspection()->void:
 func _process(dt:float)->void:
 	if not enabled:return
 	transition_time+=dt
+	if ventilation:
+		ventilation.volume_db=-24.0-(16.0*smoothstep(.22,1.55,transition_time) if boarding else 0.0)
+	focus_amount=move_toward(focus_amount,1.0 if detail_view else 0.0,dt*3.6)
 	if inspection:
 		open_fraction=move_toward(open_fraction,0,dt*2.5)
 		# Rotate the real maintenance cradle. Keeping the inspection track in the clear

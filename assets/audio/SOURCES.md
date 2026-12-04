@@ -4,7 +4,7 @@
 
 | 游戏里的用途 | 原录音 |
 | --- | --- |
-| 舱内通风底声 | [Utility room rear，blaukreuz](https://freesound.org/people/blaukreuz/sounds/212780/) |
+| 舱内及整备舱通风底声。整备舱循环由现有舱内录音滤除 55 Hz 以下、1850 Hz 以上频率，转为 22.05 kHz 单声道 PCM | [Utility room rear，blaukreuz](https://freesound.org/people/blaukreuz/sounds/212780/) |
 | 主推、反推、筒弹发射和舱体冲击的低频 | [Rocket Launch Rumble，felix.blume](https://freesound.org/people/felix.blume/sounds/613617/) |
 | 主推运转声 | [Jet Engine Start Cart，C-V](https://freesound.org/people/C-V/sounds/704945/) |
 | 喷口、阀门和短排气 | [Valve_1(air, release)，o_ciz](https://freesound.org/people/o_ciz/sounds/475427/) |
