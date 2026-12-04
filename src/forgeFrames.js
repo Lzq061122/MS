@@ -75,11 +75,12 @@ export function createForgeFrame(key){
     if(p.bone==='hand.R')hands.union(p.geometry.boundingBox);
     bones[p.bone].add(mesh);
   }
-  // Fit the game emitter on the forward face of the actual wrist housing.
-  // Both the enemy beam and its visible lamp use this same transform.
+  // Atlas carries the practice optic above the knuckles. Seat its rear in
+  // the rotating wrist boss and keep its aperture level with the gauntlet tip.
   const wrist=bones['hand.R'],center=hands.getCenter(new T.Vector3());
-  const port=[center.x,center.y,hands.min.z-.48];
-  cylinder(wrist,[center.x,center.y,hands.min.z+.18],port,.21,.17,chassisPaint,'Wrist emitter housing');
+  const port=key==='atlas'?[0,hands.max.y*.65,hands.min.z]:[center.x,center.y,hands.min.z-.48];
+  const seatZ=key==='atlas'?-.26:hands.min.z+.18;
+  cylinder(wrist,[port[0],port[1],seatZ],port,.21,.17,chassisPaint,'Wrist emitter housing');
   const lens=new T.Group();lens.name='tagLens';lens.position.fromArray(port);wrist.add(lens);
   put(lens,new T.CylinderGeometry(.134,.134,.028,20).rotateX(Math.PI/2),amber,[0,0,-.014],'Emission glass');
   const back=key==='atlas'?[[1.75,.35,1.18],[-1.75,.35,1.18]]:[[1.82,1.9,.76],[-1.82,1.9,.76]];
