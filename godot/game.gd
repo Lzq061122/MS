@@ -86,6 +86,7 @@ var viewing_craft := false
 var diagnostic := false
 var rear := false
 var sound := true
+var audio_mix := preload("res://flight_audio.gd").new()
 var clips: Dictionary = {}
 var spatial_sounds:Array[AudioStreamPlayer3D]=[]
 var ambience: Dictionary = {}
@@ -112,6 +113,8 @@ func _save_camera_controls() -> void:
 
 
 func _ready() -> void:
+	audio_mix.prepare()
+	sound=audio_mix.enabled
 	face = SystemFont.new()
 	face.font_names = PackedStringArray(["Microsoft YaHei UI","Microsoft YaHei","Segoe UI"])
 	var theme_ui := Theme.new()
@@ -141,7 +144,7 @@ func _ready() -> void:
 	layers.add_child(diagnostic_rect)
 	deck = preload("res://carrier_hangar.gd").new()
 	deck.face = face
-	deck.mechanism_cue.connect(_play)
+	deck.mechanism_cue.connect(func(cue:String):_play(cue,true))
 	layers.add_child(deck)
 	menu = Control.new()
 	menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -290,10 +293,13 @@ func _build_menu() -> void:
 	settings_page=_page(pages)
 	settings_page.add_child(_label("驾驶与显示设置",22,Color("#dfede1")))
 	var audio_toggle:=CheckButton.new()
-	audio_toggle.text="舱内声音"
+	audio_toggle.text="游戏声音"
 	audio_toggle.button_pressed=sound
-	audio_toggle.toggled.connect(func(value:bool): sound=value)
+	audio_toggle.toggled.connect(func(value:bool):
+		sound=value
+		audio_mix.set_enabled(value))
 	settings_page.add_child(audio_toggle)
+	audio_mix.add_controls(settings_page)
 	var screen_toggle:=_button("传统菜单 / 实体平板 · F10",_toggle_standard)
 	settings_page.add_child(screen_toggle)
 	fitting_page=_page(pages)
@@ -1060,6 +1066,7 @@ func _load_audio() -> void:
 		if not clips.has(name):
 			continue
 		var tone := AudioStreamPlayer.new()
+		tone.bus=audio_mix.bus_for(name)
 		tone.stream = clips[name].duplicate()
 		tone.stream.loop = true
 		tone.volume_db = -80
@@ -1101,15 +1108,17 @@ func _play_at(clip:String,where:Vector3) -> void:
 		spatial_sounds.append(voice)
 	voice.volume_db=-13 if rig.chase_active else -16
 	voice.attenuation_filter_cutoff_hz=14000 if rig.chase_active else 5800
+	voice.bus=audio_mix.bus_for(clip)
 	voice.global_position=where
 	voice.stream=clips[clip]
 	voice.play()
 
 
-func _play(name: String) -> void:
-	if not running or not sound or not clips.has(name):
+func _play(name: String, on_deck:=false) -> void:
+	if (not running and not on_deck) or not sound or not clips.has(name):
 		return
 	var voice := AudioStreamPlayer.new()
+	voice.bus=audio_mix.bus_for(name)
 	voice.stream = clips[name]
 	voice.volume_db = -12
 	add_child(voice)
