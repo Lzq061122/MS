@@ -1,3 +1,4 @@
+import {dressReefForExport} from '../src/reefDockDress.js';
 import {createForgeFrame} from '../src/forgeFrames.js';
 import {embedForgeMaterials} from './forge-textures.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -158,6 +159,7 @@ export async function buildGodotAssets(folder) {
   for (const id of Object.keys(FLIGHT_MAPS)) {
     range.reset('',id);
     const {site,marks} = range.visualModels;
+    if(id==='reef')dressReefForExport(site);
     await exportModel(site,'map-'+id,folder,manifest);
     for (const [index,mark] of marks.entries()) await exportModel(mark,'mark-'+id+'-'+index,folder,manifest);
   }

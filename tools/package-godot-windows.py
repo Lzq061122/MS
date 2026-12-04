@@ -42,7 +42,7 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["node","tools/build-godot.mjs"],cwd=ROOT,check=True)
     commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
-    paths = subprocess.check_output(["git","ls-files","-z","src","godot","tools/godot-flight.mjs","tools/godot-models.mjs","tools/forge-textures.mjs","tools/check-godot-hangar.gd","tools/check-combat-view.gd","tools/record-weapon-feedback.gd","assets/forge/ASSET-LICENSE.md","assets/forge/CC0-1.0.txt","assets/forge/SOURCES.md","assets/audio/SOURCES.md","package.json"],cwd=ROOT)
+    paths = subprocess.check_output(["git","ls-files","-z","src","godot","tools/godot-flight.mjs","tools/godot-models.mjs","tools/forge-textures.mjs","tools/check-godot-hangar.gd","tools/check-combat-view.gd","tools/record-weapon-feedback.gd","assets/forge/ASSET-LICENSE.md","assets/forge/CC0-1.0.txt","assets/forge/SOURCES.md","assets/fleet/SOURCES.md","assets/audio/SOURCES.md","package.json"],cwd=ROOT)
     with checked_archive(args.cache,GODOT+".zip",GODOT_RELEASE,"SHA512-SUMS.txt","sha512") as engine, checked_archive(args.cache,NODE+".zip",NODE_RELEASE,"SHASUMS256.txt","sha256") as node, zipfile.ZipFile(args.output,"w",zipfile.ZIP_DEFLATED,compresslevel=5) as kit:
         for name in paths.decode().strip("\x00").split("\x00"):
             kit.write(ROOT/name, name)

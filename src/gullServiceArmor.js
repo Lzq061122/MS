@@ -1,3 +1,4 @@
+import {fitGullRunningGear} from './serviceFairings.js';
 import {ExtrudeGeometry, Mesh, MeshStandardMaterial, Shape} from 'three';
 
 const finish=new MeshStandardMaterial({name:'Naval slate ceramic',color:0x465961,metalness:.36,roughness:.53});
@@ -13,6 +14,7 @@ function panel(parent,points,depth,z,material,name){
 // A shoulder service cover can lift clear of the upper arm; the inboard edge
 // stays inside the existing guard envelope. Segmented marks identify the rescue side.
 export function mountServiceArmor(root){
+  fitGullRunningGear(root);
   for(const [side,s] of [['right',1],['left',-1]]){
     const shoulder=root.getObjectByName(side+'ArmShoulderGuard');
     const face=(points,depth,z,mat,name)=>panel(shoulder,points.map(([x,y])=>[s*x,y]),depth,z,mat,name);

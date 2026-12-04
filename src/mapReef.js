@@ -20,7 +20,7 @@ const world = (x, y, z, a = 0, b = 0, c = 0) => new THREE.Matrix4().compose(vec(
 export function createReef() {
   const root = new THREE.Group();
   root.name = '断环暗礁';
-  const alloy = new THREE.MeshStandardMaterial({vertexColors: true, roughness: .83, metalness: .19});
+  const alloy = new THREE.MeshStandardMaterial({name:"Reef hull enamel", vertexColors: true, roughness: .83, metalness: .19});
   const lamp = new THREE.MeshBasicMaterial({vertexColors: true});
   let batches;
   function begin() { batches = [[], []]; }
@@ -40,6 +40,19 @@ export function createReef() {
     for (const [i, parts] of batches.entries()) {
       if (!parts.length) continue;
       const geom = mergeGeometries(parts);
+      // Project the mill panels in the local reference frame of each hull or bridge.
+      // Ring plates follow their radial supports rather than a world-space grid.
+      if(!i){
+        const pos=geom.attributes.position,normal=geom.attributes.normal;
+        const uv=new Float32Array(pos.count*2),ring=name.startsWith('殖民环段');
+        for(let n=0;n<pos.count;n++){
+          const x=pos.getX(n),y=pos.getY(n),z=pos.getZ(n);
+          const nx=Math.abs(normal.getX(n)),ny=Math.abs(normal.getY(n)),nz=Math.abs(normal.getZ(n));
+          uv[2*n]=ring?Math.atan2(y,x)*78:(nx>nz?z:x);
+          uv[2*n+1]=ring?(nz>.65?Math.hypot(x,y):z):(ny>.65?(nx>nz?x:z):y);
+        }
+        geom.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+      }
       geom.applyMatrix4(transform);
       geom.computeBoundingBox();
       geom.computeBoundingSphere();

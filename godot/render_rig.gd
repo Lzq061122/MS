@@ -10,6 +10,8 @@ const GLASSES := {"navigation":"navigationDisplayGlass","actuator":"actuatorDisp
 	"limb":"limbDisplayGlass","fire":"fireDisplayGlass"}
 
 var camera: Camera3D
+var sun:DirectionalLight3D
+var reef_shadows:=true
 var head_sensor: Node3D
 var optical_view := Transform3D.IDENTITY
 var forward_framing := Quaternion(Vector3.RIGHT,deg_to_rad(-12.0))
@@ -87,6 +89,9 @@ func _ready() -> void:
 	light.rotation_degrees = Vector3(-38,-126,0)
 	light.light_color = Color("#fff1d6")
 	light.light_energy = 1.42
+	sun=light
+	sun.directional_shadow_max_distance=115
+	sun.shadow_bias=.045
 	add_child(light)
 	var rim := DirectionalLight3D.new()
 	rim.rotation_degrees = Vector3(18,50,0)
@@ -282,7 +287,13 @@ func _use_mesh_colors(root: Node3D) -> void:
 	for instance in root.find_children("*","MeshInstance3D",true,false):
 		var mesh := instance.mesh as ArrayMesh
 		if mesh == null:
+func style_sector(region:Node3D,id:String)->void:
+	sun.shadow_enabled=(id=="reef" and reef_shadows)
+	if id=="reef" and region:
+		region.add_child(preload("res://reef_lighting.gd").new())
+
 			continue
+	var reef_finish:ShaderMaterial
 		for i in mesh.get_surface_count():
 			if not (mesh.surface_get_format(i) & Mesh.ARRAY_FORMAT_COLOR):
 				continue
@@ -291,6 +302,12 @@ func _use_mesh_colors(root: Node3D) -> void:
 				continue
 			if not colored_materials.has(original):
 				var colored := original.duplicate() as BaseMaterial3D
+			if original!=null and original.resource_name=="Reef hull enamel":
+				if reef_finish==null:
+					reef_finish=ShaderMaterial.new()
+					reef_finish.shader=preload("res://reef_enamel.gdshader")
+				instance.set_surface_override_material(i,reef_finish)
+				continue
 				colored.vertex_color_use_as_albedo = true
 				colored_materials[original] = colored
 			instance.set_surface_override_material(i,colored_materials[original])
@@ -603,6 +620,7 @@ func apply_frame(frame: Dictionary) -> void:
 			marks.append(_spawn("mark-%s-%d" % [active_map,i],self,EXTERIOR))
 	if frame.loadout != active_loadout:
 		if hull_instance != null:
+		style_sector(stage,active_map)
 			hull_instance.hide()
 			hull_instance.queue_free()
 		active_loadout = frame.loadout

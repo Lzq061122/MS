@@ -35,6 +35,8 @@ static func apply(g:Node,v:Dictionary)->void:
 	var ratio:float=SCALES[clampi(int(v.scale),0,3)]
 	w.scaling_3d_scale=ratio
 	g.rig.scene_scale=ratio
+	g.rig.reef_shadows=int(v.quality)>0
+	g.rig.sun.shadow_enabled=(g.rig.active_map=="reef" and g.rig.reef_shadows)
 	if "deck" in g and g.deck:g.deck.scene_view.scaling_3d_scale=ratio
 	var aa:int=MSAA[clampi(int(v.msaa),0,2)]
 	w.msaa_3d=aa

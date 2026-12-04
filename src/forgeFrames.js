@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {fitInterceptor,fitSurveyor} from './serviceFairings.js';
 import {NozzleArray} from './nozzles.js';
 import atlas from './generated/forge-atlas.json' with {type:'json'};
 import aether from './generated/forge-aether.json' with {type:'json'};
@@ -126,14 +127,8 @@ export function createForgeFrame(key){
       jet.userData.visualOnly=true;jet.visible=false;plumes.push({jet,id:port.id});
     }
   }
-  if(key==='aether'){
-    // Sensor booms and their lens blocks identify the escort at a distance.
-    for(const sign of [-1,1]){
-      cylinder(root,[sign*1.28,2.10,.80],[sign*3.55,2.72,.45],.18,.12,chassisPaint,'Survey spar');
-      put(root,new T.CapsuleGeometry(.24,.82,5,16).rotateX(Math.PI/2),chassisPaint,[sign*3.55,2.72,.25],'Survey optics');
-      put(root,new T.CircleGeometry(.18,18).rotateY(Math.PI),amber,[sign*3.55,2.72,-.41],'Survey glass');
-    }
-  }
+  if(key==='atlas')fitInterceptor(bones);
+  else fitSurveyor(bones);
   root.updateMatrixWorld(true);
   return {root,animate(motion={},time=0,flash=0){
     const f=motion.flight;
