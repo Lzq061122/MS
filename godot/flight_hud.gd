@@ -35,8 +35,8 @@ func _vector(values: Array) -> Vector3:
 
 
 func _point(world: Vector3, safe: Rect2) -> Dictionary:
-	var camera: Camera3D = rig.camera
-	var image: Vector3 = rig.cabin_image_point(world)
+	var camera: Camera3D = rig.chase_eye if rig.chase_active else rig.camera
+	var image: Vector3 = world if rig.chase_active else rig.cabin_image_point(world)
 	var middle := safe.get_center()
 	var local := camera.to_local(image)
 	var behind := local.z >= -0.001
@@ -124,7 +124,7 @@ func _draw() -> void:
 		draw_arc(drift,6*zoom,0,TAU,24,teal,1.4,true)
 		draw_line(drift-Vector2(15,0)*zoom,drift-Vector2(6,0)*zoom,teal,1.4)
 		draw_line(drift+Vector2(6,0)*zoom,drift+Vector2(15,0)*zoom,teal,1.4)
-	if state.weapon == "funnels":
+	if not state.units.is_empty():
 		for unit in state.units:
 			if unit.phase in ["docked","charging"]:
 				continue
@@ -135,8 +135,8 @@ func _draw() -> void:
 			var label := "%02d" % int(unit.id)
 			if relay.rear:
 				label += " 后"
-			elif unit.ready:
-				label += " 就绪"
+			else:
+				label += " "+str(unit.get("commandState","就绪" if unit.ready else "转向"))
 			_say(label,p+Vector2(10,-5)*zoom,tint,small)
 	var drill = state.get("drill")
 	if mode == "training" and drill is Dictionary:

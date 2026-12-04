@@ -20,6 +20,11 @@ var surround_eye: Camera3D
 var pilot: Node3D
 var face: Font
 var diagnostic: SubViewport
+var chase_eye: Camera3D
+var chase_requested := false
+var chase_active := false
+var chase_distance := 26.0
+var chase_arm := 26.0
 var disabled_flight:Dictionary={}
 var effects := preload("res://combat_effects.gd").new()
 var diagnostic_eye: Camera3D
@@ -108,6 +113,13 @@ func _ready() -> void:
 	camera.make_current()
 	camera.cull_mask = INTERIOR
 	camera.rotation_order = EULER_ORDER_YXZ
+	chase_eye = Camera3D.new()
+	chase_eye.name = "FlightChaseCamera"
+	chase_eye.fov = 62.0
+	chase_eye.near = .16
+	chase_eye.far = camera.far
+	chase_eye.cull_mask = EXTERIOR | AIRFRAME | SENSOR_HOUSING | CARRIED
+	add_child(chase_eye)
 	add_child(effects)
 	surround = _viewport(Vector2i(2,2))
 	surround_eye = Camera3D.new()
@@ -656,15 +668,30 @@ func apply_frame(frame: Dictionary) -> void:
 		effects.reset()
 		disabled_flight.clear()
 	for event in frame.get("fx",[]):
-		effects.receive(event,enemy_instance if event.get("owner")=="enemy" else hull_instance)
+		effects.receive(event,enemy_instance if event.get("owner")=="enemy" else hull_instance,not chase_requested or event.get("owner")!="enemy" or frame.get("opticalVisible",false))
 		if event.kind=="shed" and event.disabled and (event.owner=="player" or enemy_nodes.has(0)):
 			var craft:Node3D=pilot if event.owner=="player" else enemy_nodes[0]
 			disabled_flight[event.owner]={"node":weakref(craft),"start":craft.global_transform,"time":Time.get_ticks_msec(),"velocity":_vector(event.velocity),"omega":_vector(event.angular)}
 	next_frame = frame
-	update_disabled_pose()
+	update_chase(0.0)
 
 
-func update_disabled_pose()->void:
+func set_chase(enabled: bool) -> void:
+	chase_requested = enabled
+	update_chase(0.0)
+
+
+func update_chase(dt: float) -> void:
+	if next_frame.is_empty() or not is_instance_valid(camera):
+		return
+	var available := maxf(0.0,float(next_frame.get("chaseClear",0.0))-.65)
+	var desired := minf(chase_distance,available)
+	chase_arm = minf(available,lerpf(chase_arm,desired,1.0-exp(-8.0*dt)))
+	var active:bool = chase_requested and next_frame.get("chaseChecked",false) and minf(available,chase_arm)>10.0
+	if active!=chase_active:
+		chase_active=active
+		if active: chase_eye.make_current()
+		else: camera.make_current()
 	for owner_id in disabled_flight.keys():
 		var flight:Dictionary=disabled_flight[owner_id]
 		var craft=flight.node.get_ref()
@@ -676,6 +703,16 @@ func update_disabled_pose()->void:
 			if omega.length()>.0001:pose.basis=pose.basis.rotated(omega.normalized(),omega.length()*dt_since)
 			craft.global_transform=pose
 		else:disabled_flight.erase(owner_id)
+	if enemy_instance!=null:
+		enemy_instance.visible=not chase_active or next_frame.get("opticalVisible",false)
+		if not enemy_instance.visible:lens_light.hide()
+	if not chase_active:return
+	var up := pilot.global_basis.y.normalized()
+	var anchor := pilot.to_global(Vector3(0,-2.1,0))
+	var aft := (pilot.global_basis * Vector3(.24,.27,1).normalized()).normalized()
+	chase_eye.global_position = anchor + aft*chase_arm
+	var focus := anchor-pilot.global_basis.z.normalized()*29.0-up*4.0
+	chase_eye.look_at(focus,up)
 
 
 func _position_craft(craft: Node3D, info: Dictionary, dt: float) -> void:
@@ -775,7 +812,7 @@ func _sync_shells(data: Array) -> void:
 func update_displays(delta: float, diagnostic_on: bool, rear: bool, inspect_hand := false) -> void:
 	if next_frame.is_empty():
 		return
-	update_disabled_pose()
+	update_chase(delta)
 	var weight := move_toward(inspection_weight,1.0 if inspect_hand else 0.0,delta*5.0)
 	if weight != inspection_weight:
 		inspection_weight = weight

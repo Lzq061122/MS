@@ -11,7 +11,7 @@ const MODE_NAMES := ["自由驾驶","驾驶训练","自定义战斗","护航任�
 const ROUTES := ["short","patrol"]
 const ROUTE_NAMES := ["短程演练","标准航程"]
 const HISTORY_DIR := "user://sorties"
-const FLIGHT_HELP := "W/S 前后推进　A/D 侧推　空格/Ctrl 升降\nShift 高推　X 反推　Q/E 横滚\n鼠标瞄准　右键转胸　C / 中键保持胸向\nAlt / F 环顾　1–3 换舱　4–6 / 滚轮换装\n左键使用武器　G 双持　J 放出或召回浮游炮\n按住 I 从头部看手和武器　T 下个信标　Y 测距\nL 锁定或解锁　按住 Z 举盾\nF1 僚机跟随　F2 搜索　F3 掩护　F4 紧急返航\nV / B 查看姿态　R 保持仪表　Esc / P 暂停　F11 全屏"
+const FLIGHT_HELP := "W/S 前后推进　A/D 侧推　空格/Ctrl 升降\nShift 高推　X 反推　Q/E 横滚\n鼠标瞄准　右键转胸　C / 中键保持胸向\nAlt / F 环顾　1–3 换舱　4–6 / 滚轮换装\n左键使用武器　G 双持　J 放出或召回浮游炮\n按住 I 从头部看手和武器　T 下个信标　Y 测距\nL 锁定或解锁　按住 Z 举盾\nF1 僚机跟随　F2 搜索　F3 掩护　F4 紧急返航\nTab 战斗视角（设置可改）　V / B 查看姿态　R 保持仪表　Esc / P 暂停　F11 全屏"
 
 var bridge: Node
 var rig: Node3D
@@ -79,6 +79,7 @@ var restarting := false
 var running := false
 var started := false
 var damage_display_until := 0
+var combat_camera_key := int(KEY_TAB)
 var look_toggle := false
 var shot := false
 var viewing_craft := false
@@ -90,6 +91,26 @@ var spatial_sounds:Array[AudioStreamPlayer3D]=[]
 var ambience: Dictionary = {}
 
 
+func set_combat_camera_key(code: int) -> bool:
+	if code<=0 or code in [KEY_ESCAPE,KEY_ENTER,KEY_P,KEY_J,KEY_L,KEY_W,KEY_A,KEY_S,KEY_D,KEY_Q,KEY_E,KEY_C,KEY_X,KEY_Z,KEY_F,KEY_G,KEY_T,KEY_Y,KEY_R,KEY_V,KEY_B,KEY_I,KEY_H,KEY_M,KEY_1,KEY_2,KEY_3,KEY_4,KEY_5,KEY_6,KEY_SPACE,KEY_CTRL,KEY_SHIFT,KEY_ALT,KEY_F1,KEY_F2,KEY_F3,KEY_F4,KEY_F10,KEY_F11]:
+		return false
+	combat_camera_key = code
+	_save_camera_controls()
+	return true
+
+
+func set_chase_distance(metres: float) -> void:
+	rig.chase_distance = clampf(metres,13.0,42.0)
+	_save_camera_controls()
+
+
+func _save_camera_controls() -> void:
+	var controls := ConfigFile.new()
+	controls.set_value("flight","key",combat_camera_key)
+	controls.set_value("flight","arm",rig.chase_distance)
+	controls.save("user://chase_controls.cfg")
+
+
 func _ready() -> void:
 	face = SystemFont.new()
 	face.font_names = PackedStringArray(["Microsoft YaHei UI","Microsoft YaHei","Segoe UI"])
@@ -97,6 +118,10 @@ func _ready() -> void:
 	theme_ui.default_font = face
 	theme_ui.default_font_size = 17
 	rig = RenderRig.new()
+	var chase_config := ConfigFile.new()
+	if chase_config.load("user://chase_controls.cfg")==OK:
+		combat_camera_key=int(chase_config.get_value("flight","key",KEY_TAB))
+		rig.chase_distance=clampf(chase_config.get_value("flight","arm",26.0),13.0,42.0)
 	rig.face = face
 	add_child(rig)
 	var layers := CanvasLayer.new()
@@ -835,6 +860,7 @@ func _retry_sortie() -> void:
 
 func _reset() -> void:
 	damage_display_until=0
+	rig.set_chase(false)
 	_pause()
 	started = false
 	sortie_id = ""
@@ -903,7 +929,7 @@ func _control() -> Dictionary:
 		"boost":Input.is_physical_key_pressed(KEY_SHIFT),"brake":Input.is_physical_key_pressed(KEY_X),
 		"hold":Input.is_physical_key_pressed(KEY_C) or Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE),
 		"align":Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT),"trigger":Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT),
-		"shield":Input.is_physical_key_pressed(KEY_Z),"opticalDirection":[sight.x,sight.y,sight.z]}
+		"shield":Input.is_physical_key_pressed(KEY_Z),"chase":rig.chase_requested,"opticalDirection":[sight.x,sight.y,sight.z]}
 
 
 func _physics_process(delta: float) -> void:
@@ -984,6 +1010,10 @@ func _input(event: InputEvent) -> void:
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if mode==DisplayServer.WINDOW_MODE_FULLSCREEN else DisplayServer.WINDOW_MODE_FULLSCREEN)
 		if not running:
 			return
+		if key==combat_camera_key:
+			rig.set_chase(not rig.chase_requested)
+			get_viewport().set_input_as_handled()
+			return
 		match key:
 			KEY_F: look_toggle = not look_toggle
 			KEY_G: commands.append(["grip",null])
@@ -1063,8 +1093,8 @@ func _play_at(clip:String,where:Vector3) -> void:
 		voice.max_distance=260
 		add_child(voice)
 		spatial_sounds.append(voice)
-	voice.volume_db=-16
-	voice.attenuation_filter_cutoff_hz=5800
+	voice.volume_db=-13 if rig.chase_active else -16
+	voice.attenuation_filter_cutoff_hz=14000 if rig.chase_active else 5800
 	voice.global_position=where
 	voice.stream=clips[clip]
 	voice.play()

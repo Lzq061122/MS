@@ -1,3 +1,4 @@
+import { RemoteFlight } from './remoteFlight.js';
 import { Quaternion, Vector3 } from 'three';
 import { advanceExchange, EXCHANGE_TIME } from './equipmentExchange.js';
 import { FUNNEL_DOCK_ROTATION, FUNNEL_DOCKS, FUNNEL_EMITTER, FUNNEL_EXIT_HEIGHT, LOADOUTS, SABER_LENGTH, WEAPON_LABELS, hammerHangAngle } from './armamentLayout.js';
@@ -47,6 +48,8 @@ export class Armament {
         aligned:false,readyToFire:false,link:true,gate:false,
       })):[],
     };
+    this.remote=new RemoteFlight(this);
+    this.knownAimDepth=null;
     this.action=''; this.elapsed=0;this.contacted=false;this.hasTip=false;
     this.rifleRefill=0;this.bazookaRefill=0;
     this.timers={rifle:0,bazooka:0,funnels:0,saber:0,hammer:0};
@@ -101,11 +104,12 @@ export class Armament {
     const i = order.indexOf(this.state.selected);
     return this.select(order[(i+(step<0?-1:1)+order.length)%order.length]);
   }
-  commandRemote() {
+  commandRemote(serial=null) {
     const s=this.state;
     if(s.loadout!=='remote'){this.lastNotice='此配装没有浮游架';return false;}
     const out=s.units.some(u=>!docked(u)&&u.phase!=='returning');
     if(out) {
+      this.remote.recall();
       for(const u of s.units)if(!docked(u)&&u.phase!=='returning'){u.phase='returning';u.gate=false;}
       this.readouts();
       this.lastNotice='浮游单元回收中';return true;
@@ -117,7 +121,7 @@ export class Armament {
       this.getDock(u,u.position);
       u.phase='launching';u.gate=false;launched=true;
     }
-    if(launched)this.syncMass();
+    if(launched){this.syncMass();if(serial!==null)this.remote.bind(serial);}
     this.readouts();
     this.lastNotice=launched?'浮游单元离架':'浮游单元正在补能';
     return launched;
@@ -130,6 +134,7 @@ export class Armament {
     const s=this.state,key=s.selected,f=this.flight;
     this.hull.muzzle(f,this.origin);
     if(key==='funnels') {
+      if(this.remote.assignment!==null){this.lastNotice='浮游单元自主执行';return false;}
       this.sightPoint();
       for(const u of s.units)this.measureAim(u);
     }
@@ -355,6 +360,7 @@ export class Armament {
     const f=this.flight,s=this.state;
     if (!s.units.length) return;
     let massChanged=false;
+    this.remote.update(dt);
     this.sightPoint();
     for(const u of s.units){
       this.getDock(u,this.dock);
@@ -372,17 +378,21 @@ export class Armament {
         // Leave and approach the magazine along the axis of the socket.
         if(u.phase==='returning'&&u.gate)this.waypoint.copy(this.dock);
         else if(u.phase==='deployed'||(u.phase==='launching'&&u.gate))
-          this.waypoint.fromArray(formation[u.id-1]).applyQuaternion(f.orientation).add(f.bodyOrigin);
+          this.waypoint.fromArray(u.slot??formation[u.id-1]).applyQuaternion(f.orientation).add(f.bodyOrigin);
         else this.waypoint.set(0,FUNNEL_EXIT_HEIGHT,0).applyQuaternion(f.orientation).add(this.dock);
-        u.position.addScaledVector(f.velocity,dt);
+        const steerSafely=this.knownAimDepth!==null;
+        const predicted=this.remote.motion.copy(u.position).addScaledVector(f.velocity,dt);
+        if(!steerSafely||this.remote.move(u,predicted))u.position.copy(predicted);
+        const clearRoute=!steerSafely||this.remote.routeStep(u,this.waypoint,f);
         this.a.subVectors(this.waypoint,u.position);
         const travel=dt*14;
-        if(this.a.length()<=travel+1e-6){
+        if(clearRoute && this.a.length()<=travel+1e-6){
           u.position.copy(this.waypoint);
-          if(u.phase==='returning'&&u.gate){u.phase='charging';massChanged=true;}
+          if(u.detour){u.detour=null;}
+          else if(u.phase==='returning'&&u.gate){u.phase='charging';massChanged=true;}
           else if(u.phase==='launching'&&u.gate)u.phase='deployed';
           else if(u.phase!=='returning'||u.localRotation.angleTo(FUNNEL_DOCK_ROTATION)<1e-7)u.gate=true;
-        } else u.position.addScaledVector(this.a.normalize(),travel);
+        } else if(clearRoute)u.position.addScaledVector(this.a.normalize(),travel);
       }
       u.localPosition.copy(u.position).sub(f.bodyOrigin).applyQuaternion(this.inverse.copy(f.orientation).invert());
       const tracking=u.phase==='deployed'||(u.phase==='launching'&&u.gate);
@@ -398,11 +408,13 @@ export class Armament {
         .applyQuaternion(f.orientation).add(u.position);
       u.emitterDirection.copy(FRONT).applyQuaternion(u.localRotation).applyQuaternion(f.orientation);
       this.measureAim(u);
+      this.remote.tryFire(u);
     }
     if(massChanged)this.syncMass();
   }
   sightPoint(){
-    const depth=this.range.target.position.distanceTo(this.origin);
+    if(this.remote.assignment!==null && this.remote.fix){this.tip.copy(this.remote.fix);return;}
+    const depth=this.knownAimDepth??this.range.target.position.distanceTo(this.origin);
     this.tip.copy(this.origin).addScaledVector(this.flight.aimDirection,Math.max(2,depth));
   }
   measureAim(u) {

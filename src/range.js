@@ -453,6 +453,22 @@ export function createRange(scene) {
   function measure(origin, direction) {
     return firstContact(origin, direction)?.distance ?? null;
   }
+  // Environment queries exclude the player, target and beacons.
+  const mapRay=new THREE.Raycaster();
+  mapRay.layers.enable(EXTERIOR_LAYER);
+  const corridor=new THREE.Vector3();
+  function obstacleDistance(origin,direction,length) {
+    if(length<1e-6)return length;
+    mapRay.set(origin,direction);mapRay.far=length;
+    return mapRay.intersectObjects(scenery,false)[0]?.distance ?? length;
+  }
+  function travelClear(a,b,padding=0) {
+    corridor.subVectors(b,a);
+    const length=corridor.length();
+    if(length<1e-6)return true;
+    corridor.multiplyScalar(1/length);
+    return obstacleDistance(a,corridor,length+padding)>=length+padding-1e-5;
+  }
   function coverBetween(origin, point) {
     stepVector.subVectors(point,origin);
     const contact = firstContact(origin,stepVector,stepVector.length());
@@ -583,6 +599,7 @@ export function createRange(scene) {
     get lastHitBeacon(){return flashed?.target ?? null;},
     measure,
     coverBetween,
+    obstacleDistance, travelClear,
     onEffects(handler){effects=handler;},
     reset,
     drill,

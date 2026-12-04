@@ -110,7 +110,7 @@ class NativeFlight {
     this.sortieMode = mode;
     this.lesson = mode === 'training' && map === 'station' && !opponent ? new FlightLesson() : null;
     this.optics = new OpticalLock();
-    this.fx.length=0;
+    this.contactSerial=0;this.fx.length=0;
     this.battleResult = '';
     this.totalHits = 0;
     this.lastSight = null;
@@ -127,6 +127,7 @@ class NativeFlight {
     const equipment = !this.mission && opponent === ENCOUNTER_ID ? 'close' : loadout;
     this.flight.sortie = mode === 'custom' || this.mission ? new SortieSystems(equipment) : null;
     this.arms.reset(equipment);
+    this.arms.knownAimDepth=80;
     if (!this.mission && opponent === ENCOUNTER_ID) {
       // Enter from the broken bridge approach, with the opponent crossing the pilot's right.
       const f = this.flight;
@@ -174,7 +175,7 @@ class NativeFlight {
         break;
       }
       case 'remote':
-        if (a.commandRemote()) this.timers.remote = .23;
+        if (a.commandRemote(this.optics.status==='locked'&&this.lastSight?.source==='optical'&&this.clock-this.lastSight.time<.18?this.contactSerial:null)) this.timers.remote = .23;
         this.notice = a.lastNotice;
         break;
       case 'measure':
@@ -185,6 +186,7 @@ class NativeFlight {
         this.sounds.push(this.lastRange === null ? 'button' : 'ping');
         break;
       case 'target':
+        this.contactSerial++;this.arms.remote.recall();
         this.optics.clear();
         this.range.selectNext();
         this.notice = '监测目标 · ' + this.range.target.name;
@@ -192,6 +194,7 @@ class NativeFlight {
       case 'pin': this.cabin.panels.request(); break;
       case 'lock':
         this.optics.toggle();
+        if(this.optics.status==='off')this.arms.remote.recall();
         this.notice = this.optics.snapshot().label;
         break;
       case 'wing':
@@ -261,6 +264,14 @@ class NativeFlight {
     range.drill.beginStep(fixedStep,flight);
     flight.update(fixedStep,input);
     range.update(fixedStep,flight);
+    if(arms.state.units.length){
+      const wing=this.clock>=this.nextScan?(this.mission?.snapshot()?.wing??this.wing?.snapshot()):null;
+      const observation=this.contactReport(wing);
+      const visible=observation?.source==='optical'&&observation.age<=.18;
+      arms.knownAimDepth=visible?this.toTarget.fromArray(observation.position).distanceTo(flight.bodyOrigin):(this.lastRange??80);
+      arms.remote.observe(this.contactSerial,observation,this.optics.status==='locked',
+        !!range.drill.state?.outcome||!!range.encounter?.state.outcome||!!flight.sortie?.defeated);
+    }
     arms.update(fixedStep);
     if (flight.sortie && hitSerial !== flight.sortie.hitSerial) {
       this.sounds.push(flight.sortie.blocks > blockedShots ? 'strike' : 'hull-hit');
@@ -318,6 +329,7 @@ class NativeFlight {
       this.mission.update(fixedStep,flight,{origin:this.sensor,direction:this.lookAxis});
       if (this.enemyModel !== range.drill.model) {
         const identified = range.drill.target?.position;
+        this.contactSerial++;this.arms.remote.recall();
         this.lastSight = identified ? {source:'memory',position:identified.toArray().map(v=>Math.round(v/10)*10),time:this.clock} : null;
         this.nextScan = 0;
         this.enemyModel = range.drill.model;
@@ -342,7 +354,7 @@ class NativeFlight {
 
   contactReport(wing) {
     const enemy = this.range.drill.target;
-    if (!this.flight.sortie || !enemy) return null;
+    if (!enemy) return null;
     if (this.clock >= this.nextScan) {
       this.nextScan = this.clock + .12;
       const point = enemy.chest ?? enemy.position;
@@ -364,7 +376,17 @@ class NativeFlight {
     const {sky,planet,marks,beams,shells} = range.visualModels;
     const mission = this.mission?.snapshot() ?? null;
     const wing = mission?.wing ?? this.wing?.snapshot() ?? null;
-    const track = this.contactReport(wing);
+    const cameraContact=this.contactReport(wing);
+    const track = flight.sortie ? cameraContact : null;
+    let chaseClear=45;
+    if(this.intent.chase){
+      const focus=new THREE.Vector3(0,-2.1,0).applyQuaternion(flight.orientation).add(flight.bodyOrigin);
+      const direction=new THREE.Vector3(.24,.27,1).normalize().applyQuaternion(flight.orientation);
+      for(const [x,y] of [[0,0],[.38,0],[-.38,0],[0,.38],[0,-.38]]){
+        const start=new THREE.Vector3(x,y,0).applyQuaternion(flight.orientation).add(focus);
+        chaseClear=Math.min(chaseClear,range.obstacleDistance(start,direction,45));
+      }
+    }
     const waypoint = mission && !mission.threat.active ? mission.navigation : null;
     let target = range.target;
     if (waypoint) {
@@ -402,7 +424,9 @@ class NativeFlight {
     const litBlade = arms.state.held === 'saber' && arms.state.saberLength > .1;
     if (litBlade) this.hull.meleeTip(flight,true,arms.state.saberLength,this.bladeTip);
     this.missionEnded = !!mission?.outcome;
-    return {kind:'frame',fx:this.fx.splice(0),cockpitInstruments:cockpitTelemetry(flight,this.intent),map:range.mapId,preset:this.preset,loadout:arms.state.loadout,time:round(this.clock),
+    if (arms.remote.assignment !== null && (this.battleResult || this.missionEnded || range.encounter?.state.outcome))
+      arms.remote.recall();
+    return {kind:'frame',opticalVisible:cameraContact?.source==='optical',chaseChecked:!!this.intent.chase,chaseClear,fx:this.fx.splice(0),cockpitInstruments:cockpitTelemetry(flight,this.intent),map:range.mapId,preset:this.preset,loadout:arms.state.loadout,time:round(this.clock),
       sortieMode:this.sortieMode,route:this.route,sortie:flight.sortie?.snapshot() ?? null,mission,
       lesson:this.lesson?.snapshot() ?? null,
       battleResult:this.battleResult,wing,track,fireControl:this.optics.snapshot(),
@@ -414,7 +438,7 @@ class NativeFlight {
       weapon:arms.state.selected, gunPhase:arms.state.phase, held:arms.state.held, shots:arms.state.shots, hits:this.totalHits, rangeEcho:this.lastRange,
       ammo:arms.state.selected === 'bazooka' ? arms.state.rounds+' 发'+(flight.sortie ? ' / 备 '+flight.sortie.bazookaReserve : '') : arms.state.selected === 'rifle'
         ? Math.round(100*arms.state.rifleCharge)+'%' : '',
-      units:arms.state.units.map(u=>({id:u.id,phase:u.phase,energy:round(u.energy),position:vector(u.position),ready:u.readyToFire,link:u.link})),
+      units:arms.state.units.map(u=>({id:u.id,phase:u.phase,energy:round(u.energy),position:vector(u.position),ready:u.readyToFire,link:u.link,commandState:arms.remote.label(u),fireCount:u.fireCount??0})),
       impact:this.clock-this.impactTime < .22 ? [vector(range.lastHitPoint),round(this.clock-this.impactTime)] : null,
       thrust:round(flight.thrustLevel), ambac:round(flight.ambacLevel), jet:round(flight.jetLevel),
       grip:flight.gripEngaged, mode:flight.mode, focus:cabin.panels.focus, pinned:cabin.panels.pinned,
