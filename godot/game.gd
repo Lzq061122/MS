@@ -78,6 +78,7 @@ var configuring := false
 var restarting := false
 var running := false
 var started := false
+var damage_display_until := 0
 var look_toggle := false
 var shot := false
 var viewing_craft := false
@@ -85,6 +86,7 @@ var diagnostic := false
 var rear := false
 var sound := true
 var clips: Dictionary = {}
+var spatial_sounds:Array[AudioStreamPlayer3D]=[]
 var ambience: Dictionary = {}
 
 
@@ -472,8 +474,18 @@ func _received(packet: Dictionary) -> void:
 			if not message.is_empty():
 				hud.toast = message
 				hud.toast_time = 2.4
+			var spatial_sent:Dictionary={}
+			for fx in packet.get("fx",[]):
+				var clip:=""
+				if fx.kind=="muzzle":
+					clip="funnels" if fx.get("device")=="浮游光束" else "bazooka" if fx.get("device")=="训练筒弹" else "rifle"
+				elif fx.kind=="shield":clip="strike"
+				elif fx.kind=="shed":clip="hull-hit" if fx.disabled else "strike"
+				if not clip.is_empty():
+					_play_at(clip,Vector3(fx.position[0],fx.position[1],fx.position[2]))
+					spatial_sent[clip]=true
 			for event in packet.sounds:
-				_play(event)
+				if not spatial_sent.has(event):_play(event)
 			if started and sortie_report.is_empty():
 				_check_completion()
 			if restarting:
@@ -687,6 +699,10 @@ func _pause() -> void:
 
 
 func _check_completion() -> void:
+	for effect in state.get("fx",[]):
+		if effect.kind=="shed" and effect.disabled:
+			damage_display_until=Time.get_ticks_msec()+720
+	if Time.get_ticks_msec()<damage_display_until:return
 	var mission = state.get("mission")
 	if mission is Dictionary:
 		if not str(mission.outcome).is_empty():
@@ -818,6 +834,7 @@ func _retry_sortie() -> void:
 
 
 func _reset() -> void:
+	damage_display_until=0
 	_pause()
 	started = false
 	sortie_id = ""
@@ -1015,6 +1032,7 @@ func _load_audio() -> void:
 
 
 func _stop_audio() -> void:
+	for source in spatial_sounds:source.stop()
 	for child in get_children():
 		if child is AudioStreamPlayer:
 			child.stop()
@@ -1029,6 +1047,27 @@ func _exit_tree() -> void:
 func _set_loop(name: String, gain: float) -> void:
 	if ambience.has(name):
 		ambience[name].volume_db = linear_to_db(maxf(.0001,gain)) if sound else -80
+
+
+func _play_at(clip:String,where:Vector3) -> void:
+	if not sound or not running or not clips.has(clip):return
+	var voice:AudioStreamPlayer3D
+	for candidate in spatial_sounds:
+		if not candidate.playing:
+			voice=candidate
+			break
+	if voice==null:
+		if spatial_sounds.size()>=8:return
+		voice=AudioStreamPlayer3D.new()
+		voice.unit_size=14
+		voice.max_distance=260
+		add_child(voice)
+		spatial_sounds.append(voice)
+	voice.volume_db=-16
+	voice.attenuation_filter_cutoff_hz=5800
+	voice.global_position=where
+	voice.stream=clips[clip]
+	voice.play()
 
 
 func _play(name: String) -> void:

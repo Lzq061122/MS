@@ -29,7 +29,7 @@ function visibleToHull(node, hull) {
   return true;
 }
 
-export function createEnemyDrill(scene, scenery, exteriorLayer) {
+export function createEnemyDrill(scene, scenery, exteriorLayer, emit=()=>{}) {
   const models = new Map();
   const ray = new Raycaster();
   ray.layers.enable(exteriorLayer);
@@ -159,6 +159,12 @@ export function createEnemyDrill(scene, scenery, exteriorLayer) {
       return {hit:false,blocked:false,covered:!!contact || allyBlocked};
     const part=playerPart(contact.object);
     const blocked=systems?.receive(part,shieldFaces.has(contact.object)) ?? false;
+    const point=contact.point.toArray();
+    emit({kind:blocked?'shield':'surface',owner:'player',position:point,direction:direction.clone().negate().toArray()});
+    if(systems && !blocked && (part!=='shell'||systems.defeated)){
+      emit({kind:'shed',owner:'player',part,position:point,velocity:flight.velocity.toArray(),center:flight.position.toArray(),
+        angular:flight.angularVelocity.clone().applyQuaternion(flight.orientation).toArray(),node:contact.object.name,disabled:systems.defeated});
+    }
     return {hit:!blocked,blocked,covered:false,part};
   }
   function pulseAtHull(flight, drawPulse) {
@@ -248,5 +254,5 @@ export function createEnemyDrill(scene, scenery, exteriorLayer) {
       thrust: motion.thrust, turn: motion.turn, ambac: motion.flight?.ambacLevel ?? 0};
   }
   return {select, update, hit, snapshot, bindPlayer, beginStep, syncContact, fireAtPlayer, get encounter(){return encounter;},
-    get state(){return state;}, get target(){return target;}, get solids(){return solids;}, get model(){return art?.root;}};
+    get state(){return state;}, get target(){return target;}, get solids(){return solids;}, get model(){return art?.root;},get angularVelocity(){return motion?.flight?motion.flight.angularVelocity.clone().applyQuaternion(motion.orientation):new Vector3();}};
 }

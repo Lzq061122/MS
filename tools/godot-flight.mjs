@@ -53,6 +53,12 @@ class NativeFlight {
     this.body = new THREE.Group();
     this.scene.add(this.body);
     this.range = createRange(this.scene);
+    this.fx=[];this.fxSerial=0;
+    this.range.onEffects(event=>{
+      if(this.fx.length<48)this.fx.push({...event,id:++this.fxSerial});
+      if(event.kind==='shed')this.sounds?.push(event.disabled?'hull-hit':'strike');
+      if(event.kind==='muzzle'&&event.device==='浮游光束')this.sounds?.push('funnels');
+    });
     this.hull = createAirframe(this.body,this.flight);
     const window = this.hull.root.getObjectByName('pairedRangefinder • 防护玻璃');
     window.geometry.computeBoundingBox();
@@ -104,6 +110,7 @@ class NativeFlight {
     this.sortieMode = mode;
     this.lesson = mode === 'training' && map === 'station' && !opponent ? new FlightLesson() : null;
     this.optics = new OpticalLock();
+    this.fx.length=0;
     this.battleResult = '';
     this.totalHits = 0;
     this.lastSight = null;
@@ -395,7 +402,7 @@ class NativeFlight {
     const litBlade = arms.state.held === 'saber' && arms.state.saberLength > .1;
     if (litBlade) this.hull.meleeTip(flight,true,arms.state.saberLength,this.bladeTip);
     this.missionEnded = !!mission?.outcome;
-    return {kind:'frame',cockpitInstruments:cockpitTelemetry(flight,this.intent),map:range.mapId,preset:this.preset,loadout:arms.state.loadout,time:round(this.clock),
+    return {kind:'frame',fx:this.fx.splice(0),cockpitInstruments:cockpitTelemetry(flight,this.intent),map:range.mapId,preset:this.preset,loadout:arms.state.loadout,time:round(this.clock),
       sortieMode:this.sortieMode,route:this.route,sortie:flight.sortie?.snapshot() ?? null,mission,
       lesson:this.lesson?.snapshot() ?? null,
       battleResult:this.battleResult,wing,track,fireControl:this.optics.snapshot(),

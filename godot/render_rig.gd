@@ -20,6 +20,8 @@ var surround_eye: Camera3D
 var pilot: Node3D
 var face: Font
 var diagnostic: SubViewport
+var disabled_flight:Dictionary={}
+var effects := preload("res://combat_effects.gd").new()
 var diagnostic_eye: Camera3D
 var diagnostic_image: TextureRect
 var layout_names: Dictionary
@@ -106,6 +108,7 @@ func _ready() -> void:
 	camera.make_current()
 	camera.cull_mask = INTERIOR
 	camera.rotation_order = EULER_ORDER_YXZ
+	add_child(effects)
 	surround = _viewport(Vector2i(2,2))
 	surround_eye = Camera3D.new()
 	surround_eye.cull_mask = EXTERIOR | AIRFRAME
@@ -551,6 +554,14 @@ func apply_frame(frame: Dictionary) -> void:
 		hull_nodes = _indexed(hull_instance)
 		var asset := "hull-" + active_loadout
 		_mount_head_sensor(asset)
+		# Small authored armour surfaces on the original Gull, inherited by both loadouts.
+		var surfaces:Dictionary={"chest":["portChestCheek • blue_hi","starboardChestCheek • blue_hi"],"drive":["portDriveCover • blue","starboardDriveCover • blue"],"wrist":["rightArmForearmShield • bone"]}
+		for part in surfaces:
+			for label in surfaces[part]:
+				var panel:=_named(asset,hull_nodes,label)
+				if panel:
+					panel.set_meta("breakaway_panel",true)
+					panel.set_meta("combatPart",part)
 		weapon_mount = _named(asset,hull_nodes,"trainingDevice")
 		primary_handle = _named(asset,hull_nodes,"primaryHandle")
 		support_handle = _named(asset,hull_nodes,"supportHandle")
@@ -641,7 +652,30 @@ func apply_frame(frame: Dictionary) -> void:
 	_sync_shells(frame.shells)
 	_draw_blade_trail(frame.bladeTrail)
 	_update_friendly_craft(frame)
+	if float(frame.time)<float(next_frame.get("time",0)) or float(frame.time)==0:
+		effects.reset()
+		disabled_flight.clear()
+	for event in frame.get("fx",[]):
+		effects.receive(event,enemy_instance if event.get("owner")=="enemy" else hull_instance)
+		if event.kind=="shed" and event.disabled and (event.owner=="player" or enemy_nodes.has(0)):
+			var craft:Node3D=pilot if event.owner=="player" else enemy_nodes[0]
+			disabled_flight[event.owner]={"node":weakref(craft),"start":craft.global_transform,"time":Time.get_ticks_msec(),"velocity":_vector(event.velocity),"omega":_vector(event.angular)}
 	next_frame = frame
+	update_disabled_pose()
+
+
+func update_disabled_pose()->void:
+	for owner_id in disabled_flight.keys():
+		var flight:Dictionary=disabled_flight[owner_id]
+		var craft=flight.node.get_ref()
+		if is_instance_valid(craft):
+			var dt_since:=minf(.8,(Time.get_ticks_msec()-int(flight.time))*.001)
+			var pose:Transform3D=flight.start
+			var omega:Vector3=flight.omega
+			pose.origin+=Vector3(flight.velocity)*dt_since
+			if omega.length()>.0001:pose.basis=pose.basis.rotated(omega.normalized(),omega.length()*dt_since)
+			craft.global_transform=pose
+		else:disabled_flight.erase(owner_id)
 
 
 func _position_craft(craft: Node3D, info: Dictionary, dt: float) -> void:
@@ -710,10 +744,26 @@ func _sync_shells(data: Array) -> void:
 		mesh.height = .46
 		var paint := StandardMaterial3D.new()
 		paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		paint.albedo_color = Color("#ffc881")
+		paint.albedo_color = Color("#f6d5a5")
 		projectile.mesh = mesh
 		projectile.material_override = paint
 		projectile.layers = EXTERIOR
+		var tail:=MeshInstance3D.new()
+		var cone:=CylinderMesh.new()
+		cone.top_radius=.015
+		cone.bottom_radius=.15
+		cone.height=.95
+		cone.radial_segments=9
+		tail.mesh=cone
+		var plume:=StandardMaterial3D.new()
+		plume.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		plume.albedo_color=Color("#ef9751")
+		tail.material_override=plume
+		tail.rotation.x=PI*.5
+		tail.position.z=.64
+		tail.layers=EXTERIOR
+		tail.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		projectile.add_child(tail)
 		add_child(projectile)
 		shells.append(projectile)
 	for i in shells.size():
@@ -725,6 +775,7 @@ func _sync_shells(data: Array) -> void:
 func update_displays(delta: float, diagnostic_on: bool, rear: bool, inspect_hand := false) -> void:
 	if next_frame.is_empty():
 		return
+	update_disabled_pose()
 	var weight := move_toward(inspection_weight,1.0 if inspect_hand else 0.0,delta*5.0)
 	if weight != inspection_weight:
 		inspection_weight = weight

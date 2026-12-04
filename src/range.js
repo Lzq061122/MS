@@ -305,7 +305,9 @@ export function createRange(scene) {
   const preContactVelocity = new THREE.Vector3();
   let touching = false;
   const scenery = [];
-  const drill = createEnemyDrill(scene, scenery, EXTERIOR_LAYER);
+  let effects=null;
+  const emit=(event)=>effects?.(event);
+  const drill = createEnemyDrill(scene, scenery, EXTERIOR_LAYER,emit);
   let solids = [];
   const ray = new THREE.Raycaster();
   ray.layers.enable(EXTERIOR_LAYER);
@@ -427,7 +429,7 @@ export function createRange(scene) {
       const touch=distance>0?firstContact(projectile.mesh.position,stepVector,distance):null;
       projectile.time+=dt;
       if(touch||projectile.time>=7) {
-        if(touch)register(touch);
+        if(touch)register(touch,'训练筒弹');
         scene.remove(projectile.mesh);
         shells.splice(i,1);
       } else projectile.mesh.position.add(stepVector);
@@ -469,17 +471,30 @@ export function createRange(scene) {
   function shoot(origin, direction, tint=0xbbfff2, device='光束步枪') {
     if (direction.lengthSq() < 1e-12) return false;
     const contact = firstContact(origin, direction);
+    emit({kind:'muzzle',position:origin.toArray(),direction:direction.toArray(),device});
     drawPulse(origin, ray.ray.direction, contact?.distance ?? ray.far, tint);
     if (drill.encounter && !contact?.object.userData.target)
       drill.encounter.report(contact ? device + '被断桥或残骸挡住' : device + '未触及折肩');
     return register(contact, device);
   }
   function register(contact, device) {
+    if(contact){
+      const normal=contact.face.normal.clone().transformDirection(contact.object.matrixWorld);
+      emit({kind:'surface',position:contact.point.toArray(),direction:normal.toArray(),device,
+        owner:contact.object.userData.target===drill.target&&drill.target?'enemy':'world'});
+    }
     if (!contact?.object.userData.target || drill.encounter?.state.outcome) return false;
     lastHitPoint.copy(contact.point);
     hits++;
     if (contact.object.userData.target === drill.target) {
+      const before=drill.encounter?{...drill.encounter.state.enemy}:null;
       drill.hit(contact.object, device);
+      if(before) {
+        const after=drill.encounter.state.enemy;
+        const part=['chest','drive','wrist'].find(k=>after[k]>before[k]);
+        if(part)emit({kind:'shed',owner:'enemy',part,position:contact.point.toArray(),velocity:drill.target.velocity.toArray(),center:drill.target.position.toArray(),
+          angular:drill.angularVelocity.toArray(),node:contact.object.name,disabled:after.chest>=2||after.drive>0&&after.wrist>0});
+      }
       return true;
     }
     if (flashed) flashed.lit.color.setHex(flashed.tint);
@@ -506,6 +521,7 @@ export function createRange(scene) {
     return touch?register(touch,device):null;
   }
   function launch(origin,direction,drift) {
+    emit({kind:'muzzle',position:origin.toArray(),direction:direction.toArray(),device:'训练筒弹'});
     const mesh=new THREE.Mesh(shellShape,shellPaint);
     mesh.name='训练筒弹';
     mesh.layers.set(EXTERIOR_LAYER);
@@ -567,6 +583,7 @@ export function createRange(scene) {
     get lastHitBeacon(){return flashed?.target ?? null;},
     measure,
     coverBetween,
+    onEffects(handler){effects=handler;},
     reset,
     drill,
     get encounter(){return drill.encounter;},
