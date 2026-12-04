@@ -303,7 +303,7 @@ function buildBay(shell) {
   for (const x of [-0.22, 0.22]) box(shell, x, -0.83, -0.4, 0.13, 0.02, 1.08, m.sill);
 }
 
-export function createCockpit(scene, body) {
+export function createCockpit(scene, body, {paintDisplays = true} = {}) {
   const cabin = new THREE.Group();
   cabin.name = 'cockpitStructure';
   body.add(cabin);
@@ -385,7 +385,7 @@ export function createCockpit(scene, body) {
       if (info.preset) setPreset(info.preset);
       animatePilot(dt, flight, input, info);
       variants.get(current)?.tick?.(flight);
-      readDisplays(dt, flight, input, info);
+      if (paintDisplays) readDisplays(dt, flight, input, info);
     },
   };
 }

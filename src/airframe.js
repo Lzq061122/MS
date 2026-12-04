@@ -477,8 +477,9 @@ export function createAirframe(body, flight, { editable = false } = {}) {
   // equipment. Its complete articulated geometry still drives the muzzle and
   // the independent cockpit pose readout, without occluding nearby beacons.
   root.traverse((n) => n.layers.set(1));
-  let armament;
+  let armament, weaponState;
   function setArmament(state) {
+    weaponState=state;
     if(!armament && !state?.loadout)return;
     if(!armament)armament=makeArmament(chassisKit,device,root,receiver,joints.leftArm.elbow,assembly=>{
       const groups=new Set();
@@ -487,7 +488,7 @@ export function createAirframe(body, flight, { editable = false } = {}) {
       identifySurfaces(assembly,'equipment',assembly.name);
       assembly.traverse(o=>{o.layers.mask=root.layers.mask;});
     });
-    armament.set(state);
+    armament.set(state,flight.body.gripRoll);
   }
   const tip = new THREE.Vector3();
   // Hip skirts hinge on the same bearing as the leg. The mounting slides
@@ -510,6 +511,7 @@ export function createAirframe(body, flight, { editable = false } = {}) {
   }
   function update(f) {
     if(bindPose){device.visible=true;bindPose=false;}
+    armament?.setGuard(f.sortie?.shieldFraction ?? 0);
     for (const port of f.nozzles) {
       const { plume } = outletMesh.get(port.id);
       const active = port.force > 0.001;
@@ -519,6 +521,22 @@ export function createAirframe(body, flight, { editable = false } = {}) {
         plume.scale.set(radiusScale, Math.sqrt(port.level), radiusScale);
       } else plume.scale.setScalar(0);
     }
+    const exchange=f.body.exchange;
+    const outgoing=exchange && exchange.progress<.5;
+    const handWeapon=exchange ? (outgoing?exchange.from:exchange.to) : f.heldEquipment;
+    const melee=handWeapon==='saber'||handWeapon==='hammer';
+    const seated=exchange ? 1-THREE.MathUtils.smoothstep(outgoing?exchange.oldRack:exchange.newRack,0,.35) : 1;
+    const chamber=THREE.MathUtils.smoothstep(f.strokeElbow,0,.48);
+    const tension=THREE.MathUtils.smoothstep(f.body.hammerLength,0,1.6);
+    let pressure=0;
+    if(f.strokeActive && !exchange) {
+      if(handWeapon==='saber') {
+        const t=weaponState?.actionProgress ?? 0;
+        pressure=THREE.MathUtils.smoothstep(t,0,.22)*(1-THREE.MathUtils.smoothstep(t,.73,.99));
+      } else if(handWeapon==='hammer') {
+        pressure=Math.max(chamber,tension,THREE.MathUtils.smoothstep(Math.abs(f.castAzimuth),0,.70));
+      }
+    }
     for (const [name, j] of Object.entries(joints)) {
       const limb = f.body.limbs[name];
       j.shoulder.quaternion.copy(limb.parts[0].rot);
@@ -526,10 +544,11 @@ export function createAirframe(body, flight, { editable = false } = {}) {
       j.elbow.rotation.set(limb.elbow,0,0);
       if (name === 'rightArm') {
         j.end.quaternion.copy(limb.parts[1].rot).invert().multiply(f.body.rightHandRotation);
-        j.fingers(1);
+        j.fingers(exchange ? 1-.23*Math.min(exchange.oldRack,exchange.newRack) : 1,handWeapon,pressure,seated);
       } else if (name === 'leftArm') {
         j.end.quaternion.copy(limb.parts[1].rot).invert().multiply(f.body.leftHandRotation);
-        j.fingers(f.supportClosure);
+        const freeCurl=.20+.24*chamber-.09*pressure;
+        j.fingers(melee ? THREE.MathUtils.lerp(f.supportClosure,freeCurl,seated) : f.supportClosure);
       }
     }
     for (const {group,leg,delta} of aprons) {
@@ -539,6 +558,7 @@ export function createAirframe(body, flight, { editable = false } = {}) {
     }
     device.position.copy(f.body.device.pos);
     device.quaternion.copy(f.body.device.rot);
+    if(f.body.exchange)armament?.poseExchange();
   }
   function muzzle(f, out) {
     if(armament)armament.muzzlePoint(tip);else tip.set(0,0,-1.38*GULL_SCALE);
@@ -548,7 +568,7 @@ export function createAirframe(body, flight, { editable = false } = {}) {
   function meleeTip(f, blade, length, out) {
     muzzle(f,out);
     if(blade)tip.set(0,length,0).applyQuaternion(f.body.device.rot);
-    else hammerHeadOffset(tip,length).applyQuaternion(f.body.device.rot);
+    else hammerHeadOffset(tip,length,f.body.hammerAzimuth,f.body.hammerLift).applyQuaternion(f.body.device.rot);
     return out.add(tip.applyQuaternion(f.orientation));
   }
   function funnelDock(i,f,out) {

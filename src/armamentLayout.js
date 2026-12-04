@@ -41,10 +41,15 @@ export const SHIELD_ROTATION = new Quaternion().setFromRotationMatrix(new Matrix
 export const SHIELD_MASS = 650;
 export const SHIELD_DIMENSIONS = [1.68,3.60,.38];
 
-export function hammerHeadOffset(out, extension) {
+export function hammerHangAngle(extension) {
   const restTilt = Math.PI * .18;
-  const tilt = restTilt + Math.min(1,extension / (2.6*GULL_SCALE)) * (Math.PI / 2 - restTilt);
-  return out.set(0,-Math.cos(tilt),-Math.sin(tilt)).multiplyScalar(Math.max(HAMMER_DROP*GULL_SCALE,extension));
+  return restTilt + Math.min(1,extension / (2.6*GULL_SCALE)) * (Math.PI / 2 - restTilt);
+}
+
+export function hammerHeadOffset(out, extension, azimuth=0, lift=0) {
+  const tilt = hammerHangAngle(extension) + lift;
+  const radius = Math.max(HAMMER_DROP*GULL_SCALE,extension);
+  return out.set(Math.sin(tilt)*Math.sin(azimuth),-Math.cos(tilt),-Math.sin(tilt)*Math.cos(azimuth)).multiplyScalar(radius);
 }
 
 export const LOADOUTS = {close: ['rifle','saber','hammer'], remote: ['rifle','bazooka','funnels']};

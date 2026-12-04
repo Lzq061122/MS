@@ -1,6 +1,7 @@
 import { Euler, Matrix3, Quaternion, Vector3 } from 'three';
 import {GULL_SCALE} from './gullFrame.js';
 import {gullJoints} from './gullJointFit.js';
+import { easeExchange, modulePose } from './equipmentExchange.js';
 import { EQUIPMENT_MASS, EQUIPMENT_SHAPE, FUNNEL_DOCKS, HAMMER_HEAD_MASS, HAMMER_SOCKET, LOADOUTS, RIFLE_GRIP_ROLL, SHIELD_DIMENSIONS, SHIELD_MASS, SHIELD_POSITION, SHIELD_ROTATION, SHOULDER_POSE, WEAPON_MOUNTS, hammerHeadOffset } from './armamentLayout.js';
 
 const vec = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);
@@ -93,7 +94,10 @@ export class ArticulatedBody {
     this.gripRoll = 0;
     this.wristFollow = 0;
     this.hammerLength = 0;
+    this.hammerAzimuth = 0;
+    this.hammerLift = 0;
     this.saberTilt = 0;
+    this.saberRoll = 0;
     this.hammerOutlet = vec(...HAMMER_SOCKET).multiplyScalar(GULL_SCALE);
     this.hammerDisplacement = vec();
     this.gripDistance = Infinity;
@@ -115,7 +119,7 @@ export class ArticulatedBody {
     this.gripRoll=held==='rifle'?RIFLE_GRIP_ROLL:0;
     right.rest.identity();
     right.elbow=pose?.elbow ?? 0;
-    if(held!=='saber')this.saberTilt=0;
+    if(held!=='saber')this.saberTilt=this.saberRoll=0;
     this.supportOffset.copy(SUPPORT_OFFSET);
     if(pose) {
       right.rest.setFromEuler(this._angles.set(pose.pitch,0,pose.roll,'ZXY'));
@@ -129,11 +133,17 @@ export class ArticulatedBody {
     if(this.hammerHead) right.parts.push(this.hammerHead);
     else this.hammerLength=0;
     this.parts=[this.core,...LIMBS.flatMap(name=>this.limbs[name].parts)];
+    if(this.exchange) {
+      // The wrist is still the aim frame after the back carrier takes the load.
+      this.outgoing=part(mass,...EQUIPMENT_SHAPE[held]);
+      this.parts[this.parts.indexOf(this.device)]=this.outgoing;
+    }
     this.shield=loadout==='close'?part(SHIELD_MASS,...SHIELD_DIMENSIONS):null;
     if(this.shield)this.parts.push(this.shield);
     const mount=(id,at)=>{
       const device=part(EQUIPMENT_MASS[id],...EQUIPMENT_SHAPE[id]);
       device.pos.fromArray(at);
+      if(id===this.exchange?.to)this.incoming=device;
       this.parts.push(device);
     };
     for(const id of LOADOUTS[loadout]) {
@@ -142,7 +152,29 @@ export class ArticulatedBody {
       } else if(id!==held) mount(id,WEAPON_MOUNTS[id]);
     }
     this.mass=this.parts.reduce((sum,item)=>sum+item.mass,0);
+    if(this.exchange)this.exchangePosture();
     this.evaluate(0);
+  }
+
+  exchangePosture() {
+    const e=this.exchange;
+    const a=SHOULDER_POSE[e.from], b=SHOULDER_POSE[e.to];
+    const t=easeExchange(e.progress,.38,.78);
+    const present=easeExchange(e.progress,0,.22)-easeExchange(e.progress,.78,1);
+    const mix=(x,y)=>x+(y-x)*t;
+    const right=this.limbs.rightArm;
+    right.elbow=mix(e.startElbow,b?.elbow ?? 0)+.42*present;
+    right.rest.setFromEuler(this._angles.set(mix(a?.pitch ?? 0,b?.pitch ?? 0),-.18*present,
+      mix(a?.roll ?? 0,b?.roll ?? 0)+.10*present,'ZXY'));
+    this.gripRoll=mix(e.from==='rifle'?RIFLE_GRIP_ROLL:0,e.to==='rifle'?RIFLE_GRIP_ROLL:0);
+  }
+
+  exchangeWeight(id,atRack,weight) {
+    const frame=this.device;
+    modulePose(id,atRack,frame.pos,frame.rot,weight.pos,weight.rot);
+    // Held inertia is referred to the yoke, independent of the shell's mounting offset.
+    modulePose(id,0,frame.pos,frame.rot,this._a,this._relative);
+    weight.pos.addScaledVector(this._a.sub(frame.pos),atRack-1);
   }
 
   evaluate(dt) {
@@ -173,10 +205,11 @@ export class ArticulatedBody {
         this.device.rot.copy(rotation).multiply(this._wristRotation);
         this.weaponLocal.copy(FRONT).applyQuaternion(this.device.rot);
         this.device.rot.multiply(this._elbowRotation.setFromAxisAngle(this._a.set(1,0,0),this.saberTilt));
+        if(this.saberRoll)this.device.rot.multiply(this._elbowRotation.setFromAxisAngle(WRIST_ROLL,this.saberRoll));
         this.device.pos.copy(limb.endpoint).add(this._a.copy(FRONT).applyQuaternion(this.device.rot).multiplyScalar(0.96*GULL_SCALE));
         if(this.hammerHead) {
           this.hammerHead.rot.copy(this.device.rot);
-          hammerHeadOffset(this.hammerDisplacement,this.hammerLength).applyQuaternion(this.device.rot);
+          hammerHeadOffset(this.hammerDisplacement,this.hammerLength,this.hammerAzimuth,this.hammerLift).applyQuaternion(this.device.rot);
           this.hammerHead.pos.copy(this.hammerOutlet).applyQuaternion(this.device.rot).add(this.device.pos)
             .add(this.hammerDisplacement);
         }
@@ -184,6 +217,12 @@ export class ArticulatedBody {
         this.supportPoint.set(GRIP_INBOARD,0,-GRIP_REACH).applyAxisAngle(WRIST_ROLL,-this.gripRoll)
           .applyQuaternion(this.device.rot).add(this.supportWrist);
       }
+    }
+    if(this.exchange) {
+      const e=this.exchange;
+      this.exchangeWeight(e.from,e.oldRack,this.outgoing);
+      this.exchangeWeight(e.to,e.newRack,this.incoming);
+      if(this.hammerHead)this.hammerHead.pos.lerp(this.outgoing.pos,e.oldRack);
     }
     this.gripDistance = this.limbs.leftArm.endpoint.distanceTo(this.supportWrist);
     this.rightHandRotation.copy(this.device.rot).multiply(this._relative.setFromAxisAngle(WRIST_ROLL,this.gripRoll));
@@ -245,12 +284,15 @@ export class ArticulatedBody {
       for (let i = 0; i < 3; i++) {
         const axis = limb.axis[i],
           column = limb.column[i].set(0, 0, 0);
-        for (const p of limb.parts) {
+        for (const component of limb.parts) {
+          const p=this.exchange && component===this.device ? this.outgoing : component;
+          const share=this.exchange && (component===this.device || component===this.hammerHead)
+            ? 1-this.exchange.oldRack : 1;
           const r = this._a.copy(p.pos).sub(this.center);
           const dp = this._b.copy(p.pos).sub(limb.pivot);
           const v = this._c.crossVectors(axis, dp);
-          column.addScaledVector(this._jaw.crossVectors(r, v), p.mass);
-          column.add(this._jaw.copy(axis).applyMatrix3(p.inertia));
+          column.addScaledVector(this._jaw.crossVectors(r, v), p.mass*share);
+          column.addScaledVector(this._jaw.copy(axis).applyMatrix3(p.inertia),share);
         }
       }
     }

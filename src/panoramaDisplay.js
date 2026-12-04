@@ -57,7 +57,7 @@ export function createPanoramaDisplay(renderer, scene, body, eye) {
       poweredUniform.value = Number(value);
     },
     update() {
-      if (!active || !powered) return;
+      if (!active || !powered) return false;
       renderer.getDrawingBufferSize(size);
       if (target.width !== size.x || target.height !== size.y) target.setSize(size.x,size.y);
       const previous = renderer.getRenderTarget(), mask = eye.layers.mask;
@@ -69,6 +69,7 @@ export function createPanoramaDisplay(renderer, scene, body, eye) {
         eye.layers.mask = mask;
         renderer.setRenderTarget(previous);
       }
+      return true;
     },
   };
 }

@@ -1,4 +1,4 @@
-import { BufferAttribute, Group, Matrix4, Mesh, Quaternion, Vector3 } from 'three';
+import { BufferAttribute, Group, MathUtils, Matrix4, Mesh, Quaternion, Vector3 } from 'three';
 import {GULL_SCALE} from './gullFrame.js';
 import {authoredJoints} from './gullJointFit.js';
 import { readBlenderMeshes } from './blenderMeshes.js';
@@ -10,6 +10,16 @@ const v = (x=0,y=0,z=0) => new Vector3(x,y,z);
 const mirrored = new Matrix4().makeScale(1,1,-1);
 const down = v(0,-1,0);
 const rotation = (angle) => new Matrix4().makeRotationFromQuaternion(angle);
+// Reserve a little travel in the guiding fingers. The other two fingers and
+// the palm remain on the calibrated sleeve throughout a one-handed stroke.
+// Entries are spare curl, then the beginning and end of its take-up.
+const gripTravel = {
+  saber:  [[.19,.28,.93],[0,0,1],[0,0,1],[.25,0,.56],[.20,.12,.81]],
+  hammer: [[.28,.32,.94],[.15,.10,.78],[0,0,1],[0,0,1],[.30,0,.62]],
+};
+// With the short upright handles, the thumb folds across the face opposite
+// the palm. These stops seat its last pad against the bevelled sleeve.
+const shortGripThumb = [1.17,-.90,-.76384];
 let artwork;
 
 function discardCollapsedFaces(geometry) {
@@ -108,7 +118,7 @@ export function mountGullArtwork(root, flight, editable, joints) {
     const palm=new Group(); palm.name=arm+'Palm'; palm.userData.serviceRole='armor'; wrist.add(palm);
     place(a(/back of hand|palm/),palm,handBind);
     const bends=[];
-    function digit(name,points,pattern,angles){
+    function digit(name,points,pattern,angles,start,finish,digitIndex){
       let parent=wrist, previous=v();
       for(let j=0;j<3;j++){
         const point=points[j].clone().applyMatrix4(handBind);
@@ -117,7 +127,8 @@ export function mountGullArtwork(root, flight, editable, joints) {
         parent.add(hinge);
         const local=new Matrix4().makeTranslation(-point.x,-point.y,-point.z).multiply(handBind);
         place(a(pattern(j+1)),hinge,local);
-        bends.push([hinge,s*angles[j],name.endsWith('Thumb')?s*[1.54,.59,.45][j]:0]);
+        const open = name.endsWith('Thumb') ? s*[1.54,.59,.45][j] : 0;
+        bends.push({hinge,open,closed:s*angles[j],start:start+j*.025,finish:finish+j*.025,digitIndex,j});
         parent=hinge; previous=point;
       }
     }
@@ -125,12 +136,28 @@ export function mountGullArtwork(root, flight, editable, joints) {
       const z=-.346+i*.157;
       // Different authored link lengths meet the same sleeve at different stop angles.
       const stop=[1.18518,1.40566,1.28359,1.04025][i];
+      // The load-bearing middle and ring fingers catch first; the index,
+      // little finger and opposing thumb settle after the palm is seated.
+      const [start,finish]=[[.11,.83],[0,.68],[.05,.76],[.16,.90]][i];
       digit(arm+'Digit'+(i+1),[v(s*2.704,6.825+bias*.2,z),v(s*2.615,6.502+bias,z),
-        v(s*2.432,6.305+bias,z+.023)],j=>new RegExp(label+' (segment|joint|shell) '+j+'$'),[.32*stop,.50*stop,.55*stop]);
+        v(s*2.432,6.305+bias,z+.023)],j=>new RegExp(label+' (segment|joint|shell) '+j+'$'),[.32*stop,.50*stop,.55*stop],start,finish,i);
     }
     digit(arm+'Thumb',[v(s*2.440,7.073,-.309),v(s*2.258,6.895,-.429),v(s*2.171,6.678,-.454)],
-      j=>new RegExp('thumb (segment|swivel) '+j+'$'),[1.14,.52,.45]);
-    joints[arm].fingers=closure=>{for(const [hinge,angle,open] of bends)hinge.rotation.y=open+(angle-open)*closure;};
+      j=>new RegExp('thumb (segment|swivel) '+j+'$'),[1.14,.52,.45],.24,.95,4);
+    joints[arm].fingers=(closure,weapon,pressure=0,seated=1)=>{
+      const travel=gripTravel[weapon];
+      for(const {hinge,open,closed,start,finish,digitIndex,j} of bends) {
+        const curl=MathUtils.smoothstep(closure,start,finish);
+        let angle=open+(closed-open)*curl;
+        if(travel) {
+          const [spare,begin,end]=travel[digitIndex];
+          const slack=spare*(1-MathUtils.smoothstep(pressure,begin,end));
+          if(digitIndex===4)angle=MathUtils.lerp(angle,shortGripThumb[j],seated*(1-slack));
+          else angle-=(closed-open)*curl*seated*slack;
+        }
+        hinge.rotation.y=angle;
+      }
+    };
     const upBind=rigAxis(limb.upper).multiply(rigAxis(elbow.clone().sub(shoulder)).invert());
     const foreBind=rigAxis(limb.lower).multiply(rigAxis(wristCenter.clone().sub(elbow)).invert());
     const shoulderGuard=named(arm+'ShoulderGuard');
@@ -142,7 +169,7 @@ export function mountGullArtwork(root, flight, editable, joints) {
       joints[arm].shoulder.quaternion.copy(upBind).invert();
       joints[arm].elbow.quaternion.copy(upBind).multiply(foreBind.clone().invert());
       wrist.quaternion.copy(foreBind).multiply(handRotation.clone().invert());
-      for(const [hinge] of bends)hinge.quaternion.identity();
+      for(const {hinge} of bends)hinge.quaternion.identity();
     };
     const [hip,knee,ankle]=authoredJoints(leg);
     const legBody=flight.body.limbs[leg];

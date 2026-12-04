@@ -32,7 +32,26 @@ export function mountWeapon(module, id) {
     const head = new Group();
     head.name = 'hammerHead';
     module.add(head);
-    fit(head, id, [0,-.04,2.01], [0,0,0], .8, name => heads.test(name));
+    const headArt=fit(head, id, [0,-.04,2.01], [0,0,0], .8, name => heads.test(name));
+    const finishes=new Map();
+    for(const piece of headArt.children) {
+      if(!piece.name.includes('根套') && !piece.name.startsWith('校验色块')) continue;
+      piece.traverse(mesh=>{
+        if(!mesh.isMesh) return;
+        const source=mesh.material;
+        if(!finishes.has(source)) {
+          const paint=source.clone();
+          const collar=piece.name.includes('根套');
+          const markerColor=source.name==='orange' ? 0xf7ad51 : 0xf1e1bd;
+          paint.color.setHex(collar ? 0xb9b3a4 : markerColor);
+          paint.metalness=collar ? .55 : .18;
+          paint.roughness=.46;
+          paint.emissive.copy(paint.color).multiplyScalar(collar ? .08 : .19);
+          finishes.set(source,paint);
+        }
+        mesh.material=finishes.get(source);
+      });
+    }
     return head;
   }
   const datums = { rifle:[0,.023,2.40265], bazooka:[0,.063,3.52362], saber:[0,.12,.48783] };

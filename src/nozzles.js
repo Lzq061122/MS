@@ -110,9 +110,10 @@ export class NozzleArray {
     force,
     torque,
     attitudeAssist = true,
+    mainScale = 1,
   ) {
     const power = boosted ? 1 : 1 / BOOST_RATIO;
-    const mainLimit=this.designMass*MAIN_ACCELERATION*BOOST_RATIO*power;
+    const mainLimit=this.designMass*MAIN_ACCELERATION*BOOST_RATIO*power*mainScale;
     const mainForce=Math.min(mainLimit,Math.max(0,-wantedAcceleration.z*mass));
     this._estimate.copy(wantedAcceleration).multiplyScalar(mass);
     this._moment.set(0,0,0);

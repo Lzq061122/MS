@@ -20,6 +20,7 @@ export class ArmWorkspace {
     this.oldWrist = v();
     this.nextWrist = v();
     this.oldElbow = 0;
+    this.oldCarryingElbow = 0;
     this.joint = v();
     this.hand = v();
     this.segment = v();
@@ -48,6 +49,7 @@ export class ArmWorkspace {
     for (const name of ['leftArm', 'rightArm']) this.previous[name].copy(body.limbs[name].angle);
     this.oldWrist.copy(body.wrist);
     this.oldElbow = body.limbs.leftArm.elbow;
+    this.oldCarryingElbow = body.limbs.rightArm.elbow;
   }
   points(limb) {
     this.rotation
@@ -79,7 +81,13 @@ export class ArmWorkspace {
       .applyQuaternion(this.inverse.copy(body.device.rot).invert());
     return gap.x<-.98*S || Math.abs(gap.y)>1.35*S || gap.z>1.65*S || gap.z<-2.9*S;
   }
-  freePocket(wrist) {
+  freePocket(wrist,oneHanded) {
+    if(oneHanded){
+      // A saber or tether handle occupies only the right palm. Reserving a
+      // rifle's support sleeve here can pin both arms while they are metres apart.
+      this.target.set(-.333*S,0,-.96*S).applyQuaternion(this.carrier).add(this.mount);
+      return this.outside(this.mount,this.target,1.5,wrist);
+    }
     const p = this.target.copy(wrist).sub(this.mount).applyQuaternion(this.inverse).sub(this.supportOffset);
     return p.x < -(.67+.24*(1-this.wristFollow))*S || Math.abs(p.y) > 1.35*S || p.z > 1.65*S || p.z < -2.9*S;
   }
@@ -102,6 +110,7 @@ export class ArmWorkspace {
     this.supportOffset=body.supportOffset;
     const left = body.limbs.leftArm,
       right = body.limbs.rightArm;
+    const oneHanded=!body.exchange && (flight.heldEquipment==='saber'||flight.heldEquipment==='hammer');
     this.leftShoulderPort ??= flight.nozzles.find(p => p.id === 'ax-ULF');
     this.leftHipHousings ??= flight.nozzles
       .filter(p => p.id === 'vert-LU' || p.id === 'vert-LD')
@@ -125,6 +134,7 @@ export class ArmWorkspace {
       return this.leftHipHousings.every(housing=>!this.handBounds.intersectsOBB(housing));
     };
     const nextElbow = left.elbow;
+    const carryingElbow = right.elbow;
     this.nextWrist.copy(body.wrist);
     this.leftMount.copy(left.endpoint);
     this.proposed.leftArm.copy(left.angle);
@@ -146,6 +156,7 @@ export class ArmWorkspace {
     };
     const granted = this.retainStep((t) => {
       right.angle.lerpVectors(this.previous.rightArm, this.proposed.rightArm, t);
+      right.elbow = this.oldCarryingElbow + (carryingElbow-this.oldCarryingElbow)*t;
       body.wrist.lerpVectors(this.oldWrist, this.nextWrist, t);
       if (!this.clear(right)) return false;
       this.carrier
@@ -163,7 +174,7 @@ export class ArmWorkspace {
         this.port.copy(port.position).addScaledVector(port.direction, 0.27);
         if (!this.outside(this.a, this.b, 0.49, this.port)) return false;
       }
-      if (!attached) return this.freePocket(this.leftMount);
+      if (!attached) return this.freePocket(this.leftMount,oneHanded);
       const offset = previousOffset + (requestedOffset - previousOffset) * t;
       // A two-handed pose must also leave space for opening the hand and
       // withdrawing along the grip. Otherwise a reachable pose can trap it.
@@ -185,7 +196,7 @@ export class ArmWorkspace {
       this.retainStep((t) => {
         left.angle.lerpVectors(this.previous.leftArm, this.proposed.leftArm, t);
         left.elbow = this.oldElbow + (nextElbow - this.oldElbow) * t;
-        return clearSupport() && this.freePocket(this.hand);
+        return clearSupport() && this.freePocket(this.hand,oneHanded);
       });
     this.rightLimited =
       granted < 0.995 &&
@@ -194,6 +205,7 @@ export class ArmWorkspace {
     for (const limb of [left, right])
       limb.speed.subVectors(limb.angle, this.previous[limb.name]).divideScalar(dt);
     left.elbowSpeed = (left.elbow - this.oldElbow) / dt;
+    right.elbowSpeed = (right.elbow - this.oldCarryingElbow) / dt;
     body.wristSpeed.subVectors(body.wrist, this.oldWrist).divideScalar(dt);
   }
 }

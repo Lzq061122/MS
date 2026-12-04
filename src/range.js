@@ -4,6 +4,7 @@ import { createEnemyDrill } from './enemyDrill.js';
 import { FLIGHT_MAPS } from './flightMaps.js';
 import { createNavigationCourse } from './navigationCourse.js';
 import { createMapContact } from './mapContact.js';
+import { ENCOUNTER_ID, ENCOUNTER_MAP } from './encounter.js';
 
 const tau = Math.PI * 2;
 
@@ -271,6 +272,8 @@ function makeLane() {
 
 export const EXTERIOR_LAYER = 2;
 
+export const SHELL_SPEED = 72;
+
 export function createRange(scene) {
   const sky = makeSky();
   const planet = makePlanet();
@@ -292,7 +295,11 @@ export function createRange(scene) {
     makeTarget('近接练习标', 2.38, 1.26, -9.7, 0xf49cdb, 1.03),
   ];
   let marks = originalMarks, site, course, resolveContact, mapId;
+  let protectedTarget = null, protectedHit = null;
+  let navigationTraining = true;
+  let patrolScenery = null;
   const previousPosition = new THREE.Vector3();
+  const lastHitPoint = new THREE.Vector3();
   const previousTorso = new THREE.Vector3();
   let hasPreviousTorso = false;
   const preContactVelocity = new THREE.Vector3();
@@ -359,16 +366,22 @@ export function createRange(scene) {
     course=spec.route ? createNavigationCourse(spec) : null;
     marks=course ? course.marks : originalMarks;
     scene.add(site,...marks.map(mark=>mark.root));
-    scenery.length=0;
-    site.updateWorldMatrix(true,true);
-    site.traverse(node=>{
-      node.layers.set(EXTERIOR_LAYER);
-      if(node.isMesh && !node.userData.visualOnly)scenery.push(node);
-    });
+    refreshScenery();
     for(const mark of marks)mark.root.traverse(node=>node.layers.set(EXTERIOR_LAYER));
-    resolveContact = course ? createMapContact(scenery) : null;
     reflectedLight.intensity = id==='reef' ? .95 : id==='bastion' ? .52 : id==='yard' ? .28 : 0;
     planet.visible=id==='station' || id==='yard';
+  }
+  function refreshScenery() {
+    scenery.length = 0;
+    for (const root of [site, patrolScenery]) {
+      if (!root) continue;
+      root.updateWorldMatrix(true,true);
+      root.traverse(node => {
+        node.layers.set(EXTERIOR_LAYER);
+        if (node.isMesh && !node.userData.visualOnly) scenery.push(node);
+      });
+    }
+    resolveContact = course ? createMapContact(scenery) : null;
   }
   function moveTarget() {
     const target = marks[2].target;
@@ -394,7 +407,7 @@ export function createRange(scene) {
         if (dt > 0 && flight.acceleration) flight.acceleration.addScaledVector(lostVelocity, -1 / dt);
       }
     }
-    if(course && !drill.state && flight?.position?.isVector3){
+    if(navigationTraining && course && !drill.state && flight?.position?.isVector3){
       const oldStage=course.state.stage;
       if(course.update(dt,previousPosition,flight.position,flight.velocity?.length() ?? Infinity) && selected===oldStage)
         selected=course.state.stage;
@@ -406,7 +419,7 @@ export function createRange(scene) {
       beam.visible=beam.userData.remaining>0;
       beam.material.opacity=Math.max(0,beam.userData.remaining/.14);
     }
-    if (drill.state) drill.update(dt, flight.position, drawPulse);
+    if (drill.state) drill.update(dt, flight.position, drawPulse, flight, resolveContact, protectedTarget, protectedHit);
     for(let i=shells.length-1;i>=0;i--) {
       const projectile=shells[i];
       stepVector.copy(projectile.velocity).multiplyScalar(dt);
@@ -428,7 +441,8 @@ export function createRange(scene) {
     if (direction.lengthSq() < 1e-12) return null;
     // Intersect the rendered device and station hardware, including the empty
     // space between the beacon's marker ring and pressure case.
-    if (!drill.state) for (const mark of marks) mark.root.updateWorldMatrix(true, true);
+    if (drill.state) drill.syncContact();
+    else for (const mark of marks) mark.root.updateWorldMatrix(true, true);
     ray.ray.origin.copy(origin);
     ray.ray.direction.copy(direction).normalize();
     ray.far = reach;
@@ -436,6 +450,11 @@ export function createRange(scene) {
   }
   function measure(origin, direction) {
     return firstContact(origin, direction)?.distance ?? null;
+  }
+  function coverBetween(origin, point) {
+    stepVector.subVectors(point,origin);
+    const contact = firstContact(origin,stepVector,stepVector.length());
+    return !!contact && !contact.object.userData.target;
   }
   function drawPulse(origin, direction, distance, tint) {
     const pulseMesh=beams[nextBeam++%beams.length];
@@ -447,17 +466,20 @@ export function createRange(scene) {
     pulseMesh.material.opacity = 1;
     pulseMesh.userData.remaining = .14;
   }
-  function shoot(origin, direction, tint=0xbbfff2) {
+  function shoot(origin, direction, tint=0xbbfff2, device='光束步枪') {
     if (direction.lengthSq() < 1e-12) return false;
     const contact = firstContact(origin, direction);
     drawPulse(origin, ray.ray.direction, contact?.distance ?? ray.far, tint);
-    return register(contact);
+    if (drill.encounter && !contact?.object.userData.target)
+      drill.encounter.report(contact ? device + '被断桥或残骸挡住' : device + '未触及折肩');
+    return register(contact, device);
   }
-  function register(contact) {
-    if (!contact?.object.userData.target) return false;
+  function register(contact, device) {
+    if (!contact?.object.userData.target || drill.encounter?.state.outcome) return false;
+    lastHitPoint.copy(contact.point);
     hits++;
     if (contact.object.userData.target === drill.target) {
-      drill.hit();
+      drill.hit(contact.object, device);
       return true;
     }
     if (flashed) flashed.lit.color.setHex(flashed.tint);
@@ -466,11 +488,22 @@ export function createRange(scene) {
     flashTime = 0.25;
     return true;
   }
+  function fireFriendly(origin, direction, device = '僚机光束') {
+    if (!drill.state || drill.state.outcome || !direction.lengthSq()) return false;
+    const contact = firstContact(origin,direction);
+    drawPulse(origin,ray.ray.direction,contact?.distance ?? ray.far,0x78daca);
+    if (contact?.object.userData.target !== drill.target) return false;
+    const points = drill.state.playerPoints;
+    drill.hit(contact.object,device);
+    return drill.state.playerPoints > points;
+  }
   // Return null for a clear path, false on scenery, true on a scored target.
-  function sweep(start,end) {
+  function sweep(start,end,device='光束军刀') {
     const vector=stepVector.subVectors(end,start);
     const touch=firstContact(start,vector,vector.length());
-    return touch?register(touch):null;
+    if (drill.encounter && touch && !touch.object.userData.target)
+      drill.encounter.report(device + '触及断桥或残骸');
+    return touch?register(touch,device):null;
   }
   function launch(origin,direction,drift) {
     const mesh=new THREE.Mesh(shellShape,shellPaint);
@@ -480,9 +513,10 @@ export function createRange(scene) {
     mesh.scale.set(1,1,3.6);
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,-1),direction);
     scene.add(mesh);
-    shells.push({mesh,velocity:drift.clone().addScaledVector(direction,72),time:0});
+    shells.push({mesh,velocity:drift.clone().addScaledVector(direction,SHELL_SPEED),time:0});
   }
-  function reset(opponent = drill.state?.id, nextMap = mapId ?? 'station') {
+  function reset(opponent = drill.state?.id, nextMap = mapId ?? 'station', worldOffset) {
+    protectedTarget = protectedHit = null;
     selected = 0;
     hits = 0;
     impactSpeed = 0;
@@ -493,7 +527,7 @@ export function createRange(scene) {
     flashTime = 0;
     if (flashed) flashed.lit.color.setHex(flashed.tint);
     flashed = null;
-    changeSite(Object.hasOwn(FLIGHT_MAPS,nextMap)?nextMap:'station');
+    changeSite(opponent===ENCOUNTER_ID?ENCOUNTER_MAP:Object.hasOwn(FLIGHT_MAPS,nextMap)?nextMap:'station');
     previousPosition.set(0,0,0);
     hasPreviousTorso=false;
     touching=false;
@@ -501,20 +535,44 @@ export function createRange(scene) {
     if(course)course.reset();
     else moveTarget();
     // Inside the structures the same pilot follows a shorter, slower exercise path.
-    drill.select(opponent,course ? .4 : 1);
-    for (const mark of marks) mark.root.visible = !drill.state;
-    solids = [...scenery,...(drill.state ? drill.solids : marks.flatMap(m=>m.root.children))];
+    drill.select(opponent,course ? .4 : 1,worldOffset);
+    for (const mark of marks) mark.root.visible = navigationTraining && !drill.state;
+    solids = [...scenery,...(drill.state ? drill.solids : navigationTraining ? marks.flatMap(m=>m.root.children) : [])];
   }
   reset();
   return {
     update,
     shoot,
+    fireFriendly,
+    drawPulse,
+    setDrillAimTarget(position, onHit) {
+      protectedTarget = position;
+      protectedHit = onHit;
+    },
+    setNavigationTraining(enabled) { navigationTraining = enabled; },
+    setPatrolScenery(root) {
+      if (root === patrolScenery) return;
+      if (patrolScenery) scene.remove(patrolScenery);
+      patrolScenery = root;
+      if (root) scene.add(root);
+      refreshScenery();
+    },
+    resolveFriendlyContact(previous, body) {
+      return resolveContact?.(previous,body,body.position) ?? false;
+    },
     sweep,
     launch,
     get projectileCount(){return shells.length;},
+    get lastHitPoint(){return lastHitPoint;},
+    get lastHitBeacon(){return flashed?.target ?? null;},
     measure,
+    coverBetween,
     reset,
     drill,
+    get encounter(){return drill.encounter;},
+    get visualModels(){
+      return {site, sky, planet, marks:marks.map(mark => mark.root), beams, shells:shells.map(shell => shell.mesh)};
+    },
     get mapId(){return mapId;},
     get course(){return drill.state ? null : course?.state ?? null;},
     get touching(){return touching;},

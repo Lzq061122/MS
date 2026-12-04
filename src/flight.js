@@ -1,4 +1,4 @@
-import { Quaternion, Vector3 } from 'three';
+import { MathUtils, Quaternion, Vector3 } from 'three';
 import { ArticulatedBody, AXES, isArm, JOINT_RANGE, LIMBS, reachAngle } from './ambac.js';
 import { BOOST_RATIO, JET_BANKS, MAIN_ACCELERATION, NozzleArray } from './nozzles.js';
 import { ArmWorkspace, STAGING_OFFSET } from './armWorkspace.js';
@@ -19,6 +19,7 @@ export class Flight {
   }
 
   reset() {
+    this.sortie = null;
     this.body = new ArticulatedBody();
     this.propulsion = new NozzleArray(this.body.mass, this.body.center);
     this.nozzles = this.propulsion.ports;
@@ -40,6 +41,7 @@ export class Flight {
     this.gripEngaged = false;
     this.supportClosure = 0;
     this._supportSeated = false;
+    this._supportSlideSpeed = 0;
     this._armWorkspace = new ArmWorkspace();
     this.mode = 'TRACK';
     this.following = false;
@@ -68,8 +70,18 @@ export class Flight {
     this._roll = 0;
     this.heldEquipment = null;
     this.changeEquipment = false;
-    this.strokeYaw = 0;
+    this.rifleService = 0;
+    this.strokeShoulder = v();
+    this.strokeElbow = 0;
+    this.overheadLift = 0;
+    this.strokeActive = false;
+    this.strokeTilt = 0;
+    this.strokeRoll = 0;
+    this.castAzimuth = 0;
+    this.castLift = 0;
     this.hammerExtension = 0;
+    this.wristScale = 1;
+    this.mainScale = 1;
     return this;
   }
 
@@ -135,13 +147,14 @@ export class Flight {
   }
 
   _step(dt, input) {
+    this.sortie?.tick(dt,input.shield);
     this._inverse.copy(this.orientation).invert();
     this._forward.copy(FRONT).applyQuaternion(this.orientation);
     this._localAim.copy(this.aimDirection).applyQuaternion(this._inverse);
     this._localMomentum.copy(this.worldMomentum).applyQuaternion(this._inverse);
     this._roll = clamp(input.roll || 0, -1, 1);
     const allowSupport=!this.changeEquipment && this.heldEquipment!=='saber' && this.heldEquipment!=='hammer';
-    const twoHand=allowSupport && !!input.twoHand;
+    const twoHand=allowSupport && !this.sortie?.shieldRequested && !!input.twoHand;
     if (!twoHand) this.gripEngaged = false;
     const yaw = Math.atan2(-this._localAim.x, -this._localAim.z);
     const pitch = Math.asin(clamp(this._localAim.y, -1, 1));
@@ -152,8 +165,15 @@ export class Flight {
     const pitchLimit = (rifle ? 13 : shouldered ? 5 : hammer ? 38 : this.gripEngaged ? 44 : 67) * CAP;
     const fraction = Math.hypot(yaw / yawLimit, pitch / pitchLimit);
     this._heading(input, fraction);
-    this._moveLimbs(dt,twoHand,clamp(yaw / Math.max(1,fraction)+this.strokeYaw,-1.1,1.1),pitch/Math.max(1,fraction));
+    // A braced rifle can be lifted toward the pilot. The unsupported arm keeps its sightline.
+    const service = rifle ? this.rifleService*(.125+.875*this.supportClosure) : 0;
+    const aimFraction = (1-service)/Math.max(1,fraction);
+    this._moveLimbs(dt,twoHand,yaw*aimFraction+9*CAP*service,pitch*aimFraction+8*CAP*service);
     this.body.hammerLength+=clamp(this.hammerExtension-this.body.hammerLength,-22*dt,20*dt);
+    this.body.saberTilt=this.strokeTilt;
+    this.body.saberRoll=this.strokeRoll;
+    this.body.hammerAzimuth=this.castAzimuth;
+    this.body.hammerLift=this.castLift;
     this.body.evaluate(dt);
     this._omegaFree.copy(this._localMomentum).sub(this.body.shapeMomentum).applyMatrix3(this.body.inverse);
     this._allocateJets(dt, input);
@@ -219,17 +239,27 @@ export class Flight {
 
   _moveLimbs(dt, twoHand, yaw, pitch) {
     const body = this.body;
+    const wristPower = this.wristScale*(this.sortie?.wristFactor ?? 1);
+    // Chamber above the right shoulder while looking off-axis. Reacquire the
+    // commanded bearing on the downstroke as the elbow leaves the head.
+    yaw*=1-this.overheadLift;
+    pitch*=1-this.overheadLift;
+    if(body.exchange)body.exchangePosture();
     this._armWorkspace.remember(body);
     this._stagingPoint.set(STAGING_OFFSET,0,0).applyQuaternion(body.device.rot).add(body.supportWrist);
-    if (twoHand && this._stagingPoint.distanceTo(body.limbs.leftArm.endpoint)<.006 && body.wristFollow >= .999)
+    const distanceToEntry = this._stagingPoint.distanceTo(body.limbs.leftArm.endpoint);
+    if (twoHand && distanceToEntry<.006 && body.wristFollow >= .999)
       this._supportSeated = true;
     const offset=this._armWorkspace.offset;
     this.supportClosure = clamp(this.supportClosure+(twoHand && this._supportSeated && offset>=-1e-7?1:-1)*4.5*dt,0,1);
-    if (!twoHand && this.supportClosure===0 && offset<=STAGING_OFFSET+1e-7) this._supportSeated = false;
+    if (!twoHand && this.supportClosure===0 && offset<=STAGING_OFFSET+.00005) this._supportSeated = false;
     this.gripEngaged = twoHand && this.supportClosure === 1;
     const separated=this._armWorkspace.canReleaseWrist(body);
-    const alignHand=twoHand||this._supportSeated||(!separated && body.wristFollow>0);
-    body.wristFollow = clamp(body.wristFollow+(alignHand?1:-1)*5*dt,0,1);
+    // Roll the palm toward the sleeve during the reach and keep it aligned
+    // until the open fingertips have cleared the grip on release.
+    const alignHand = this._supportSeated || (!separated && body.wristFollow>0)
+      ? 1 : twoHand ? 1-MathUtils.smoothstep(distanceToEntry,.64,3.1) : 0;
+    body.wristFollow += clamp(alignHand-body.wristFollow,-5*dt,5*dt);
     // With both hands on the device, slow the carrying arm if the support
     // servo is lagging, instead of letting it sweep through a fixed second grip.
     const gripFreedom = this._supportSeated ? .62 : 1;
@@ -237,7 +267,8 @@ export class Flight {
     const wristPitch = clamp(pitch, -12 * CAP, 12 * CAP);
     for (const axis of ['x', 'y']) {
       const goal = axis === 'x' ? wristPitch : wristYaw;
-      const speed = reachAngle(body.wrist[axis], body.wristSpeed[axis], goal, 3.9 * gripFreedom, 22, dt);
+      const rate = 3.9 * gripFreedom * wristPower;
+      const speed = reachAngle(body.wrist[axis], body.wristSpeed[axis], goal, rate, 22 * wristPower, dt);
       body.wristSpeed[axis] = speed;
       body.wrist[axis] += speed * dt;
     }
@@ -247,8 +278,26 @@ export class Flight {
     const shoulderPitch = Math.asin(clamp(Math.sin(pitch) / Math.hypot(wy, wz), -1, 1)) - Math.atan2(wy, -wz);
     const turnedZ = wy * Math.sin(shoulderPitch) + wz * Math.cos(shoulderPitch);
     this._armGoal.set(shoulderPitch, yaw - Math.atan2(-wx, -turnedZ), 0);
+    if(!body.exchange && (this.heldEquipment==='saber'||this.heldEquipment==='hammer')) {
+      this._armGoal.add(this.strokeShoulder);
+      const arm=body.limbs.rightArm;
+      arm.elbowSpeed=reachAngle(arm.elbow,arm.elbowSpeed,this.strokeElbow,4.5*wristPower,25,dt);
+      arm.elbow+=arm.elbowSpeed*dt;
+    }
     const support = body.limbs.leftArm;
-    const elbowGoal = twoHand ? body.supportPose(this._supportGoal,this._stagingPoint) : 0;
+    const balancingStroke = this.strokeActive && !twoHand;
+    const chamber = balancingStroke ? this.strokeElbow : 0;
+    const extension = balancingStroke
+      ? (this.heldEquipment==='hammer' ? body.hammerLength/10 : clamp(-this.strokeTilt/1.6,0,1))
+      : 0;
+    // Gather the free arm on the wind-up, then open it on the drive. The
+    // opposing hip motions shift the feet without adding a common torso kick.
+    if (balancingStroke)
+      this._supportGoal.set(.12*chamber-.096*extension,.048*chamber+.06*extension,-.08*chamber-.04*extension);
+    const stride = .098*chamber-.091*extension;
+    const guard = this.sortie?.shieldRequested && !this._supportSeated && !body.exchange;
+    if (guard) this._supportGoal.set(-.24,-.81,-.65);
+    const elbowGoal = guard ? .54 : twoHand ? body.supportPose(this._supportGoal,this._stagingPoint) : .168*chamber;
     support.elbowSpeed = reachAngle(support.elbow, support.elbowSpeed, elbowGoal, 2.9, 10, dt);
     support.elbow += support.elbowSpeed * dt;
 
@@ -257,18 +306,21 @@ export class Flight {
       .applyMatrix3(body.inertia)
       .negate()
       .add(this._localMomentum);
+    const carryingRate=(this.strokeActive?4.6:2.5)*gripFreedom*wristPower;
+    const carryingAccel=this.strokeActive?28*wristPower:9.5;
     for (const name of LIMBS) {
       const limb = body.limbs[name],
         requested = this._rateRequest[name];
       const goal =
-        name === 'rightArm' ? this._armGoal : name === 'leftArm' && twoHand ? this._supportGoal : null;
+        name === 'rightArm' ? this._armGoal : name === 'leftArm' && (twoHand || balancingStroke || guard) ? this._supportGoal : null;
       const range = JOINT_RANGE[isArm(name) ? 'arm' : 'leg'];
       for (let i = 0; i < 3; i++) {
         const axis = AXES[i],
           at = limb.angle[axis];
-        const speedLimit = name === 'rightArm' ? 2.5 * gripFreedom : 2.5;
-        requested[axis] = goal
-          ? reachAngle(at, limb.speed[axis], clamp(goal[axis], -range[i], range[i]), speedLimit, 9.5, dt)
+        const speedLimit = name === 'rightArm' ? carryingRate : 2.5;
+        const angle = goal ? goal[axis] : balancingStroke && i===0 ? (name==='leftLeg'?stride:-stride) : null;
+        requested[axis] = angle!==null
+          ? reachAngle(at, limb.speed[axis], clamp(angle, -range[i], range[i]), speedLimit, name==='rightArm'?carryingAccel:9.5, dt)
           : -at * 1.1;
         remaining.addScaledVector(limb.column[i], -requested[axis]);
       }
@@ -280,7 +332,7 @@ export class Flight {
     if (this.ambacAssist)
       for (let sweep = 0; sweep < 2; sweep++) {
         for (const name of ['leftLeg', 'rightLeg', 'leftArm']) {
-          if (twoHand && name === 'leftArm') continue;
+          if ((twoHand || balancingStroke || guard) && name === 'leftArm') continue;
           const limb = body.limbs[name],
             rates = this._rateRequest[name];
           const range = JOINT_RANGE[isArm(name) ? 'arm' : 'leg'];
@@ -302,27 +354,35 @@ export class Flight {
         range = JOINT_RANGE[isArm(name) ? 'arm' : 'leg'];
       for (let i = 0; i < 3; i++) {
         const k = AXES[i];
-        const accel = 9.5 * dt;
+        const accel = (name==='rightArm'?carryingAccel:9.5) * dt;
         const speed = limb.speed[k] + clamp(this._rateRequest[name][k] - limb.speed[k], -accel, accel);
         const next = clamp(limb.angle[k] + speed * dt, -range[i], range[i]);
         limb.speed[k] = (next - limb.angle[k]) / dt;
         limb.angle[k] = next;
       }
     }
-    const nextOffset = twoHand ? Math.min(0,offset+2.8*dt)
-      : this.supportClosure>0 ? offset : Math.max(STAGING_OFFSET,offset-2.8*dt);
+    const targetOffset = twoHand ? 0 : this.supportClosure>0 ? offset : STAGING_OFFSET;
+    const distance = targetOffset-offset;
+    const acceleration = 24;
+    const halfStep = .5*acceleration*dt;
+    const brakingSpeed = Math.sqrt(halfStep*halfStep+2*acceleration*Math.abs(distance))-halfStep;
+    const targetSpeed = Math.sign(distance)*Math.min(3.8,brakingSpeed);
+    const speed = this._supportSlideSpeed + clamp(targetSpeed-this._supportSlideSpeed,-acceleration*dt,acceleration*dt);
+    const nextOffset = clamp(offset+speed*dt,STAGING_OFFSET,0);
     this._armWorkspace.constrain(this,dt,this._supportSeated,nextOffset);
+    this._supportSlideSpeed = (this._armWorkspace.offset-offset)/dt;
   }
 
   _allocateJets(dt, input) {
+    const boost = !!input.boost && (!this.sortie || this.sortie.energy >= 3);
     const mass = this.body.mass,
-      factor = (input.boost ? BOOST_RATIO : 1)*this.propulsion.designMass/mass;
+      factor = (boost ? BOOST_RATIO : 1)*this.propulsion.designMass/mass;
     const wanted = this._requestedAccel.set(input.x || 0, input.y || 0, -(input.z || 0)).clampLength(0, 1);
     this._velLocal.copy(this.velocity).applyQuaternion(this._inverse);
     const side = JET_BANKS[0].acceleration * factor,
       vertical = JET_BANKS[1].acceleration * factor,
       axial = JET_BANKS[2].acceleration * factor,
-      main = MAIN_ACCELERATION * factor;
+      main = MAIN_ACCELERATION * factor * this.mainScale;
     if (input.brake) {
       wanted.copy(this._velLocal).multiplyScalar(-1 / dt);
       // Scale the whole counter-thrust vector to avoid changing its direction.
@@ -354,7 +414,7 @@ export class Flight {
     this.jetLevel = this.propulsion.allocate(
       mass,
       this.body.center,
-      !!input.boost,
+      boost,
       wanted,
       torque,
       this.mode === 'HOLD' || this.mode === 'ALIGN',
@@ -362,7 +422,15 @@ export class Flight {
       force,
       torque,
       this.attitudeJets,
+      this.mainScale,
     );
+    if (this.sortie) {
+      const power=this.sortie.thrustFactor(this.nozzles,mass,dt,boost);
+      force.multiplyScalar(power);
+      torque.multiplyScalar(power);
+      this.jetLevel*=power;
+      for(const port of this.nozzles) {port.force*=power;port.level*=power;}
+    }
     const thrusters = this.thrusters;
     thrusters.left = Math.max(0, -force.x / (mass * side));
     thrusters.right = Math.max(0, force.x / (mass * side));

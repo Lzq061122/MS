@@ -3,6 +3,9 @@ import { FUNNEL_DOCK_ROTATION, FUNNEL_DOCKS, FUNNEL_EXIT_HEIGHT, HAMMER_SOCKET, 
 import { GULL_SCALE, toGullFlight } from './gullFrame.js';
 
 import { mountWeapon, mountRelay, mountRack, muzzlePoints } from './weaponModels.js';
+import { mountRifleCharger } from './rifleCharger.js';
+import { modulePose } from './equipmentExchange.js';
+import { makeExchangeCarrier } from './exchangeCarrier.js';
 const physicalOutlets=Object.fromEntries(Object.entries(muzzlePoints).map(([id,pos])=>
   [id,pos.map(length=>length*GULL_SCALE)]));
 const saberGrip=new THREE.Vector3(...SABER_MODEL_GRIP).applyAxisAngle(new THREE.Vector3(1,0,0),SABER_ANGLE);
@@ -74,6 +77,16 @@ function forearmShield(k,elbow) {
 }
 export function makeArmament(k,device,root,legacy,leftElbow,prepare) {
   const shield=forearmShield(k,leftElbow);
+  const guardLeaf=group(shield,'shieldGuardLeaf');
+  const leafOutline=[[-.52,.84],[.57,.84],[.72,.51],[.64,-.71],[.40,-1.12],[-.18,-1.19],[-.52,-.88]];
+  k.panel(guardLeaf,0,0,-.25,leafOutline,.12,.03,k.blue);
+  k.panel(guardLeaf,0,0,-.174,[[-.43,.65],[.49,.65],[.59,.39],[.53,-.63],[.34,-.91],[-.12,-.99],[-.43,-.73]],.035,.015,k.white);
+  band(k,guardLeaf,.10,-.64,-.145,.73,.10,.035,k.ochre);
+  guardLeaf.visible=false;
+  function setGuard(fraction) {
+    guardLeaf.visible=fraction>.001;
+    guardLeaf.position.y=-.29-1.36*THREE.MathUtils.smoothstep(fraction,0,1);
+  }
   const bridge=[];
   const leftGrip=[];
   const rightGrip=[];
@@ -123,6 +136,7 @@ export function makeArmament(k,device,root,legacy,leftElbow,prepare) {
     mounts[id]=mount;
   }
   const rack=group(root,'missionEquipmentRack');
+  const poseCarrier=makeExchangeCarrier(k,rack);
   const nearRack=group(rack,'shortEquipmentLocks');
   const wingRack=group(rack,'relayChargingCradle');
   mountRack(nearRack,'closeRack');
@@ -147,6 +161,12 @@ export function makeArmament(k,device,root,legacy,leftElbow,prepare) {
     }
     modules[id]=node;
   }
+  const updateRifleCharger=mountRifleCharger(modules.rifle,k);
+  for(const [id,mount] of Object.entries(mounts)){
+    modules[id].add(mount);
+    mount.scale.setScalar(1);
+    if(id==='bazooka')mount.position.fromArray(LAUNCHER_LIFT).negate();
+  }
   beam(modules.rifle,[.15,.46,.14],[.37,.43,1.29],.24,.21,k.blue);
   beam(modules.rifle,[.37,.43,1.26],[.37,.40,2.25],.27,.26,k.blue);
   band(k,modules.rifle,.37,.40,2.28,.31,.32,.18,k.dark).name='rifleShoulderPad';
@@ -156,8 +176,11 @@ export function makeArmament(k,device,root,legacy,leftElbow,prepare) {
   band(k,modules.bazooka,0,-.29,2.83,.49,.14,.64,k.dark).name='bazookaShoulderSaddle';
   const links=[];
   const chainLink=new THREE.TorusGeometry(1,.19,5,10);
-  for(let i=0;i<28;i++){
-    const link=k.solid(modules.hammer,chainLink,0,0,0,.065,.085,.065,i%2 ? k.mid : k.dark);
+  const chainMark=new THREE.MeshStandardMaterial({name:"Tether witness mark",color:0xe9b36a,
+    emissive:0x69411b,emissiveIntensity:.36,roughness:.54,metalness:.28});
+  for(let i=0;i<36;i++){
+    const finish=i%5===0 ? chainMark : i%2 ? k.mid : k.dark;
+    const link=k.solid(modules.hammer,chainLink,0,0,0,.065,.085,.065,finish);
     link.name='hammerChainLink-'+i;
     links.push(link);
   }
@@ -172,8 +195,8 @@ export function makeArmament(k,device,root,legacy,leftElbow,prepare) {
   sword.position.fromArray(muzzlePoints.saber);
   const fins=FUNNEL_DOCKS.map((_,i)=>funnel(k,rack,i));
   const dockRotation=new THREE.Euler(Math.PI/2,0,0);
-  const current={loadout:null,held:null};
-  for(const group of [shield,rack,...Object.values(mounts),...Object.values(modules)])prepare(group);
+  const current={loadout:null,held:null,exchange:null};
+  for(const group of [shield,rack,...Object.values(modules)])prepare(group);
   // Each attachment remembers its own local coordinates; matching the verified
   // common grip eliminates duplicated hands and phantom grip geometry.
   function exposed(node,yes) {
@@ -198,25 +221,83 @@ export function makeArmament(k,device,root,legacy,leftElbow,prepare) {
   }
   const local=new THREE.Vector3();
   const chain=new THREE.Vector3(), tangent=new THREE.Vector3(), socket=new THREE.Vector3(...HAMMER_SOCKET), up=new THREE.Vector3(0,1,0);
-  function set(s) {
+  const chainCurve=Array.from({length:33},()=>new THREE.Vector3()), arcLength=new Float32Array(chainCurve.length);
+  const chainAxis=new THREE.Vector3(), bend=new THREE.Vector3(), linkStart=new THREE.Vector3(), linkEnd=new THREE.Vector3();
+  function pointOnChain(distance,out){
+    let i=1;
+    while(i<arcLength.length-1 && arcLength[i]<distance)i++;
+    const t=(distance-arcLength[i-1])/(arcLength[i]-arcLength[i-1] || 1);
+    return out.lerpVectors(chainCurve[i-1],chainCurve[i],t);
+  }
+  function poseHammerLinks(s,rack,travel) {
+    if(rack>=.95){
+      for(const link of links)link.visible=false;
+      return;
+    }
+    chainAxis.copy(chain).normalize();
+    const reel=s.hammerReel||0, droop=Math.abs(chain.z)*.13*Math.max(0,1-travel/10);
+    const slack=Math.min(1,.22+travel/3.5);
+    for(let i=0;i<chainCurve.length;i++){
+      const t=i/(chainCurve.length-1);
+      // The hand starts a bend that runs toward the head as the reel takes up.
+      const pulse=slack*Math.sin(Math.PI*THREE.MathUtils.clamp((reel-.44*t)/.56,0,1))**2;
+      bend.set((s.hammerBowX||0)+1.42*pulse,(s.hammerBowY||0)-droop-.70*pulse,0);
+      bend.addScaledVector(chainAxis,-bend.dot(chainAxis)).multiplyScalar(Math.sin(Math.PI*t));
+      chainCurve[i].copy(chain).multiplyScalar(t).add(bend);
+      if(i)arcLength[i]=arcLength[i-1]+chainCurve[i].distanceTo(chainCurve[i-1]);
+    }
+    const length=arcLength.at(-1), pitch=.235, guide=.17;
+    for(let i=0;i<links.length;i++){
+      const link=links[i];
+      // Ring zero is the captive outlet guide. The marked links are counted
+      // from the head, so the visible links feed through the hand on payout.
+      const end=i===0?guide:length-(i-1)*pitch;
+      link.visible=i===0||end>guide+.004;
+      if(!link.visible)continue;
+      const start=i===0?0:Math.max(guide,end-pitch);
+      pointOnChain(start,linkStart);
+      pointOnChain(end,linkEnd);
+      tangent.subVectors(linkEnd,linkStart);
+      link.position.lerpVectors(linkStart,linkEnd,.5).add(socket);
+      link.scale.y=Math.max(.004,(end-start)*.58);
+      link.quaternion.setFromUnitVectors(up,tangent.normalize());
+      if(i%2)link.rotateY(Math.PI/2);
+      exposed(link,travel>.04);
+    }
+  }
+  let exchange=null;
+  function poseExchange(){
+    if(exchange){
+      for(const [id,atRack] of [[exchange.from,exchange.oldRack],[exchange.to,exchange.newRack]]){
+        const node=modules[id];
+        modulePose(id,atRack,device.position,device.quaternion,node.position,node.quaternion);
+      }
+    }
+    poseCarrier(exchange,modules[exchange?.from],modules[exchange?.to]);
+  }
+  function set(s,gripRoll) {
+    updateRifleCharger(s);
     const loadout=s?.loadout, active=loadout==='close'||loadout==='remote';
     const held=s?.held || (s?.selected==='funnels'?'rifle':s?.selected) || 'rifle';
+    exchange=s?.exchange ?? null;
+    const gripId=exchange && exchange.progress>.5 ? exchange.to : held;
+    const seated=!exchange || exchange.oldRack<.003 || exchange.newRack<.003;
     const close=loadout==='close';
     shield.visible=close;
     legacy.visible=!active;
     for(const part of bridge)part.visible=!active;
-    const roll=active&&held==='rifle'?RIFLE_GRIP_ROLL:0;
+    const roll=exchange?gripRoll:active&&held==='rifle'?RIFLE_GRIP_ROLL:0;
     rightGrip.forEach((part,i)=>{
       part.position.copy(rightGripRest[i]);
       part.rotation.z=roll;
       if(roll)part.position.sub(rightBearing).applyAxisAngle(rollAxis,roll).add(rightBearing);
-      part.visible=!active||part.name==='primaryHandle'||held==='bazooka'||
-        held==='rifle'&&!part.name.endsWith('attachment');
+      part.visible=!active||part.name==='primaryHandle'||seated&&(gripId==='bazooka'||
+        gripId==='rifle'&&!part.name.endsWith('attachment'));
     });
-    const support=active && SHOULDER_POSE[held]?.support;
+    const support=active && SHOULDER_POSE[gripId]?.support;
     leftGrip.forEach((part,i)=>{
-      part.visible=!active||held==='bazooka'||held==='rifle'&&
-        (part.name==='supportHandle'||part.name==='left grip ferrule 0.49');
+      part.visible=!active||seated && (gripId==='bazooka'||gripId==='rifle'&&
+        (part.name==='supportHandle'||part.name==='left grip ferrule 0.49'));
       part.position.copy(leftGripRest[i]);
       part.rotation.z=-roll;
       if(support) {
@@ -229,17 +310,21 @@ export function makeArmament(k,device,root,legacy,leftElbow,prepare) {
         }
       }
     });
-    for(const [id,mount] of Object.entries(mounts))mount.visible=active&&held===id;
+    for(const [id,mount] of Object.entries(mounts))mount.visible=active&&(exchange?
+      id===exchange.from && exchange.oldRack<1 || id===exchange.to && exchange.newRack<1 : held===id);
     rack.visible=active;
     nearRack.visible=active&&close;wingRack.visible=active&&!close;
-    if(current.loadout!==loadout||current.held!==held){
+    if(current.loadout!==loadout||current.held!==held||current.exchange!==exchange){
       for(const [id,node] of Object.entries(modules)){
         node.visible=active&&(id==='rifle'||(close?(id==='saber'||id==='hammer'):id==='bazooka'));
-        if(active && node.visible)mount(node,id===held,id);
+        if(active && node.visible)mount(node,id===held && !exchange,id);
       }
-      current.loadout=loadout;current.held=held;
+      current.loadout=loadout;current.held=held;current.exchange=exchange;
     }
     if(!active) return;
+    for(const [id,node] of Object.entries(modules))
+      node.userData.inHandView=exchange ? id===exchange.from || id===exchange.to : id===held;
+    poseExchange();
     // A complete outer module can be on the wrist or on the carrier, but
     // the control yoke stays in the operator's hand across a module change.
     const bladeLength=held==='saber' ? Math.max(0,s.saberLength||0) : 0;
@@ -247,23 +332,12 @@ export function makeArmament(k,device,root,legacy,leftElbow,prepare) {
     sword.scale.z=Math.max(.001,bladeLength/GULL_SCALE);
     exposed(sword,sword.visible);
     const travel=held==='hammer'?Math.max(0,s.hammerLength||0):0;
-    modules.hammer.getObjectByName('hammerStowedHandle').visible=held!=='hammer';
-    hammerHeadOffset(chain,travel).divideScalar(GULL_SCALE);
-    head.position.copy(held==='hammer'?socket:local.fromArray(muzzlePoints.hammer)).addScaledVector(chain,held==='hammer'?1:0);
-    const linksUsed=Math.min(links.length,Math.ceil(chain.length()/.23));
-    const sag=Math.abs(chain.z)*.19*Math.max(0,1-travel/11);
-    links.forEach((link,i)=>{
-      const t=(i+.5)/linksUsed;
-      link.visible=held==='hammer'&&i<linksUsed;
-      link.position.copy(socket).addScaledVector(chain,t);
-      link.position.y-=sag*Math.sin(t*Math.PI);
-      link.scale.y=chain.length()*.56/linksUsed;
-      tangent.copy(chain);
-      tangent.y-=sag*Math.PI*Math.cos(t*Math.PI);
-      link.quaternion.setFromUnitVectors(up,tangent.normalize());
-      if(i%2)link.rotateY(Math.PI/2);
-      exposed(link,travel>.04);
-    });
+    const hammerRack=exchange?.from==='hammer'?exchange.oldRack:exchange?.to==='hammer'?exchange.newRack:held==='hammer'?0:1;
+    modules.hammer.getObjectByName('hammerStowedHandle').visible=hammerRack>.95;
+    hammerHeadOffset(chain,travel,s.hammerAzimuth,s.hammerLift).divideScalar(GULL_SCALE);
+    head.position.copy(socket).add(chain).lerp(local.fromArray(muzzlePoints.hammer),hammerRack);
+    if(hammerRack>0)chain.subVectors(head.position,socket);
+    poseHammerLinks(s,hammerRack,travel);
     exposed(head,travel>.04);
     fins.forEach(({g,wings,charge},i)=>{
       const unit=s.units?.[i];
@@ -291,5 +365,5 @@ export function makeArmament(k,device,root,legacy,leftElbow,prepare) {
     if(current.held==='bazooka')out.addScaledVector(local.fromArray(LAUNCHER_LIFT),GULL_SCALE);
     return out;
   }
-  return {set,muzzlePoint};
+  return {set,muzzlePoint,poseExchange,setGuard};
 }

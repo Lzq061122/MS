@@ -97,7 +97,7 @@ function makeStick(root, kit, s) {
       cylinder(base, dx, 0.005, dz, 0.006, 0.006, m.bolt);
     }
   bake(base);
-  const gimbal = group(root, side + 'Gimbal', s * 0.49, -0.437, -0.706);
+  const gimbal = group(base, side + 'Gimbal', 0, 0.025, 0);
   const shaft = group(gimbal, side + 'Shaft');
   for (let i = 0; i < 4; i++) cylinder(shaft, 0, 0.012 + 0.011 * i, 0, 0.047 - 0.005 * i, 0.01, m.rubber);
   cylinder(shaft, 0, 0.069, 0, 0.022, 0.052, m.trim);
@@ -384,11 +384,8 @@ export function createPilot(root, kit) {
       const dy = left ? state.z : state.lookY;
       stick.gimbal.rotation.z = -dx * (left ? 0.25 : 0.32);
       stick.gimbal.rotation.x = -dy * (left ? 0.24 : 0.28);
-      stick.gimbal.position.set(
-        s * 0.49 + (left ? state.x * 0.041 : 0),
-        -0.437 + (left ? state.y * 0.04 : 0),
-        -0.706 - (left ? state.z * 0.043 : 0),
-      );
+      // Vertical thrust moves the inner handle a few millimetres inside the fixed shaft.
+      if (left) stick.grip.position.y = 0.111 + state.y * 0.008;
       const rocker = left ? state.brake : state.hold - state.align;
       const pull = left ? state.boost : Math.max(state.trigger,state.measure*.46);
       // The right hat tilts for attitude control and presses inward for remote units.

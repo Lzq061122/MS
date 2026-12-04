@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Group, Line3, Quaternion, Scene, Vector3 } from 'three';
+import { Box3, Group, Line3, Quaternion, Scene, Vector3 } from 'three';
 import { Armament } from '../src/armament.js';
 import { FUNNEL_DOCK_ROTATION, FUNNEL_DOCKS, FUNNEL_EMITTER, FUNNEL_EXIT_HEIGHT, SABER_LENGTH } from '../src/armamentLayout.js';
 import { createAirframe } from '../src/airframe.js';
@@ -21,11 +21,11 @@ function rig(loadout='close'){
       hull.update(f);
     }
   };
-  const aimAtMarker=()=>{
+  const aimAtMarker=(input={hold:true})=>{
     const origin=new Vector3();
     for(let i=0;i<3;i++){
       f.aimDirection.copy(range.target.position).sub(hull.muzzle(f,origin)).normalize();
-      tick(.78);
+      tick(.78,input);
     }
   };
   return { f,hull,range,arms,tick,aimAtMarker };
@@ -45,9 +45,104 @@ test('rifle uses its real outlet, has six pulses per E-pack, and refills away fr
   arms.select('saber');
   tick(2.7);
   arms.select('rifle');
-  tick(.5);
+  tick(2);
   assert.equal(arms.state.rifleCharge,1);
   assert.equal(arms.state.held,'rifle');
+});
+
+test('the same two modules pass the right shoulder in order before the wrist can fire',()=>{
+  for(const [loadout,to] of [['close','saber'],['close','hammer'],['remote','bazooka']]){
+    const {hull,arms,tick,f}=rig(loadout);
+    hull.update(f);
+    const locate=id=>hull.root.getObjectByName('module-'+id);
+    const pair=[locate('rifle'),locate(to)];
+    const before=pair.map(n=>n.getWorldPosition(new Vector3()));
+    const prev=before.map(p=>p.clone()), crossed=[false,false];
+    const current=new Vector3();
+    const total=f.body.mass;
+    arms.select(to);
+    for(let frame=0;frame<180 && arms.state.exchange;frame++){
+      assert.equal(arms.trigger(),false);
+      tick(1/90);
+      for(const [i,node] of pair.entries()){
+        node.getWorldPosition(current);
+        assert.ok(current.distanceTo(prev[i])<1.1,'A module jumped between hand and rack');
+        if(current.z>-.4 && current.z<.8 && !crossed[i]){
+          assert.ok(current.x>5.4,'Payload crossed the torso');
+          crossed[i]=true;
+        }
+        prev[i].copy(current);
+      }
+      assert.equal(f.body.mass,total);
+    }
+    assert.deepEqual(crossed,[true,true]);
+    assert.equal(arms.state.held,to);
+    assert.equal(locate(to),pair[1]);
+    assert.equal(locate(to).parent.name,'trainingDevice');
+    assert.equal(locate('rifle').parent.name,'missionEquipmentRack');
+    assert.equal(arms.state.shots,0);
+    assert.ok(arms.trigger());
+  }
+});
+
+test('rapid slot changes finish the current transfer then honor the last selection',()=>{
+  const {arms,tick,hull}=rig();
+  arms.select('saber');tick(.65);
+  const first=arms.state.exchange;
+  arms.cycle(1);arms.select('rifle');
+  assert.equal(arms.state.exchange,first);
+  tick(1.25);
+  assert.equal(arms.state.held,'saber');
+  assert.equal(arms.state.exchange.to,'rifle');
+  assert.equal(arms.trigger(),false);
+  tick(2);
+  assert.equal(arms.state.held,'rifle');
+  arms.select('hammer');tick(.8);
+  arms.reset('remote');
+  assert.equal(arms.state.exchange,null);
+  assert.equal(hull.root.getObjectByName('module-rifle').parent.name,'trainingDevice');
+  arms.select('funnels');
+  assert.equal(arms.state.exchange,null);
+  assert.equal(arms.state.held,'rifle');
+});
+
+test('two captive rifle packs alternate socket and charging bay with a clear exchange stroke',()=>{
+  const { f,hull,arms,tick }=rig();
+  const get=name=>hull.root.getObjectByName(name);
+  const position=part=>part.getWorldPosition(new Vector3());
+  const cells=[get('rifleCapacitorA'),get('rifleCapacitorB')];
+  const changer=get('rifleCellChanger');
+  const local=part=>changer.worldToLocal(position(part));
+  const socket=local(cells[0]),bay=local(cells[1]);
+  const holding={hold:true,twoHand:true};
+  tick(3,holding);
+  for(let cycle=0;cycle<2;cycle++){
+    for(let shot=0;shot<6;shot++){
+      if(shot)tick(.33,holding);
+      assert.ok(arms.trigger());
+    }
+    const spent=cells[cycle],fresh=cells[1-cycle];
+    assert.equal(arms.state.rifleCell,cycle);
+    assert.ok(local(spent).distanceTo(socket)<1e-6);
+    tick(.75,holding);
+    assert.ok(get('rifleCellLatch').rotation.z>.9 && local(spent).y<socket.y-.7);
+    tick(.5,holding);
+    assert.ok(local(fresh).y>local(spent).y+.9);
+    assert.ok(local(fresh).x>socket.x+1);
+    assert.ok(f.gripEngaged && f.body.gripDistance<.001);
+    assert.equal(arms.trigger(),false);
+    tick(1.20,holding);
+    assert.equal(arms.state.rifleCharge,0);
+    assert.ok(local(fresh).distanceTo(socket)<.001);
+    tick(.07,holding);
+    assert.equal(arms.state.rifleCell,1-cycle);
+    assert.ok(local(spent).distanceTo(bay)<.001);
+    assert.equal(arms.state.rifleCharge,1);
+  }
+  arms.reset('remote');
+  assert.equal(arms.state.rifleCell,0);
+  assert.equal(arms.state.rifleReserveCharge,1);
+  assert.ok(local(cells[0]).distanceTo(socket)<1e-6);
 });
 
 test('blade sweeps with the shoulder; only the tether head scores and it returns',()=>{
@@ -62,6 +157,10 @@ test('blade sweeps with the shoulder; only the tether head scores and it returns
     assert.equal(arms.state.held,id);
     for(let i=0;i<3;i++)range.selectNext();
     tick(2);
+    if(id==='saber')for(let i=0;i<6;i++){
+      f.aimDirection.copy(range.target.position).sub(hull.muzzle(f,new Vector3())).normalize();
+      tick(.78);
+    }
     if(id==='hammer')range.target.position.copy(hull.meleeTip(f,false,5.8,new Vector3()));
     const start=f.orientation.clone(),mass=f.body.mass;
     assert.equal(arms.trigger(),true);
@@ -84,8 +183,8 @@ test('blade sweeps with the shoulder; only the tether head scores and it returns
   }
 });
 
-test('during a sideways drift the first hammer sweep hits the path of its head and leaves the cord clear',()=>{
-  function release(target) {
+test('during sideways drift only the head scores at the start and at the crest of the hammer swing',()=>{
+  function release(target,steps) {
     const {f,hull,arms,range,tick}=rig();
     arms.select('hammer');
     tick(2.6);
@@ -98,27 +197,162 @@ test('during a sideways drift the first hammer sweep hits the path of its head a
       contacts++;
       return true;
     };
-    const initial=hull.meleeTip(f,false,0,new Vector3());
+    const previous=new Vector3();
     assert.equal(arms.trigger(),true);
     const dt=1/30;
-    f.update(dt,{hold:true});
-    range.update(dt,f);
-    arms.update(dt);
+    for(let i=0;i<steps;i++){
+      hull.meleeTip(f,false,f.body.hammerLength,previous);
+      f.update(dt,{hold:true});
+      range.update(dt,f);
+      arms.update(dt);
+    }
     const base=hull.muzzle(f,new Vector3());
     const tip=hull.meleeTip(f,false,f.body.hammerLength,new Vector3());
-    return {initial,base,tip,contacts};
+    return {previous,base,tip,contacts};
   }
-  const {initial,base,tip}=release();
-  const headPath=initial.clone().lerp(tip,.5);
-  const cordOnly=base.clone().lerp(tip,.1);
-  assert.equal(release(headPath).contacts,1);
-  assert.equal(release(cordOnly).contacts,0);
+  for(const steps of [1,12]){
+    const {previous,base,tip}=release(null,steps);
+    const headPath=previous.lerp(tip,.5);
+    const cordOnly=base.lerp(tip,.1);
+    assert.equal(release(headPath,steps).contacts,1);
+    assert.equal(release(cordOnly,steps).contacts,0);
+  }
+});
+
+test('the hand leads the hammer around the short loop and into release',()=>{
+  const {f,hull,range,arms,tick}=rig();
+  arms.select('hammer');tick(2.5);
+  const socket=hull.root.getObjectByName('hammerChainEye'),head=hull.root.getObjectByName('hammerHead');
+  range.sweep=()=>null;
+  assert.ok(arms.trigger());
+  const hand=new Vector3(),ball=new Vector3();
+  let previous=0,turn=0,handPeak=-Infinity,ballPeak=-Infinity,handFrame=0,ballFrame=0;
+  for(let i=0;i<70;i++){
+    tick(1/90);
+    socket.getWorldPosition(hand);head.getWorldPosition(ball);
+    if(hand.y>handPeak){handPeak=hand.y;handFrame=i;}
+    if(ball.y>ballPeak){ballPeak=ball.y;ballFrame=i;}
+    const angle=Math.atan2(ball.x-hand.x,hand.y-ball.y);
+    if(i) turn+=Math.atan2(Math.sin(angle-previous),Math.cos(angle-previous));
+    previous=angle;
+    assert.equal(f._armWorkspace.rightLimited,false);
+  }
+  assert.ok(turn>1.7*Math.PI,'The head cut back across the hand instead of swinging around it');
+  assert.ok(ballFrame-handFrame>=4&&ballPeak-handPeak>1.4,'The swinging head lost its lag behind the lifting hand');
+});
+
+test('the hammer leaves the loop in motion and the reel draws a bend from the hand to the head',()=>{
+  const {hull,arms,range,tick}=rig();
+  arms.select('hammer');tick(2.5);
+  const find=name=>hull.root.getObjectByName(name);
+  const eye=find('hammerChainEye'),head=find('hammerHead');
+  const links=find('module-hammer').children.filter(node=>node.name.startsWith('hammerChainLink-'));
+  const dt=1/90, chord=new Line3(), ball=new Vector3(), hand=new Vector3(), previous=new Vector3();
+  const velocity=new Vector3(), priorVelocity=new Vector3(), center=new Vector3(), closest=new Vector3();
+  let nearPeak=0,farPeak=0,nearFrame=0,farFrame=0,taut=false,fullReach=false,linkSize=0;
+  range.sweep=()=>null;
+  assert.ok(arms.trigger());
+  for(let i=0;i<151;i++){
+    tick(dt);
+    head.getWorldPosition(ball);eye.getWorldPosition(hand);
+    const s=arms.state,t=(i+1)*dt;
+    if(s.phase==='casting')assert.equal(s.meleeDrive,s.hammerLength>2.75001);
+    velocity.subVectors(ball,previous);
+    if(t>.50&&t<.90){
+      assert.ok(velocity.length()/dt>12,'The head stopped between the winding and outward arcs');
+      assert.ok(velocity.angleTo(priorVelocity)<.55,'The head snapped to a new departure direction');
+    }
+    if(s.hammerLength>9.85 && s.meleeDrive){
+      fullReach=true;
+      assert.ok(ball.x-hand.x>1.9,'The outward sweep collapsed into a straight feed');
+    }
+    chord.set(hand,ball);
+    let nearestHand=1,nearestHead=1,handBow=0,headBow=0,bow=0;
+    for(const link of links){
+      if(!link.visible)continue;
+      link.getWorldPosition(center);
+      const u=chord.closestPointToPointParameter(center,true);
+      const offset=chord.closestPointToPoint(center,true,closest).distanceTo(center);
+      if(Math.abs(u-.23)<nearestHand){nearestHand=Math.abs(u-.23);handBow=offset;}
+      if(Math.abs(u-.75)<nearestHead){nearestHead=Math.abs(u-.75);headBow=offset;}
+      bow=Math.max(bow,offset);
+    }
+    if(t>.1 && s.hammerLength>2){
+      if(linkSize===0)linkSize=links[4].scale.y;
+      assert.ok(Math.abs(links[4].scale.y-linkSize)<1e-6,'A deployed metal link stretched');
+    }
+    assert.ok(links[0].getWorldPosition(center).distanceTo(hand)<.14);
+    assert.ok(links[1].getWorldPosition(center).distanceTo(ball)<.18);
+    if(s.meleeDrive && s.hammerLength>9.9 && bow<.15)taut=true;
+    if(s.phase==='retracting'){
+      if(handBow>nearPeak){nearPeak=handBow;nearFrame=i;}
+      if(headBow>farPeak){farPeak=headBow;farFrame=i;}
+    }
+    previous.copy(ball);priorVelocity.copy(velocity);
+  }
+  assert.ok(fullReach&&taut);
+  assert.ok(nearPeak>1.1 && farPeak>1.1 && farFrame-nearFrame>6,'The slack moved all at once');
+});
+
+test('melee wind-ups, cuts and returns use the visible hand and weapon trajectory',()=>{
+  for(const weapon of ['saber','hammer']){
+    const {f,hull,range,arms,tick}=rig();
+    arms.select(weapon);
+    tick(2);
+    const blade=weapon==='saber';
+    const visible=hull.root.getObjectByName(blade?'beamBlade':'hammerHead');
+    const tip=new Vector3(), rendered=new Vector3();
+    const optics=hull.root.getObjectByName('pairedRangefinder • 防护玻璃');
+    const eye=new Box3().setFromObject(optics,true).getCenter(new Vector3());
+    let energized=false, spent=false, maxElbow=0;
+    let raisedHand=-Infinity, lowHand=Infinity, top=null, bottom=null;
+    let outgoing, incoming;
+    range.sweep=()=>null;
+    assert.ok(arms.trigger());
+    for(let frame=0;frame<165;frame++){
+      tick(1/90);
+      const s=arms.state, length=blade?s.saberLength:s.hammerLength;
+      if(blade&&length<=.01)continue;
+      hull.meleeTip(f,blade,length,tip);
+      visible.localToWorld(rendered.set(0,0,blade?-1:0));
+      tip.sub(f.bodyOrigin).applyQuaternion(f.orientation.clone().invert());
+      assert.ok(rendered.distanceTo(tip)<1e-5,'Rendered weapon left its contact path');
+      if(blade && length>SABER_LENGTH-.01){
+        const grip=f.body.limbs.rightArm.endpoint;
+        if(!energized)raisedHand=Math.max(raisedHand,grip.y);
+        if(s.meleeDrive){
+          lowHand=Math.min(lowHand,grip.y);
+          if(!top||tip.y>top.y)top=tip.clone();
+          if(!bottom||tip.y<bottom.y)bottom=tip.clone();
+        }
+        assert.equal(f._armWorkspace.rightLimited,false,'The shoulder jammed against its clearance limit');
+      }
+      if(!energized)maxElbow=Math.max(maxElbow,f.body.limbs.rightArm.elbow);
+      if(s.meleeDrive) {
+        assert.equal(spent,false);
+        energized=true;
+      } else if(energized)spent=true;
+      if(!blade&&length>4.5&&length<5){
+        if(s.phase==='casting')outgoing=tip.clone();
+        else if(s.phase==='retracting')incoming=tip.clone();
+      }
+    }
+    assert.ok(energized&&spent&&maxElbow>.28,'Missing elbow loading or release');
+    if(blade){
+      assert.ok(raisedHand>eye.y && raisedHand-lowHand>2,'The wrist did not rise above the eyes and drop into the cut');
+      assert.ok(top.y-bottom.y>9 && Math.abs(top.x-bottom.x)<3,'Expected a descending cut through a narrow vertical plane');
+      assert.ok(bottom.z<top.z-5 && bottom.y<eye.y-2,'Blade did not carry down and forward');
+    }
+    else assert.ok(outgoing.distanceTo(incoming)>1,'The returning head retraced the outbound path');
+  }
 });
 
 test('a tube round travels from the real barrel, and its kick enters vehicle momentum',()=>{
   const { f,arms,range,tick,aimAtMarker }=rig('remote');
-  arms.select('bazooka');tick(.6);
-  aimAtMarker();
+  arms.select('bazooka');tick(2);
+  f.attitudeJets=true;
+  aimAtMarker({align:true});
+  f.attitudeJets=false;
   const p=f.position.clone();
   assert.equal(arms.trigger(),true);
   assert.equal(arms.state.rounds,3);

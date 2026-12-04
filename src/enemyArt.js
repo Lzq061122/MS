@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import models from './generated/enemyBlender.js';
 import { readBlenderMeshes } from './blenderMeshes.js';
 
@@ -183,7 +184,41 @@ function createPlumes(id,root,skin,pieces,isMS) {
   };
 }
 
-export function createEnemyArt(id) {
+function batchRigidPlates(pieces) {
+  const anchors = new Map();
+  for (const mesh of pieces) {
+    if (!mesh.isMesh || mesh.children.length || mesh.material.transparent || mesh.material.transmission) continue;
+    mesh.updateMatrix();
+    if (mesh.matrix.determinant() < 0) continue;
+    if (!anchors.has(mesh.parent)) anchors.set(mesh.parent, new Map());
+    const finishes = anchors.get(mesh.parent);
+    const format = Object.entries(mesh.geometry.attributes)
+      .map(([name, a]) => name + ':' + a.array.constructor.name + ':' + a.itemSize + ':' + Number(a.normalized))
+      .sort().join('|');
+    const key = mesh.material.id + ':' + format;
+    if (!finishes.has(key)) finishes.set(key, []);
+    finishes.get(key).push(mesh);
+  }
+  for (const [anchor, finishes] of anchors) {
+    for (const meshes of finishes.values()) {
+      if (meshes.length < 2) continue;
+      const plates = meshes.map(mesh => {
+        const geometry = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+        return geometry.applyMatrix4(mesh.matrix);
+      });
+      const merged = mergeGeometries(plates);
+      for (const plate of plates) plate.dispose();
+      if (!merged) continue;
+      const display = new THREE.Mesh(merged, meshes[0].material);
+      display.userData.visualOnly = true;
+      anchor.add(display);
+      // Rays keep the individual authored plates so each hit can name its part.
+      for (const mesh of meshes) mesh.visible = false;
+    }
+  }
+}
+
+export function createEnemyArt(id, { batch = false } = {}) {
   if (!Object.hasOwn(models,id)) throw new RangeError('Unknown opponent '+id);
   const root=new THREE.Group();root.name='Opponent '+id;
   const skin=readBlenderMeshes(models[id]);
@@ -223,6 +258,7 @@ export function createEnemyArt(id) {
     mesh.material=finishes.get(key).material;
   });
   const thrust=createPlumes(id,root,skin,pieces,isMS);
+  if (batch) batchRigidPlates(pieces);
   return {root,animate(motion={},time=0,flash=0) {
     rig.pose(motion);
     thrust(motion);

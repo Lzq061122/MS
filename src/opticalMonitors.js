@@ -30,6 +30,7 @@ export function makeOpticalCamera(spec) {
 
 export function createOpticalMonitors(renderer, scene, body, eye) {
   const channels = [];
+  const viewProjection = new THREE.Matrix4(), visibleScreens = new THREE.Frustum();
   let active = false, sideTime = 0;
   function connect(spec) {
     const front = spec.id === 'front';
@@ -54,7 +55,7 @@ export function createOpticalMonitors(renderer, scene, body, eye) {
     glass.material.needsUpdate = true;
     const camera = makeOpticalCamera(spec);
     body.add(camera);
-    channels.push({id: spec.id, target, camera, frames: 0});
+    channels.push({id: spec.id, target, camera, glass, visible: false, frames: 0});
   }
   return {
     setPreset(id) {
@@ -65,18 +66,33 @@ export function createOpticalMonitors(renderer, scene, body, eye) {
       sideTime = 1;
     },
     update(dt) {
-      if (!active) return;
+      if (!active) return false;
       sideTime += dt;
       const refreshSides = sideTime >= 1 / 24;
+      eye.updateWorldMatrix(true, false);
+      visibleScreens.setFromProjectionMatrix(viewProjection.multiplyMatrices(eye.projectionMatrix, eye.matrixWorldInverse));
       const previous = renderer.getRenderTarget();
-      for (const channel of channels) {
-        if (channel.id !== 'front' && !refreshSides) continue;
-        renderer.setRenderTarget(channel.target);
-        renderer.render(scene, channel.camera);
-        channel.frames++;
+      const autoUpdate = scene.matrixWorldAutoUpdate;
+      let rendered = false;
+      try {
+        for (const channel of channels) {
+          channel.glass.updateWorldMatrix(true, false);
+          const inView = visibleScreens.intersectsObject(channel.glass);
+          const wasVisible = channel.visible;
+          channel.visible = inView;
+          if (!inView || (channel.id !== 'front' && wasVisible && !refreshSides)) continue;
+          if (rendered) scene.matrixWorldAutoUpdate = false;
+          renderer.setRenderTarget(channel.target);
+          renderer.render(scene, channel.camera);
+          rendered = true;
+          channel.frames++;
+        }
+      } finally {
+        scene.matrixWorldAutoUpdate = autoUpdate;
+        renderer.setRenderTarget(previous);
       }
       if (refreshSides) sideTime = 0;
-      renderer.setRenderTarget(previous);
+      return rendered && autoUpdate;
     },
     snapshot() {
       return {active, frames: Object.fromEntries(channels.map(c => [c.id, c.frames]))};

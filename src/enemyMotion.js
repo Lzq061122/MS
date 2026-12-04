@@ -67,7 +67,7 @@ function makeFlight(id) {
   return flight;
 }
 
-export function createEnemyMotion(id, courseScale = 1) {
+export function createEnemyMotion(id, courseScale = 1, encounter = false, worldOffset) {
   if (!Object.hasOwn(ENEMIES,id)) throw new RangeError('Unknown opponent: ' + id);
   const spec = ENEMIES[id];
   const flight = id === 'ms' || id === 'heavy' ? makeFlight(id) : null;
@@ -75,7 +75,9 @@ export function createEnemyMotion(id, courseScale = 1) {
   const orientation = flight?.orientation ?? new Quaternion();
   const angularVelocity = flight?.angularVelocity ?? vec(), acceleration = flight?.acceleration ?? vec();
   const mass = flight?.body.mass ?? spec.mass;
-  const start = vec(...spec.start), reference = vec(), tangent = vec(), requested = vec();
+  const start = encounter ? vec(1, 0.4, -33) : vec(...spec.start);
+  if (worldOffset) start.add(worldOffset);
+  const reference = vec(), tangent = vec(), requested = vec();
   const local = vec(), desiredFacing = vec(), toPlayer = vec(), nose = vec(), axis = vec();
   const spinChange = vec(), rotation = new Quaternion(), inverse = new Quaternion();
   const sight = flight?.weaponDirection ?? vec();
@@ -111,7 +113,7 @@ export function createEnemyMotion(id, courseScale = 1) {
       .multiplyScalar(courseRate);
   }
 
-  function update(dt, playerPosition = ZERO) {
+  function update(dt, playerPosition = ZERO, emitter = position) {
     if (!(dt > 0) || !Number.isFinite(dt)) return;
     const count = Math.ceil(dt*60), h = dt/count;
     for (let i=0; i<count; i++) {
@@ -134,12 +136,12 @@ export function createEnemyMotion(id, courseScale = 1) {
       // The pod and legless unit include genuine unpowered drift in their exercise.
       if ((id === 'pod' && phase > 2.6 && phase < 4.0)
         || (id === 'skate' && phase > 2.1 && phase < 3.5)) requested.set(0,0,0);
-      toPlayer.subVectors(motion.frameLocked ? motion.framedPoint : playerPosition,position).normalize();
+      toPlayer.subVectors(motion.frameLocked ? motion.framedPoint : playerPosition,emitter).normalize();
       if (toPlayer.lengthSq() < .1) toPlayer.copy(sight);
       desiredFacing.copy(toPlayer);
-      if (!exposed && crossing && until > 3.6) {
+      if (!encounter && !exposed && crossing && until > 3.6) {
         desiredFacing.copy(tangent).normalize();
-      } else if (!exposed && flight && until > 2.9) {
+      } else if (!encounter && !exposed && flight && until > 2.9) {
         desiredFacing.set(.77*Math.cos(motion.time*spec.tempo), .06, .64).normalize();
       } else if (!exposed && id === 'ma' && until > 3.5) {
         desiredFacing.set(.85*Math.cos(motion.time*spec.tempo), 0,.8).normalize();
