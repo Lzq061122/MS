@@ -154,6 +154,7 @@ export function createEnemyDrill(scene, scenery, exteriorLayer, emit=()=>{}) {
         allyBlocked=true;
       }
     }
+    emit({kind:'muzzle',owner:'enemy',device:'训练标记器',position:origin.toArray(),direction:direction.toArray()});
     drawPulse(origin,direction,length,0xff955f);
     if (!contact || !contact.object.layers.isEnabled(1))
       return {hit:false,blocked:false,covered:!!contact || allyBlocked};
@@ -162,17 +163,25 @@ export function createEnemyDrill(scene, scenery, exteriorLayer, emit=()=>{}) {
     const point=contact.point.toArray();
     emit({kind:blocked?'shield':'surface',owner:'player',position:point,direction:direction.clone().negate().toArray()});
     if(systems && !blocked && (part!=='shell'||systems.defeated)){
-      emit({kind:'shed',owner:'player',part,position:point,velocity:flight.velocity.toArray(),center:flight.position.toArray(),
+      emit({kind:'shed',owner:'player',part,position:point,direction:direction.clone().negate().toArray(),velocity:flight.velocity.toArray(),center:flight.position.toArray(),
         angular:flight.angularVelocity.clone().applyQuaternion(flight.orientation).toArray(),node:contact.object.name,disabled:systems.defeated});
     }
-    return {hit:!blocked,blocked,covered:false,part};
+    return {hit:!blocked,blocked,covered:false,part,point,node:contact.object.name};
   }
   function pulseAtHull(flight, drawPulse) {
     lens.getWorldPosition(lensPosition);
     lens.getWorldQuaternion(emitterOrientation);
     toward.set(0, 0, -1).applyQuaternion(emitterOrientation);
     const result=fireAtPlayer(lensPosition,toward,flight,drawPulse);
-    if (result.hit) encounter.hit(false,result.part,'折肩演习光束');
+    if (result.hit) {
+      const levels=encounter.state.player,previous=levels[result.part];
+      encounter.hit(false,result.part,'折肩演习光束');
+      if(!flight.sortie && levels[result.part]>previous){
+        emit({kind:'shed',owner:'player',part:result.part,position:result.point,direction:toward.clone().negate().toArray(),
+          velocity:flight.velocity.toArray(),center:flight.position.toArray(),angular:flight.angularVelocity.clone().applyQuaternion(flight.orientation).toArray(),
+          node:result.node,disabled:levels.chest>=2||levels.drive>0&&levels.wrist>0});
+      }
+    }
     else encounter.report(result.blocked?'左臂盾牌拦截':result.covered?'折肩光束被断桥或残骸挡住':'折肩光束落空');
   }
   function expose(player, drawPulse, flight, escortTarget=false, onOverrideHit) {

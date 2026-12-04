@@ -22,6 +22,12 @@ export class Flight {
     this.sortie = null;
     this.body = new ArticulatedBody();
     this.propulsion = new NozzleArray(this.body.mass, this.body.center);
+    for(const [name,side] of [['leftLeg',-1],['rightLeg',1]]){
+      const leg=this.body.limbs[name];
+      leg.angle.set(0,0,side*.075);
+      leg.elbow=-.40-side*.11;
+    }
+    this.body.evaluate(0);
     this.nozzles = this.propulsion.ports;
     this.position = v();
     this.velocity = v();
@@ -168,7 +174,7 @@ export class Flight {
     // A braced rifle can be lifted toward the pilot. The unsupported arm keeps its sightline.
     const service = rifle ? this.rifleService*(.125+.875*this.supportClosure) : 0;
     const aimFraction = (1-service)/Math.max(1,fraction);
-    this._moveLimbs(dt,twoHand,yaw*aimFraction+9*CAP*service,pitch*aimFraction+8*CAP*service);
+    this._moveLimbs(dt,twoHand,yaw*aimFraction+9*CAP*service,pitch*aimFraction+8*CAP*service,input);
     this.body.hammerLength+=clamp(this.hammerExtension-this.body.hammerLength,-22*dt,20*dt);
     this.body.saberTilt=this.strokeTilt;
     this.body.saberRoll=this.strokeRoll;
@@ -237,7 +243,7 @@ export class Flight {
     this._requestedRate.z = -this._roll * 1.05;
   }
 
-  _moveLimbs(dt, twoHand, yaw, pitch) {
+  _moveLimbs(dt, twoHand, yaw, pitch, input = {}) {
     const body = this.body;
     const wristPower = this.wristScale*(this.sortie?.wristFactor ?? 1);
     // Chamber above the right shoulder while looking off-axis. Reacquire the
@@ -308,20 +314,33 @@ export class Flight {
       .add(this._localMomentum);
     const carryingRate=(this.strokeActive?4.6:2.5)*gripFreedom*wristPower;
     const carryingAccel=this.strokeActive?28*wristPower:9.5;
+    // With useful closing speed, tuck for thrust or spread for braking. The same
+    // articulated transforms drive mass, visible armour, and incoming contact tests.
+    const motion=clamp((this.velocity.length()-6)*.25,0,1);
+    const forward=clamp(input.z||0,0,1)*motion;
+    const braking=(input.brake?1:clamp(-(input.z||0),0,1))*motion;
     for (const name of LIMBS) {
       const limb = body.limbs[name],
         requested = this._rateRequest[name];
       const goal =
         name === 'rightArm' ? this._armGoal : name === 'leftArm' && (twoHand || balancingStroke || guard) ? this._supportGoal : null;
       const range = JOINT_RANGE[isArm(name) ? 'arm' : 'leg'];
+      const side=name==='leftLeg'?-1:name==='rightLeg'?1:0;
+      const spread=side ? .075+.12*braking : 0;
+      const hip=side ? -.17*forward+.28*braking+.14*side*this._roll : 0;
+      if(side){
+        const bend=-.40-.11*side-.18*forward-.22*braking-.12*side*this._roll-.09*(twoHand?1:0);
+        limb.elbowSpeed=reachAngle(limb.elbow,limb.elbowSpeed,bend,1.45,4.2,dt);
+        limb.elbow+=limb.elbowSpeed*dt;
+      }
       for (let i = 0; i < 3; i++) {
         const axis = AXES[i],
           at = limb.angle[axis];
         const speedLimit = name === 'rightArm' ? carryingRate : 2.5;
-        const angle = goal ? goal[axis] : balancingStroke && i===0 ? (name==='leftLeg'?stride:-stride) : null;
+        const angle = goal ? goal[axis] : balancingStroke && i===0 ? (side?hip-side*stride:0) : null;
         requested[axis] = angle!==null
           ? reachAngle(at, limb.speed[axis], clamp(angle, -range[i], range[i]), speedLimit, name==='rightArm'?carryingAccel:9.5, dt)
-          : -at * 1.1;
+          : ((side && i===0?hip:side && i===2?side*spread:0)-at) * 1.1;
         remaining.addScaledVector(limb.column[i], -requested[axis]);
       }
     }

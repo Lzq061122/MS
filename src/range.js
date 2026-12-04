@@ -508,7 +508,7 @@ export function createRange(scene) {
       if(before) {
         const after=drill.encounter.state.enemy;
         const part=['chest','drive','wrist'].find(k=>after[k]>before[k]);
-        if(part)emit({kind:'shed',owner:'enemy',part,position:contact.point.toArray(),velocity:drill.target.velocity.toArray(),center:drill.target.position.toArray(),
+        if(part)emit({kind:'shed',owner:'enemy',part,position:contact.point.toArray(),direction:contact.face.normal.clone().transformDirection(contact.object.matrixWorld).toArray(),velocity:drill.target.velocity.toArray(),center:drill.target.position.toArray(),
           angular:drill.angularVelocity.toArray(),node:contact.object.name,disabled:after.chest>=2||after.drive>0&&after.wrist>0});
       }
       return true;

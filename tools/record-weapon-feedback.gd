@@ -14,7 +14,7 @@ func check(ok:bool,message:String):
 		push_error(message)
 
 func tick(controls:Dictionary,commands:Array=[],mouse:=Vector2.ZERO):
-	var c={"x":0,"y":0,"z":0,"roll":0,"hold":false,"align":false,"brake":false,"boost":false,"trigger":false,"chase":g.rig.get("chase_requested")==true}
+	var c={"x":0,"y":0,"z":0,"roll":0,"hold":false,"align":false,"brake":false,"boost":false,"trigger":false,"chase":g.rig.get("chase_requested")==true,"chaseTactical":g.rig.get("chase_tactical")!=false}
 	c.merge(controls,true)
 	g.bridge.send({"kind":"tick","dt":.05,"control":c,"commands":commands,"mouse":[mouse.x,mouse.y],"look":false,"shot":false})
 	await g.bridge.received

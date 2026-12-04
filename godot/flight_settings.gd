@@ -101,5 +101,6 @@ static func build(holder:VBoxContainer,g:Node)->void:
 	if g.has_method("set_combat_camera_key"):
 		var key_slot:=CAMERA_KEYS.find(g.combat_camera_key)
 		line(holder,"战斗视角键",["Tab","\\","F9"],maxi(0,key_slot),func(i):g.set_combat_camera_key(CAMERA_KEYS[i]))
+		line(holder,"跟随构图 · F8",["近肩","远战术"],int(g.rig.chase_tactical),func(i):g.set_chase_composition(i==1))
 		var stops:=[13.,19.,26.,34.,42.]
 		line(holder,"跟随距离",["13 m","19 m","26 m","34 m","42 m"],maxi(0,stops.find(g.rig.chase_distance)),func(i):g.set_chase_distance(stops[i]))

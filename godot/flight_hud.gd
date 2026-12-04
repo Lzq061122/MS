@@ -67,6 +67,9 @@ func _draw() -> void:
 	var mission = state.get("mission")
 	var lesson = state.get("lesson")
 	var track = state.get("track")
+	if rig.chase_active:
+		_draw_chase(safe,eye,zoom,small)
+		return
 	if rig.simplified_hud and rig.service_station != null and rig.get("chase_requested") != true and not (lesson is Dictionary):
 		var desired: Vector2 = _point(eye+_vector(state.aim)*100.0,safe).p
 		var muzzle: Vector2 = _point(_vector(state.aimPoint),safe).p
@@ -81,12 +84,12 @@ func _draw() -> void:
 			draw_arc(drift_pos,5*zoom,0,TAU,16,teal,1.5,true)
 			draw_line(drift_pos-Vector2(13,0)*zoom,drift_pos-Vector2(5,0)*zoom,teal,1.4)
 			draw_line(drift_pos+Vector2(5,0)*zoom,drift_pos+Vector2(13,0)*zoom,teal,1.4)
-		if state.get("sortie") is Dictionary and state.sortie.hull<40:
-			_say("机体受损",Vector2(size.x*.50,size.y*.22),amber,small,true)
+		var warning:String=preload("res://cockpit_screen.gd").warning(state)
+		if not warning.is_empty():_say(warning,Vector2(size.x*.50,size.y*.16),amber,small,true)
 		if mission is Dictionary and mission.navigation.radius>0:
 			var wp:Vector2=_point(_vector(mission.navigation.position),safe).p
 			draw_arc(wp,9*zoom,PI*.25,TAU+PI*.25,4,teal,2,true)
-		if toast_time>0: _say(toast,Vector2(size.x*.5,size.y*.17),white,small,true)
+		if toast_time>0 and warning.is_empty(): _say(toast,Vector2(size.x*.5,size.y*.17),white,small,true)
 		return
 	var readout_y := maxf(inset.y,14*zoom+3*(small+4)+small+12) if tactical else inset.y
 	_say("场区速度", Vector2(inset.x,readout_y),teal,small)
@@ -150,6 +153,91 @@ func _draw() -> void:
 	if toast_time > 0:
 		_say(toast,Vector2(center.x,size.y*.82),white,small,true)
 
+
+func _chase_strip(box:Rect2) -> void:
+	draw_rect(box,Color(.035,.061,.078,.86))
+	draw_line(box.position,box.position+Vector2(box.size.x,0),Color("#8298a3"),1.2)
+
+func _chase_bracket(p:Vector2,r:float,tint:Color) -> void:
+	for x in [-1.,1.]:
+		for y in [-1.,1.]:
+			var corner:=p+Vector2(x,y)*r
+			draw_polyline(PackedVector2Array([corner-Vector2(x*r*.54,0),corner,corner-Vector2(0,y*r*.54)]),tint,2,true)
+
+func _draw_chase(safe:Rect2,eye:Vector3,z:float,small:int)->void:
+	var accent:=Color("#f9ce69")
+	var ink:=Color("#e6eff1")
+	var quiet:=Color("#a7b9c3")
+	var panel:=Rect2(Vector2(18*z,size.y-103*z),Vector2(263,85)*z)
+	_chase_strip(panel)
+	var x:=panel.position.x+13*z
+	var y:=panel.position.y
+	var flight_mode:Dictionary={"HOLD":"保持","TRACK":"随瞄","ALIGN":"对正","FOLLOW":"随瞄"}
+	_say(("远战术" if rig.chase_tactical else "近肩")+"  /  "+str(flight_mode.get(state.mode,state.mode)),Vector2(x,y+22*z),quiet,small)
+	_say("%.1f m/s"%state.speed,Vector2(x,y+53*z),ink,roundi(26*z))
+	var res=state.get("sortie")
+	if res is Dictionary:
+		_say("推剂",Vector2(x,y+76*z),quiet,small)
+		_say("电源",Vector2(x+128*z,y+76*z),quiet,small)
+		for j in 2:
+			var value:float=res.fuel if j==0 else res.energy
+			var bar:=Rect2(Vector2(x+(44+128*j)*z,y+66*z),Vector2(62,5)*z)
+			draw_rect(bar,Color("#495b65"))
+			bar.size.x*=clampf(value*.01,0,1)
+			draw_rect(bar,accent if value<25 else quiet)
+	elif state.contact:_say("机体接触",Vector2(x,y+76*z),accent,small)
+	var right:=Rect2(Vector2(size.x-300*z,panel.position.y),Vector2(282,85)*z)
+	_chase_strip(right)
+	x=right.position.x+13*z
+	_say(str(state.gun)+"   "+str(state.ammo),Vector2(x,y+25*z),ink,roundi(19*z))
+	var track=state.get("track")
+	var source:String=str(track.source) if track is Dictionary else ("optical" if state.get("opticalVisible",false) else "none")
+	var point=track.position if track is Dictionary else state.target[1]
+	if point is Array and source in ["optical","wing","memory"]:
+		var contact:=_point(_vector(point),safe)
+		var ink_target:=accent if source=="optical" else quiet
+		_chase_bracket(contact.p,13*z,ink_target)
+		var lock_data=state.get("fireControl")
+		if lock_data is Dictionary and lock_data.status=="locked" and source=="optical":
+			draw_arc(contact.p,18*z,-PI*.65,PI*.07,13,ink_target,1.2,true)
+		var line:="上次接触  %.1f s"%track.age if source=="memory" else "%s  %.0f m   %+.1f m/s"%["目视" if source=="optical" else "僚机",eye.distance_to(_vector(point)),state.closing]
+		_say(line,Vector2(x,y+52*z),ink_target,small)
+	else:_say("无有效目标接触",Vector2(x,y+52*z),quiet,small)
+	var units:Array=state.get("units",[])
+	var relay:=""
+	for u in units:
+		if not relay.is_empty():relay+="  "
+		var short_states={"自主射击":"射击","已获射界":"就绪","转移阵位":"移位","等待光学":"待目视","航道受阻":"受阻"}
+		var label:String="在架"
+		if u.phase=="returning":
+			label="断链" if not u.link else "低电" if u.energy<.20 else "回收"
+		elif u.phase=="charging":label="充电"
+		elif u.phase=="launching":label="离架"
+		elif u.phase=="deployed":label=short_states.get(u.commandState,"就绪")
+		relay+="%d %s"%[u.id,label]
+	_say(relay if not relay.is_empty() else str(state.gunStatus),Vector2(x,y+76*z),quiet,small)
+	var desired:Vector2=_point(eye+_vector(state.aim)*100.0,safe).p
+	var muzzle:Vector2=_point(_vector(state.aimPoint),safe).p
+	draw_arc(desired,6*z,0,TAU,24,ink,1.5,true)
+	draw_circle(muzzle,2.6*z,accent)
+	if float(state.speed)>.5:
+		var drift:Vector2=_point(eye+_vector(state.velocity).normalized()*100,safe).p
+		draw_arc(drift,5*z,0,TAU,20,quiet,1.5,true)
+		draw_line(drift+Vector2(-13,0)*z,drift+Vector2(-5,0)*z,quiet,1.5)
+		draw_line(drift+Vector2(5,0)*z,drift+Vector2(13,0)*z,quiet,1.5)
+	var mission=state.get("mission")
+	var drill=state.get("drill")
+	var goal:String=str(mission.objective) if mission is Dictionary else "击败对手" if state.sortieMode=="custom" else "近接演练" if drill is Dictionary and drill.get("encounter") is Dictionary else "驾驶训练" if state.sortieMode=="training" else "自由航行"
+	if drill is Dictionary and drill.get("encounter") is Dictionary:
+		var damage:Dictionary=drill.encounter.player
+		if damage.chest or damage.wrist or damage.drive:
+			goal+="   /   "+("胸甲" if damage.chest else "持械腕" if damage.wrist else "推进匣")+"受损"
+	if res is Dictionary and float(res.hull)<99:
+		goal+="   /   机体 %d%%"%roundi(res.hull)
+	if state.contact:goal+="   /   净空不足"
+	var width:=face.get_string_size(goal,HORIZONTAL_ALIGNMENT_LEFT,-1,small).x
+	_chase_strip(Rect2(Vector2(18,16)*z,Vector2(width+28*z,32*z)))
+	_say(goal,Vector2(31,39)*z,accent if state.contact else ink,small)
 
 func _draw_target(safe: Rect2, zoom: float, font_size: int, tactical: bool) -> void:
 	var position_data: Array = state.target[1]

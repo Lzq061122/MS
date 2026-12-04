@@ -14,22 +14,27 @@ func run():
 	while g.state.is_empty():await process_frame
 	g.set_process(false)
 	g.set_physics_process(false)
-	for view in ["cabin","chase","switch"]:
+	for view in ["cabin","shoulder","tactical","switch"]:
 		await select("custom","station","ms",0)
-		if view=="chase":camera_key()
+		g.rig.chase_tactical=view!="shoulder"
+		if view in ["shoulder","tactical"]:camera_key()
 		var impact:=0
 		var flash:=0
+		var shot_lines:Array=[]
 		for i in 450:
 			if view=="switch" and i in [14,65]:camera_key()
 			await tick({"trigger":true},[["lock",null]] if i==0 else [])
 			for e in g.state.fx:
 				if e.kind=="surface":impact+=1
-				if e.kind=="muzzle":flash+=1
+				if e.kind=="muzzle" and e.get("owner","")!="enemy":
+					flash+=1
+					shot_lines.append([e.position,e.direction])
 			if g.state.battleResult!="":break
 		check(g.state.battleResult=="success",view+" did not finish")
 		check(impact>0 and flash>0,"missing real discharge/contact")
-		results.append({"view":view,"result":g.state.battleResult,"time":g.state.time,"shots":g.state.shots,"hits":g.state.hits,"surfaces":impact,"outlets":flash,"chase_active":g.rig.chase_active})
-	check(results[0].shots==results[1].shots and results[0].hits==results[1].hits and results[0].time==results[1].time,"view changed combat")
+		results.append({"view":view,"result":g.state.battleResult,"time":g.state.time,"shots":g.state.shots,"hits":g.state.hits,"surfaces":impact,"outlets":flash,"chase_active":g.rig.chase_active,"shot_lines":shot_lines})
+	for row in results:
+		check(results[0].shots==row.shots and results[0].hits==row.hits and results[0].time==row.time and results[0].shot_lines==row.shot_lines,"view changed actual muzzle or combat")
 	await select("custom","station","ms",1)
 	var sources:Array=[]
 	for i in 150:

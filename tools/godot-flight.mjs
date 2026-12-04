@@ -378,13 +378,25 @@ class NativeFlight {
     const wing = mission?.wing ?? this.wing?.snapshot() ?? null;
     const cameraContact=this.contactReport(wing);
     const track = flight.sortie ? cameraContact : null;
-    let chaseClear=45;
+    let chaseClear=65;
+    const tactical=this.intent.chaseTactical!==false;
+    let cameraPath=tactical?[.18,.44,1]:[.63,.20,1];
     if(this.intent.chase){
-      const focus=new THREE.Vector3(0,-2.1,0).applyQuaternion(flight.orientation).add(flight.bodyOrigin);
-      const direction=new THREE.Vector3(.24,.27,1).normalize().applyQuaternion(flight.orientation);
-      for(const [x,y] of [[0,0],[.38,0],[-.38,0],[0,.38],[0,-.38]]){
-        const start=new THREE.Vector3(x,y,0).applyQuaternion(flight.orientation).add(focus);
-        chaseClear=Math.min(chaseClear,range.obstacleDistance(start,direction,45));
+      const origin=new THREE.Vector3(0,-2.1,0).applyQuaternion(flight.orientation).add(flight.bodyOrigin);
+      const direction=new THREE.Vector3(),start=new THREE.Vector3();
+      const clearance=path=>{
+        direction.fromArray(path).normalize().applyQuaternion(flight.orientation);
+        let room=65;
+        for(const [x,y] of [[0,0],[.42,0],[-.42,0],[0,.42],[0,-.42]]){
+          start.set(x,y,0).applyQuaternion(flight.orientation).add(origin);
+          room=Math.min(room,range.obstacleDistance(start,direction,65));
+        }
+        return room;
+      };
+      chaseClear=clearance(cameraPath);
+      if(chaseClear<11){
+        const tucked=[.14,.60,1],alternate=clearance(tucked);
+        if(alternate>chaseClear+2.0){cameraPath=tucked;chaseClear=alternate;}
       }
     }
     const waypoint = mission && !mission.threat.active ? mission.navigation : null;
@@ -426,7 +438,7 @@ class NativeFlight {
     this.missionEnded = !!mission?.outcome;
     if (arms.remote.assignment !== null && (this.battleResult || this.missionEnded || range.encounter?.state.outcome))
       arms.remote.recall();
-    return {kind:'frame',opticalVisible:cameraContact?.source==='optical',chaseChecked:!!this.intent.chase,chaseClear,fx:this.fx.splice(0),cockpitInstruments:cockpitTelemetry(flight,this.intent,cabin.panels.reach),map:range.mapId,preset:this.preset,loadout:arms.state.loadout,time:round(this.clock),
+    return {kind:'frame',opticalVisible:cameraContact?.source==='optical',chaseChecked:!!this.intent.chase,chaseClear,cameraPath,fx:this.fx.splice(0),cockpitInstruments:cockpitTelemetry(flight,this.intent,cabin.panels.reach),map:range.mapId,preset:this.preset,loadout:arms.state.loadout,time:round(this.clock),
       sortieMode:this.sortieMode,route:this.route,sortie:flight.sortie?.snapshot() ?? null,mission,
       lesson:this.lesson?.snapshot() ?? null,
       battleResult:this.battleResult,wing,track,fireControl:this.optics.snapshot(),
@@ -451,7 +463,7 @@ class NativeFlight {
       sky:vector(sky.position), planet:planet.visible ? vector(planet.position) : null,
       marks:marks.map(mark => [vector(mark.position),mark.visible]),
       beams:beams.filter(beam=>beam.visible).map(beam=>[vector(beam.position),vector(beam.quaternion),beam.scale.y,beam.material.color.getHex(),beam.material.opacity]),
-      shells:shells.map(shell=>[vector(shell.position),vector(shell.quaternion)])};
+      shells:shells.map(shell=>[vector(shell.position),vector(shell.quaternion),shell.id])};
   }
 }
 

@@ -170,7 +170,13 @@ func map_colors() -> void:
 			for surface in mesh.get_surface_count():
 				if mesh.surface_get_format(surface) & Mesh.ARRAY_FORMAT_COLOR:
 					colored+=1
-					check(part.get_active_material(surface).vertex_color_use_as_albedo,"Disabled vertex colors in "+game.state.map)
+					var paint=part.get_active_material(surface)
+					if paint is ShaderMaterial:
+						check(game.state.map=="reef" and paint.shader==load("res://reef_enamel.gdshader"),"Unexpected map surface shader")
+						var channels=mesh.surface_get_arrays(surface)
+						check(channels[Mesh.ARRAY_TEX_UV]!=null and channels[Mesh.ARRAY_TEX_UV].size()==channels[Mesh.ARRAY_COLOR].size(),"Reef panel coordinates and paint samples must cover the same vertices")
+					else:
+						check(paint is BaseMaterial3D and paint.vertex_color_use_as_albedo,"Disabled vertex colors in "+game.state.map)
 		if game.state.map in ["reef","cylinder"]:
 			check(colored>0,"Missing authored color data in "+game.state.map)
 		print("map=",game.state.map," colored surfaces=",colored)

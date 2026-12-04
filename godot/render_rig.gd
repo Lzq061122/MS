@@ -25,6 +25,7 @@ var diagnostic: SubViewport
 var chase_eye: Camera3D
 var chase_requested := false
 var chase_active := false
+var chase_tactical := true
 var chase_distance := 26.0
 var chase_arm := 26.0
 var disabled_flight:Dictionary={}
@@ -67,6 +68,9 @@ var blade_trail := ImmediateMesh.new()
 var enemy_instance: Node3D
 var escort_ship: Node3D
 var wing_unit: Node3D
+var wing_plumes:Array[Node3D]=[]
+var wing_velocity:=Vector3.ZERO
+var wing_burn:=0.0
 var patrol_scene: Node3D
 var cabin_nodes: Dictionary
 var hull_nodes: Dictionary
@@ -85,13 +89,13 @@ var sortie_assets:=preload("res://sortie_assets.gd").new()
 
 func _ready() -> void:
 	var light := DirectionalLight3D.new()
+	sun=light
+	sun.directional_shadow_max_distance=115
+	sun.shadow_bias=.045
 	light.layers = INTERIOR | EXTERIOR | AIRFRAME | CARRIED | SENSOR_HOUSING
 	light.rotation_degrees = Vector3(-38,-126,0)
 	light.light_color = Color("#fff1d6")
 	light.light_energy = 1.42
-	sun=light
-	sun.directional_shadow_max_distance=115
-	sun.shadow_bias=.045
 	add_child(light)
 	var rim := DirectionalLight3D.new()
 	rim.rotation_degrees = Vector3(18,50,0)
@@ -107,6 +111,13 @@ func _ready() -> void:
 	ambience.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	ambience.ambient_light_color = Color("#a9b9d6")
 	ambience.ambient_light_energy = .54
+	var reflected:=ShaderMaterial.new()
+	reflected.shader=preload("res://orbital_reflection.gdshader")
+	var orbital_sky:=Sky.new()
+	orbital_sky.radiance_size=Sky.RADIANCE_SIZE_128
+	orbital_sky.sky_material=reflected
+	ambience.sky=orbital_sky
+	ambience.reflected_light_source=Environment.REFLECTION_SOURCE_SKY
 	environment.environment = ambience
 	add_child(environment)
 	pilot = Node3D.new()
@@ -283,31 +294,31 @@ func _signal_light(radius: float, tint: Color) -> MeshInstance3D:
 	return marker
 
 
-func _use_mesh_colors(root: Node3D) -> void:
-	for instance in root.find_children("*","MeshInstance3D",true,false):
-		var mesh := instance.mesh as ArrayMesh
-		if mesh == null:
 func style_sector(region:Node3D,id:String)->void:
 	sun.shadow_enabled=(id=="reef" and reef_shadows)
 	if id=="reef" and region:
 		region.add_child(preload("res://reef_lighting.gd").new())
 
-			continue
+func _use_mesh_colors(root: Node3D) -> void:
 	var reef_finish:ShaderMaterial
+	for instance in root.find_children("*","MeshInstance3D",true,false):
+		var mesh := instance.mesh as ArrayMesh
+		if mesh == null:
+			continue
 		for i in mesh.get_surface_count():
 			if not (mesh.surface_get_format(i) & Mesh.ARRAY_FORMAT_COLOR):
 				continue
 			var original := instance.get_active_material(i) as BaseMaterial3D
-			if original == null or original.vertex_color_use_as_albedo:
-				continue
-			if not colored_materials.has(original):
-				var colored := original.duplicate() as BaseMaterial3D
 			if original!=null and original.resource_name=="Reef hull enamel":
 				if reef_finish==null:
 					reef_finish=ShaderMaterial.new()
 					reef_finish.shader=preload("res://reef_enamel.gdshader")
 				instance.set_surface_override_material(i,reef_finish)
 				continue
+			if original == null or original.vertex_color_use_as_albedo:
+				continue
+			if not colored_materials.has(original):
+				var colored := original.duplicate() as BaseMaterial3D
 				colored.vertex_color_use_as_albedo = true
 				colored_materials[original] = colored
 			instance.set_surface_override_material(i,colored_materials[original])
@@ -616,11 +627,11 @@ func apply_frame(frame: Dictionary) -> void:
 		marks.clear()
 		active_map = frame.map
 		stage = _spawn("map-"+active_map,self,EXTERIOR)
+		style_sector(stage,active_map)
 		for i in frame.marks.size():
 			marks.append(_spawn("mark-%s-%d" % [active_map,i],self,EXTERIOR))
 	if frame.loadout != active_loadout:
 		if hull_instance != null:
-		style_sector(stage,active_map)
 			hull_instance.hide()
 			hull_instance.queue_free()
 		active_loadout = frame.loadout
@@ -751,9 +762,10 @@ func update_chase(dt: float) -> void:
 	if next_frame.is_empty() or not is_instance_valid(camera):
 		return
 	var available := maxf(0.0,float(next_frame.get("chaseClear",0.0))-.65)
-	var desired := minf(chase_distance,available)
+	var desired := minf(chase_distance*(1.58 if chase_tactical else .77),available)
+	chase_eye.fov=58.0 if chase_tactical else 65.0
 	chase_arm = minf(available,lerpf(chase_arm,desired,1.0-exp(-8.0*dt)))
-	var active:bool = chase_requested and next_frame.get("chaseChecked",false) and minf(available,chase_arm)>10.0
+	var active:bool = chase_requested and next_frame.get("chaseChecked",false) and minf(available,chase_arm)>8.0
 	if active!=chase_active:
 		chase_active=active
 		if active: chase_eye.make_current()
@@ -775,9 +787,9 @@ func update_chase(dt: float) -> void:
 	if not chase_active:return
 	var up := pilot.global_basis.y.normalized()
 	var anchor := pilot.to_global(Vector3(0,-2.1,0))
-	var aft := (pilot.global_basis * Vector3(.24,.27,1).normalized()).normalized()
+	var aft := (pilot.global_basis * _vector(next_frame.get("cameraPath",[.18,.44,1])).normalized()).normalized()
 	chase_eye.global_position = anchor + aft*chase_arm
-	var focus := anchor-pilot.global_basis.z.normalized()*29.0-up*4.0
+	var focus := anchor-pilot.global_basis.z.normalized()*(25.0 if chase_tactical else 36.0)-up*(4.0 if chase_tactical else 1.2)
 	chase_eye.look_at(focus,up)
 
 
@@ -812,6 +824,25 @@ func _update_friendly_craft(frame: Dictionary) -> void:
 	if wing is Dictionary and wing.get("active",true):
 		if wing_unit == null:
 			wing_unit = _spawn("wing-skate",self,EXTERIOR)
+			var nodes:=_indexed(wing_unit)
+			for k in layout_names.get("wing-skate",{}):
+				if layout_names["wing-skate"][k]!="exhaust":continue
+				var old:Node3D=nodes.get(int(k))
+				if old==null:continue
+				var port:=Node3D.new()
+				old.get_parent().add_child(port)
+				port.transform=old.transform
+				old.hide()
+				for i in 2:
+					var layer:=MeshInstance3D.new()
+					layer.mesh=effects.plume
+					layer.material_override=effects.paints.core if i==0 else effects.paints.halo
+					layer.scale=Vector3(.47,.47,1.15) if i==0 else Vector3(.77,.77,2.15)
+					layer.position.z=.52 if i==0 else .93
+					layer.layers=EXTERIOR
+					layer.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+					port.add_child(layer)
+				wing_plumes.append(port)
 			for side in [-1,1]:
 				var lamp := _signal_light(.15,Color("#6fffd5"))
 				lamp.reparent(wing_unit,false)
@@ -819,6 +850,14 @@ func _update_friendly_craft(frame: Dictionary) -> void:
 				lamp.show()
 		wing_unit.show()
 		_position_craft(wing_unit,wing,dt)
+		var velocity:=_vector(wing.velocity)
+		if dt>0:
+			var burn:=clampf(velocity.distance_to(wing_velocity)/(3.5*dt),0,1)
+			wing_burn=lerpf(wing_burn,burn,1.0-exp(-8.0*dt))
+		wing_velocity=velocity
+		for port in wing_plumes:
+			port.visible=wing_burn>.035
+			port.scale=Vector3(.65+.35*wing_burn,.65+.35*wing_burn,maxf(.04,wing_burn)*1.7)
 	elif wing_unit != null:
 		wing_unit.hide()
 
@@ -840,6 +879,7 @@ func _draw_blade_trail(samples: Array) -> void:
 
 
 func _sync_shells(data: Array) -> void:
+	effects.track_shells(data)
 	while shells.size() < data.size():
 		var projectile := MeshInstance3D.new()
 		var mesh := SphereMesh.new()
@@ -851,22 +891,15 @@ func _sync_shells(data: Array) -> void:
 		projectile.mesh = mesh
 		projectile.material_override = paint
 		projectile.layers = EXTERIOR
-		var tail:=MeshInstance3D.new()
-		var cone:=CylinderMesh.new()
-		cone.top_radius=.015
-		cone.bottom_radius=.15
-		cone.height=.95
-		cone.radial_segments=9
-		tail.mesh=cone
-		var plume:=StandardMaterial3D.new()
-		plume.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
-		plume.albedo_color=Color("#ef9751")
-		tail.material_override=plume
-		tail.rotation.x=PI*.5
-		tail.position.z=.64
-		tail.layers=EXTERIOR
-		tail.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		projectile.add_child(tail)
+		for layer in 2:
+			var tail:=MeshInstance3D.new()
+			tail.mesh=effects.plume
+			tail.material_override=effects.paints.core if layer==0 else effects.paints.halo
+			tail.scale=Vector3(.26,.26,1.15) if layer==0 else Vector3(.46,.46,1.9)
+			tail.position.z=.76 if layer==0 else 1.06
+			tail.layers=EXTERIOR
+			tail.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			projectile.add_child(tail)
 		add_child(projectile)
 		shells.append(projectile)
 	for i in shells.size():
