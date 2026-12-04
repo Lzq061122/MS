@@ -95,4 +95,5 @@ func run():
 	var f:=FileAccess.open(output.path_join("run.json"),FileAccess.WRITE)
 	f.store_string(JSON.stringify({"views":images,"pose":poses,"4k_output":full,"renderer":RenderingServer.get_current_rendering_method()}, "  "))
 	print("GULL_RENDER ",output," ",images.size())
-	quit()
+	studio.queue_free()
+	g._quit_game()

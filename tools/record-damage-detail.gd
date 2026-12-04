@@ -55,8 +55,12 @@ func one_contact(owner:String)->void:
 					outward=part.global_basis.transposed()*direction(e.direction)
 				else:
 					await mark(owner,"contact")
-					# The simulated geometry stays at the genuine impact pose while normal material cooling continues.
-					await create_timer(1.65).timeout
+					# Release the trigger and advance both the flight worker and the renderer at wall time.
+					# Otherwise a frozen ray would remain painted across a supposedly cooled contact.
+					var start:=Time.get_ticks_msec()
+					for j in 34:
+						await tick({})
+						while Time.get_ticks_msec()<start+(j+1)*50:await process_frame
 					await mark(owner,"cooled")
 				break
 			if hit_step>=0 and i>=hit_step:break
@@ -76,6 +80,13 @@ func run():
 	lens.cull_mask=g.rig.EXTERIOR|g.rig.AIRFRAME|g.rig.CARRIED|g.rig.SENSOR_HOUSING
 	lens.near=.08
 	lens.fov=50
+	var inspection_lamp:=OmniLight3D.new()
+	lens.add_child(inspection_lamp)
+	inspection_lamp.position=Vector3(1.8,1.2,-1)
+	inspection_lamp.omni_range=13
+	inspection_lamp.light_color=Color("#e7e9e2")
+	inspection_lamp.light_energy=1.2
+	inspection_lamp.light_cull_mask=lens.cull_mask
 	for owner in ["enemy","player"]:await one_contact(owner)
 	var file:=FileAccess.open(output.path_join("detail.json"),FileAccess.WRITE)
 	file.store_string(JSON.stringify(rows,"  "))

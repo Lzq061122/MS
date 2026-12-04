@@ -71,7 +71,13 @@ def main():
     for _,procs in process['rows']:
         for name,_,time_s in procs:
             cpu[name]=max(cpu.get(name,0),time_s)
-    summary={'presentation_condition':process.get('presentation_condition','visible desktop trial'),
+    launch=process.get('launch_utc')
+    first_draw=next((us for us,event in events if event=='render.after'),None)
+    dock=next((utc for name,_,utc in engine['phases'] if name=='hangar'),None)
+    startup={'launch_to_first_game_draw_s':None if launch is None or first_draw is None else engine['start_utc']+first_draw/1e6-launch,
+             'launch_to_operable_terminal_s':None if launch is None or dock is None else dock-launch,
+             'launch_to_first_observed_display_change_s':None if launch is None or not changes or 'separate_desktop_windows' in process else min(t for t,_ in changes)-launch}
+    summary={'startup':startup,'presentation_condition':process.get('presentation_condition','visible desktop trial'),
              'physical_display_available':'separate_desktop_windows' not in process,
              'trigger_to_ack_ms':trigger_delays,'average_process_cpu_cores':{n:t/runtime for n,t in cpu.items()},
              'label':tag,'refresh_hz':engine['screen_hz'],'report_errors':engine['errors'],'fights':engine['fights'],

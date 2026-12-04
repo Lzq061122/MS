@@ -14,6 +14,7 @@ parser.add_argument('stills',type=Path)
 options=parser.add_mutually_exclusive_group()
 options.add_argument('--inspect',action='store_true')
 options.add_argument('--damage',action='store_true')
+parser.add_argument('--kit',type=Path,help='Run the shipped project and worker, with the external inspection script')
 parser.add_argument('--cases',default='rocket-tactical,rocket-side,rifle-near-shoulder,rifle-cockpit,reef-shoulder,reef-player,reef-cover-cockpit')
 opts=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
@@ -22,9 +23,11 @@ opts.scratch.mkdir(exist_ok=True,parents=True)
 script='record-weapon-inspection' if opts.inspect else 'record-damage-detail' if opts.damage else 'record-live-weapon-sequence'
 log=opts.scratch/(script+'.log')
 env=dict(os.environ,REGZ_ISOLATED_TEST="1",REGZ_COMBAT_FRAMES=str(opts.scratch),REGZ_COMBAT_EVIDENCE=str(opts.stills),REGZ_WEAPON_CASES=opts.cases)
-args=[opts.engine.resolve(),'--path',root/'godot','--resolution','1440x900','--audio-driver','Dummy',
-      '--log-file',log,'--script','res://../tools/'+script+'.gd']
-p=IsolatedProcess(args,root,env)
+project=opts.kit.resolve() if opts.kit else root
+if opts.kit:env['GULL_NODE']=str(project/'runtime/node.exe')
+args=[opts.engine.resolve(),'--path',project/'godot','--resolution','1440x900','--audio-driver','Dummy',
+      '--log-file',log,'--script',root/'tools'/(script+'.gd')]
+p=IsolatedProcess(args,project,env)
 checks=0
 saw_window=False
 start=time.monotonic()
