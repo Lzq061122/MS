@@ -1,4 +1,10 @@
-# 当前项目状态 · 2026-12-04
+# 当前项目状态 · DEV-001 第二版
+
+**DEV-001 为 IN_PROGRESS，第二版 Windows 试玩进入 REVIEW。** 最新可运行版本包含三机统一样板、贯通式整备位、全景驾驶工位、两种外部构图、武器损伤表现及断环交战区。已用全新解压目录从实体菜单复验到返港。[离线包](https://github.com/Lzq061122/MS/releases/download/dev-001-playtest-2.1/Regz-DEV-001-Playtest-2.1-Windows-x64.zip) · [交付报告](outbox/DEV-001.md) · [实机材料](https://github.com/Lzq061122/MS/tree/500ccd68dc1e462c06fe383faa27abfed18e1394/docs/design-review/dev-001-v2)
+
+待负责人试玩评价整体艺术方向、侧视遮挡、远距命中可读性及首次登机停顿。问题 11（核心 P0）开放，R05、R06 维持 REVIEW，R07 维持 PENDING。
+
+## 首版历史交接
 
 **DEV-001 正在执行，首个 Windows 可玩版本已提交审查。** 现在可以从三维机库实体菜单进入新全景舱，使用两种视角与换装后的折肩交战，放飞自主浮游单元，再回舰检修。[执行交付](outbox/DEV-001.md) · [离线试玩](https://github.com/Lzq061122/MS/releases/tag/dev-001-playtest-1) · [实际开发版本](https://github.com/Lzq061122/MS/tree/4a3a9c9eecd7b708c3d1f3a889ac310006958daa) · [证据固定版本](https://github.com/Lzq061122/MS/tree/dcb7448f0f03ede6e7419297b5129ed953e70f84/docs/design-review/dev-001)
 

@@ -24,3 +24,8 @@
 这四项均未导入，分件、骨架层级、UV、PBR 材质、贴图尺寸、LOD 和实际握持关系未验证，适配成本也无法可靠估计。上表的面数是平台计数。文件页的 CC BY 4.0 只覆盖上传者有权授予的作品权益。[四项平台记录](dev-001/A/sketchfab-catalog.json)
 
 **制作判断**。ATLAS 的紧凑重装外形在接近距离就能读出双肩、前臂和胸框。当前纹理中的高频磨损对远景识别帮忙有限，胸口高亮还会与弱点提示竞争。AETHER 的窄身和传感杆可作友机轮廓锚点，白色细腿在明亮背景上需要进一步改善分离度。建议围绕这两台做下一步人工模型优化，具体造型留待负责人审图。
+
+
+## 第二版实际投入使用的资产
+
+沿用首版已登记的 ATLAS / 09、AETHER / 02 与原有砾鸥。三机的功能外盖、识别涂装与检修标识由本项目制作。机库的压力舱肋、检修走道、升降设备、供气车和反射环境均为本项目建模或绘制；通风循环由已登记的 CC0 素材加工。包含贴图、几何、导出脚本与对应的平板、工位、机体及场景运行实现。[模型与面板来源](https://github.com/Lzq061122/MS/blob/fd99753a960d37ef9dddafed36482bbe8315cb3a/assets/fleet/SOURCES.md) · [音频来源](https://github.com/Lzq061122/MS/blob/fd99753a960d37ef9dddafed36482bbe8315cb3a/assets/audio/SOURCES.md) · [机库资产源](https://github.com/Lzq061122/MS/blob/fd99753a960d37ef9dddafed36482bbe8315cb3a/tools/model-service-berth.py) · [三版模型统计](dev-001-v2/fleet/geometry.json)

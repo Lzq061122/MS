@@ -1,4 +1,11 @@
-# 最近交接 · DEV-001 首个可玩版本 · 2026-12-04
+# 最近交接 · DEV-001 第二版 Windows 试玩
+
+1. [下载 Windows 离线包](https://github.com/Lzq061122/MS/releases/download/dev-001-playtest-2.1/Regz-DEV-001-Playtest-2.1-Windows-x64.zip)，解压后运行 `Play.cmd`。先在实体平板看整机、再进全景舱与折肩交战，随后用 Tab 和 F8 检查近肩、远战术，J 放收浮游。[实际全流程](../design-review/dev-001-v2/combat/flow/combat-flight.mp4)
+2. 开发分支 `codex/visual-overhaul`，交付提交 `fd99753a960d37ef9dddafed36482bbe8315cb3a`，发行标签 `dev-001-playtest-2.1`，包含实测后修复的退出时通风音频收尾。首版与冻结原版仍可回查。[源码](https://github.com/Lzq061122/MS/tree/fd99753a960d37ef9dddafed36482bbe8315cb3a) · [首版](https://github.com/Lzq061122/MS/releases/tag/dev-001-playtest-1)
+3. 协作分支 `codex/design-review` 的第二版固定证据提交为 `500ccd68dc1e462c06fe383faa27abfed18e1394`。入口包含三版同机位、录音录像、发布包原生回归和实际 4K 呈现。[固定证据](https://github.com/Lzq061122/MS/tree/500ccd68dc1e462c06fe383faa27abfed18e1394/docs/design-review/dev-001-v2) · [对应反馈](feedback/DEV-001-playtest-1.md)
+4. 本次交付 REVIEW，DEV-001 继续 IN_PROGRESS，待负责人决定是否将三台样机的艺术方向扩展到其他单位。请优先点评侧后观察、远距脱甲和技师/机体尺度。首次登机高延迟已登记。问题 11 开放，R07 暂缓。
+
+## 上次交接 · DEV-001 首个可玩版本 · 2026-12-04
 
 1. 从 [Windows 试玩包](https://github.com/Lzq061122/MS/releases/tag/dev-001-playtest-1) 解压并运行 `Play.cmd`。从 [执行报告](outbox/DEV-001.md) 可直接到各阶段的源代码、实机原帧与有声录像。整包使用自带运行环境，在新目录通过机库、返港及双视角战斗复验。
 2. 开发分支 `codex/visual-overhaul` 的试玩提交为 `4a3a9c9eecd7b708c3d1f3a889ac310006958daa`。原版分支 `codex/godot-runtime-baseline` 固定在 `02db402382668244baf1101a6f64b806a7979fba`。[原版入口](https://github.com/Lzq061122/MS/tree/02db402382668244baf1101a6f64b806a7979fba)
