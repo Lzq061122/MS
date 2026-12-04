@@ -59,3 +59,6 @@
 
 - [CI-021 Agent 尽可能全自动完成](01_CREATIVE_INTENT/CI-021-AGENT-AUTONOMY.md)
 - [DD-005 Agent 自主制作与质量验证闭环（提案）](03_GAME_DESIGN/DD-005-AGENT-AUTOMATION.md)
+
+## V2开发派单
+- [V2-DEV-001 独立工作区与自主制作能力验证](04_DISPATCH/V2-DEV-001-BOOTSTRAP.md)（待本地执行；此前CI/DD保持设计记录性质，不恢复V1任务）
