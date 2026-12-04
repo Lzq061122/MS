@@ -856,7 +856,7 @@ func _process(delta: float) -> void:
 		wall_button.disabled = rig.active_cabin != "panorama"
 		var automatic: bool = running and rig.active_cabin=="panorama" and (state.focus=="limb" or state.pinned=="limb")
 		var show_model: bool = diagnostic and running or automatic or not running and viewing_craft
-		var inspect_hand: bool = running and Input.is_physical_key_pressed(KEY_I) and rig.panels.has("limb")
+		var inspect_hand: bool = running and Input.is_physical_key_pressed(KEY_I) and (rig.panels.has("limb") or rig.service_station != null)
 		diagnostic_rect.visible = show_model and not inspect_hand
 		if running:
 			diagnostic_rect.offset_left = -182 if automatic else 95

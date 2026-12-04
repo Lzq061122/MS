@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Armament, LOADOUTS, WEAPON_LABELS } from '../src/armament.js';
 import { createAirframe } from '../src/airframe.js';
 import { Flight } from '../src/flight.js';
+import { cockpitTelemetry } from '../src/cockpitTelemetry.js';
 import { FlightLesson } from '../src/flightLesson.js';
 import { createRange } from '../src/range.js';
 import { FLIGHT_MAPS } from '../src/flightMaps.js';
@@ -394,7 +395,7 @@ class NativeFlight {
     const litBlade = arms.state.held === 'saber' && arms.state.saberLength > .1;
     if (litBlade) this.hull.meleeTip(flight,true,arms.state.saberLength,this.bladeTip);
     this.missionEnded = !!mission?.outcome;
-    return {kind:'frame',map:range.mapId,preset:this.preset,loadout:arms.state.loadout,time:round(this.clock),
+    return {kind:'frame',cockpitInstruments:cockpitTelemetry(flight,this.intent),map:range.mapId,preset:this.preset,loadout:arms.state.loadout,time:round(this.clock),
       sortieMode:this.sortieMode,route:this.route,sortie:flight.sortie?.snapshot() ?? null,mission,
       lesson:this.lesson?.snapshot() ?? null,
       battleResult:this.battleResult,wing,track,fireControl:this.optics.snapshot(),

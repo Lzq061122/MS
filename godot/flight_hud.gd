@@ -22,6 +22,8 @@ func _process(delta: float) -> void:
 
 
 func _say(text: String, at: Vector2, color: Color, font_size: int, center := false) -> void:
+	if rig.large_type: font_size = roundi(font_size*1.14)
+	if rig.high_contrast: color = color.lightened(.24)
 	if center:
 		at.x -= face.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x * .5
 	draw_string_outline(face,at,text,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,3,Color("#0a1118"))
@@ -65,6 +67,27 @@ func _draw() -> void:
 	var mission = state.get("mission")
 	var lesson = state.get("lesson")
 	var track = state.get("track")
+	if rig.simplified_hud and rig.service_station != null and rig.get("chase_requested") != true and not (lesson is Dictionary):
+		var desired: Vector2 = _point(eye+_vector(state.aim)*100.0,safe).p
+		var muzzle: Vector2 = _point(_vector(state.aimPoint),safe).p
+		draw_arc(desired,7*zoom,0,TAU,28,white,1.5,true)
+		draw_circle(muzzle,2.8*zoom,amber)
+		if tactical and track is Dictionary and track.source=="optical":
+			var contact_mark: Vector2 = _point(_vector(track.position),safe).p
+			draw_arc(contact_mark,13*zoom,PI+.25,PI*1.5-.25,12,teal,1.8,true)
+			draw_arc(contact_mark,13*zoom,.25,PI*.5-.25,12,teal,1.8,true)
+		if state.speed>.15:
+			var drift_pos: Vector2=_point(eye+_vector(state.velocity).normalized()*100.,safe).p
+			draw_arc(drift_pos,5*zoom,0,TAU,16,teal,1.5,true)
+			draw_line(drift_pos-Vector2(13,0)*zoom,drift_pos-Vector2(5,0)*zoom,teal,1.4)
+			draw_line(drift_pos+Vector2(5,0)*zoom,drift_pos+Vector2(13,0)*zoom,teal,1.4)
+		if state.get("sortie") is Dictionary and state.sortie.hull<40:
+			_say("机体受损",Vector2(size.x*.50,size.y*.22),amber,small,true)
+		if mission is Dictionary and mission.navigation.radius>0:
+			var wp:Vector2=_point(_vector(mission.navigation.position),safe).p
+			draw_arc(wp,9*zoom,PI*.25,TAU+PI*.25,4,teal,2,true)
+		if toast_time>0: _say(toast,Vector2(size.x*.5,size.y*.17),white,small,true)
+		return
 	var readout_y := maxf(inset.y,14*zoom+3*(small+4)+small+12) if tactical else inset.y
 	_say("场区速度", Vector2(inset.x,readout_y),teal,small)
 	_say("%.1f m/s" % state.speed,Vector2(inset.x,readout_y+25*zoom),white,large)

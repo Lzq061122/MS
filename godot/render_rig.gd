@@ -24,6 +24,14 @@ var diagnostic_eye: Camera3D
 var diagnostic_image: TextureRect
 var layout_names: Dictionary
 var retro: Array = []
+var service_station: Node3D
+var legacy_panorama := false
+var large_type := false
+var high_contrast := false
+var simplified_hud := false
+var scene_scale := 1.0
+var texture_filter := BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+var current_sortie := ""
 var active_cabin := ""
 var active_map := ""
 var active_enemy := ""
@@ -293,7 +301,22 @@ func _spawn(asset: String, parent: Node3D, layer: int) -> Node3D:
 	parent.add_child(root)
 	_set_layer(root,layer)
 	_use_mesh_colors(root)
+	_filter_branch(root)
 	return root
+
+
+func set_surface_filter(value: int) -> void:
+	if texture_filter == value: return
+	texture_filter = value
+	_filter_branch(self)
+
+func _filter_branch(node: Node) -> void:
+	if node is MeshInstance3D and node.mesh:
+		for surface in node.mesh.get_surface_count():
+			var mat = node.get_active_material(surface)
+			if mat is StandardMaterial3D: mat.texture_filter = texture_filter
+	for child in node.get_children():
+		if child is Node3D: _filter_branch(child)
 
 
 func _pose(changes: Array, nodes: Dictionary) -> void:
@@ -340,6 +363,7 @@ func _texture(mesh: MeshInstance3D, viewport: SubViewport) -> void:
 
 func _switch_cabin(preset: String) -> void:
 	active_cabin = preset
+	service_station = null
 	if cabin_instance != null:
 		cabin_instance.hide()
 		cabin_instance.queue_free()
@@ -371,8 +395,14 @@ func _switch_cabin(preset: String) -> void:
 		var film := ShaderMaterial.new()
 		film.shader = preload("res://panorama.gdshader")
 		film.set_shader_parameter("feed",surround.get_texture())
-		film.set_shader_parameter("show_seams",preset == "panorama")
+		film.set_shader_parameter("show_seams",preset == "panorama" and legacy_panorama)
 		wall.material_override = film
+	if preset == "panorama" and not legacy_panorama:
+		service_station = preload("res://service_cockpit.gd").new()
+		cabin_instance.add_child(service_station)
+		service_station.build(self)
+		_set_monitor_power()
+		return
 	for key in GLASSES:
 		var surface := _named(asset,cabin_nodes,GLASSES[key]) as MeshInstance3D
 		if surface != null:
@@ -547,9 +577,17 @@ func apply_frame(frame: Dictionary) -> void:
 	if planet.visible:
 		planet.position = _vector(frame.planet)
 	_pose(frame.cabPose,cabin_nodes)
+	if service_station != null:
+		var started: bool = get_parent().started
+		var id: String = get_parent().sortie_id
+		if started and not id.is_empty() and id != current_sortie:
+			current_sortie = id
+			service_station.begin("power")
+		service_station.armed = started
+		service_station.update_frame(frame)
 	_pose(frame.hullPose,hull_nodes)
-	if panels.has("limb"):
-		var eye: Camera3D = panels.limb.eye
+	if panels.has("limb") or service_station != null:
+		var eye: Camera3D = panels.limb.eye if panels.has("limb") else null
 		var grip := head_sensor.to_local(primary_handle.global_position)
 		if frame.held in ["rifle","bazooka"]:
 			grip = grip.lerp(head_sensor.to_local(support_handle.global_position),.40)
@@ -575,8 +613,9 @@ func apply_frame(frame: Dictionary) -> void:
 			grip_bearing = grip_bearing.slerp(bearing,1.0-exp(-9.0*elapsed))
 		else:
 			grip_bearing = bearing
-		eye.global_transform = head_sensor.global_transform * Transform3D(Basis(grip_bearing),Vector3.ZERO)
-		panels.limb.viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+		if eye != null:
+			eye.global_transform = head_sensor.global_transform * Transform3D(Basis(grip_bearing),Vector3.ZERO)
+			panels.limb.viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_sync_optics()
 	_pose(frame.enemyPose,enemy_nodes)
 	var warning := float(frame.drill.warning) if frame.drill is Dictionary else 0.0
@@ -691,7 +730,7 @@ func update_displays(delta: float, diagnostic_on: bool, rear: bool, inspect_hand
 		inspection_weight = weight
 		_sync_optics()
 	if wall != null and surround.render_target_update_mode != SubViewport.UPDATE_DISABLED:
-		var dimensions := Vector2i(get_viewport().get_visible_rect().size).max(Vector2i(2,2))
+		var dimensions := Vector2i(get_viewport().get_visible_rect().size * scene_scale).max(Vector2i(2,2))
 		if surround.size != dimensions:
 			surround.size = dimensions
 	panel_clock += delta
