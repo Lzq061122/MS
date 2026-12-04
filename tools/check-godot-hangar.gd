@@ -115,9 +115,9 @@ func run()->void:
 	await click_control(button("驾驶与显示设置"))
 	verify(game.settings_page.visible,"physical tablet click opened settings")
 	var old_sound:bool=game.sound
-	await click_control(button("舱内声音"))
+	await click_control(button("游戏声音"))
 	verify(game.sound!=old_sound,"physical toggle changed actual audio control")
-	await click_control(button("舱内声音"))
+	await click_control(button("游戏声音"))
 	await seconds(.45)
 	await shot("03-settings")
 	await seconds(1.0)

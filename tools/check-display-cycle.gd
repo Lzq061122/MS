@@ -107,6 +107,29 @@ func run():
 	for selection in setting_pairs:
 		selection[0].select(selection[1])
 		selection[0].item_selected.emit(selection[1])
+	var ui:=option_named(game.settings_page,"界面缩放")
+	var prior_ui:=ui.selected
+	ui.select(2)
+	ui.item_selected.emit(2)
+	await delay(.12)
+	var tablet_size:Vector2=game.deck.panel_view.get_visible_rect().size
+	if not tablet_size.is_equal_approx(Vector2(400,469)):errors.append("tablet UI did not scale")
+	var back:BaseButton=game.history_button
+	var uv:Vector2=back.get_global_rect().get_center()/tablet_size
+	var glass:Vector3=game.deck.screen.to_global(Vector3((uv.x-.5)*game.deck.SCREEN_SIZE.x,(.5-uv.y)*game.deck.SCREEN_SIZE.y,0))
+	var pointer:Vector2=game.deck.camera.unproject_position(glass)*game.deck.size/Vector2(game.deck.scene_view.size)
+	for down in [true,false]:
+		var mouse:=InputEventMouseButton.new()
+		mouse.button_index=MOUSE_BUTTON_LEFT
+		mouse.position=pointer
+		mouse.global_position=pointer
+		mouse.pressed=down
+		game.deck._gui_input(mouse)
+	await delay(.06)
+	if game.terminal_page!="home":errors.append("150% physical tablet hit missed back")
+	settings.pressed.emit()
+	ui.select(prior_ui)
+	ui.item_selected.emit(prior_ui)
 	var was_big:bool=big.button_pressed
 	big.button_pressed=not was_big
 	if game.rig.large_type==was_big:errors.append("large text did not apply")

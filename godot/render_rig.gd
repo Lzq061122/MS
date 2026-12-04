@@ -866,7 +866,7 @@ func update_displays(delta: float, diagnostic_on: bool, rear: bool, inspect_hand
 		inspection_weight = weight
 		_sync_optics()
 	if wall != null and surround.render_target_update_mode != SubViewport.UPDATE_DISABLED:
-		var dimensions := Vector2i(get_viewport().get_visible_rect().size * scene_scale).max(Vector2i(2,2))
+		var dimensions := Vector2i(get_viewport().get_texture().get_size() * scene_scale).max(Vector2i(2,2))
 		if surround.size != dimensions:
 			surround.size = dimensions
 	panel_clock += delta

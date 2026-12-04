@@ -27,10 +27,15 @@ static func apply(g:Node,v:Dictionary)->void:
 		if mode!=2:
 			w.borderless=mode==1
 			if w.size!=SIZES[size_id]:w.size=SIZES[size_id]
-	w.content_scale_factor=[1.,1.25,1.5][clampi(int(v.ui),0,2)]
+	var ui_scale:float=[1.,1.25,1.5][clampi(int(v.ui),0,2)]
+	w.content_scale_factor=ui_scale
+	if "deck" in g and g.deck:
+		g.deck.panel_view.size_2d_override=Vector2i((Vector2(g.deck.UI_SIZE)/ui_scale).round())
+		g.deck.panel_view.size_2d_override_stretch=true
 	var ratio:float=SCALES[clampi(int(v.scale),0,3)]
 	w.scaling_3d_scale=ratio
 	g.rig.scene_scale=ratio
+	if "deck" in g and g.deck:g.deck.scene_view.scaling_3d_scale=ratio
 	var aa:int=MSAA[clampi(int(v.msaa),0,2)]
 	w.msaa_3d=aa
 	g.rig.surround.msaa_3d=aa

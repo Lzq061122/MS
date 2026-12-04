@@ -109,7 +109,7 @@ func _ready() -> void:
 
 func _resize_view() -> void:
 	if size.x<2 or size.y<2: return
-	scene_view.size = Vector2i(size)
+	scene_view.size = Vector2i(get_viewport().get_texture().get_size())
 	_pose_console()
 
 func box(parent: Node3D, dimensions: Vector3, point: Vector3, finish: String) -> MeshInstance3D:
@@ -519,12 +519,14 @@ func _process(dt:float)->void:
 	_pose_console()
 
 func screen_point(pixel:Vector2)->Vector2:
-	var centered:=Vector2(pixel.x/UI_SIZE.x-.5,.5-pixel.y/UI_SIZE.y)
-	return camera.unproject_position(screen.to_global(Vector3(centered.x*SCREEN_SIZE.x,centered.y*SCREEN_SIZE.y,0)))
+	var uv:=pixel/panel_view.get_visible_rect().size
+	var centered:=Vector2(uv.x-.5,.5-uv.y)
+	return camera.unproject_position(screen.to_global(Vector3(centered.x*SCREEN_SIZE.x,centered.y*SCREEN_SIZE.y,0)))*size/Vector2(scene_view.size)
 
 func _panel_pixel(p:Vector2)->Vector2:
 	var plane:=Plane(screen.global_basis.z,screen.global_position)
-	var hit=plane.intersects_ray(camera.project_ray_origin(p),camera.project_ray_normal(p))
+	var physical:=p*Vector2(scene_view.size)/size
+	var hit=plane.intersects_ray(camera.project_ray_origin(physical),camera.project_ray_normal(physical))
 	if hit==null:return Vector2(-1,-1)
 	var local:=screen.to_local(hit)
 	return Vector2(.5+local.x/SCREEN_SIZE.x,.5-local.y/SCREEN_SIZE.y)*Vector2(UI_SIZE)
@@ -547,8 +549,9 @@ func _gui_input(event:InputEvent)->void:
 		if not pointer_on:panel_view.notify_mouse_entered()
 		pointer_on=true
 		var forwarded:=event.duplicate() as InputEventMouse
-		forwarded.position=p
-		forwarded.global_position=p
+		var ui_position:=p*panel_view.get_visible_rect().size/Vector2(UI_SIZE)
+		forwarded.position=ui_position
+		forwarded.global_position=ui_position
 		panel_view.push_input(forwarded,true)
 		accept_event()
 	elif pointer_on:
