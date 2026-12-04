@@ -39,6 +39,17 @@ var report_page: VBoxContainer
 var history_page: VBoxContainer
 var history_items: VBoxContainer
 var hangar_panel: PanelContainer
+var deck: Control
+var home_page: VBoxContainer
+var settings_page: VBoxContainer
+var fitting_page: VBoxContainer
+var terminal_title: Label
+var home_status: Label
+var mission_field: OptionButton
+var exit_confirm: ConfirmationDialog
+var terminal_page := "home"
+var standard_menu := false
+var cockpit_preview := false
 var start_actions: VBoxContainer
 var history_button: Button
 var report_title: Label
@@ -101,11 +112,22 @@ func _ready() -> void:
 	diagnostic_rect.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	diagnostic_rect.hide()
 	layers.add_child(diagnostic_rect)
+	deck = preload("res://carrier_hangar.gd").new()
+	deck.face = face
+	deck.mechanism_cue.connect(_play)
+	layers.add_child(deck)
 	menu = Control.new()
+	menu.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	menu.theme = theme_ui
 	layers.add_child(menu)
 	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_menu()
+	_terminal_mount()
+	if ResourceLoader.exists("res://flight_settings.gd"):
+		var options = load("res://flight_settings.gd")
+		if options != null:
+			options.apply_saved(self)
+			options.build(settings_page,self)
 	_load_audio()
 	bridge = Bridge.new()
 	bridge.received.connect(_received)
@@ -125,6 +147,21 @@ func _button(line: String, handler: Callable) -> Button:
 	var b := Button.new()
 	b.text = line
 	b.custom_minimum_size.y = 39
+	var panel:=StyleBoxFlat.new()
+	panel.bg_color=Color("#20383a")
+	panel.border_color=Color("#47706a")
+	panel.set_border_width_all(1)
+	panel.border_width_left=3
+	panel.content_margin_left=14
+	panel.content_margin_right=12
+	b.add_theme_stylebox_override("normal",panel)
+	var lit:=panel.duplicate() as StyleBoxFlat
+	lit.bg_color=Color("#34564e")
+	lit.border_color=Color("#c3d9bb")
+	b.add_theme_stylebox_override("hover",lit)
+	var down:=lit.duplicate() as StyleBoxFlat
+	down.bg_color=Color("#426653")
+	b.add_theme_stylebox_override("pressed",down)
 	b.pressed.connect(handler)
 	return b
 
@@ -173,12 +210,12 @@ func _build_menu() -> void:
 	tint.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hangar_panel = PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#101e26f8")
+	style.bg_color = Color("#14282c")
 	style.border_color = Color("#3e5a60")
 	style.set_border_width_all(1)
-	style.border_width_top = 3
-	style.content_margin_left = 16
-	style.content_margin_right = 16
+	style.border_width_top = 4
+	style.content_margin_left = 22
+	style.content_margin_right = 22
 	style.content_margin_top = 12
 	style.content_margin_bottom = 12
 	hangar_panel.add_theme_stylebox_override("panel",style)
@@ -189,10 +226,11 @@ func _build_menu() -> void:
 	shell.add_theme_constant_override("separation",8)
 	hangar_panel.add_child(shell)
 	var heading := _row(shell)
-	var title := _label("砾鸥  /  机库",27,Color("#edf4ee"))
+	var title := _label("砾港   /   整备控制",26,Color("#edf4ee"))
+	terminal_title=title
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_child(title)
-	history_button = _button("飞行履历",_toggle_history)
+	history_button = _button("返回平板",_terminal_back)
 	heading.add_child(history_button)
 	status = _label("启动飞控中",14,Color("#9edaca"))
 	shell.add_child(status)
@@ -204,6 +242,39 @@ func _build_menu() -> void:
 	var pages := VBoxContainer.new()
 	pages.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(pages)
+	home_page = _page(pages)
+	home_page.add_theme_constant_override("separation",13)
+	home_page.add_child(_label("砾鸥",34,Color("#eef3e8")))
+	home_status=_wrapped("砾鸥  /  近接配装",18,Color("#a1c5bb"))
+	home_page.add_child(home_status)
+	for action in [["任务调度","sortie"],["机体与装备","fitting"],["驾驶与显示设置","settings"],["飞行履历","history"]]:
+		var button:=_button(action[0],_terminal_select.bind(action[1]))
+		button.custom_minimum_size.y=55
+		button.alignment=HORIZONTAL_ALIGNMENT_LEFT
+		button.add_theme_font_size_override("font_size",20)
+		home_page.add_child(button)
+	var leave:=_button("退出游戏",_confirm_exit)
+	var utilities:=_row(home_page)
+	leave.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	utilities.add_child(leave)
+	var access:=_button("传统菜单模式  ·  F10",_toggle_standard)
+	access.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	utilities.add_child(access)
+	settings_page=_page(pages)
+	settings_page.add_child(_label("驾驶与显示设置",22,Color("#dfede1")))
+	var audio_toggle:=CheckButton.new()
+	audio_toggle.text="舱内声音"
+	audio_toggle.button_pressed=sound
+	audio_toggle.toggled.connect(func(value:bool): sound=value)
+	settings_page.add_child(audio_toggle)
+	var screen_toggle:=_button("传统菜单 / 实体平板 · F10",_toggle_standard)
+	settings_page.add_child(screen_toggle)
+	fitting_page=_page(pages)
+	fitting_page.add_child(_label("砾鸥   /   挂载整备",23,Color("#dfede1")))
+	mission_field=_choice(fitting_page,"武器架配置",_select_fitting)
+	mission_field.add_item("近接  /  步枪、军刀、系索锤与左盾")
+	mission_field.add_item("远端  /  步枪、肩筒及三台浮游单元")
+	fitting_page.add_child(_button("绕行检查停泊机体",_inspect_airframe))
 	launch_fields = _page(pages)
 	mode_choice = TabBar.new()
 	mode_choice.tab_alignment = TabBar.ALIGNMENT_CENTER
@@ -242,7 +313,7 @@ func _build_menu() -> void:
 	wall_button = _button("查看熄屏舱体",_toggle_wall)
 	wall_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	preview.add_child(wall_button)
-	var model_button := _button("机体预览",func(): viewing_craft = not viewing_craft)
+	var model_button := _button("机体环视",_inspect_airframe)
 	model_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	preview.add_child(model_button)
 	assist_choice = _choice(launch_fields,"姿态辅助",_setup_changed)
@@ -267,7 +338,7 @@ func _build_menu() -> void:
 	guide.hide()
 	start_actions = VBoxContainer.new()
 	shell.add_child(start_actions)
-	start_button = _button("进入驾驶舱",_start)
+	start_button = _button("登机出击",_start)
 	start_button.custom_minimum_size.y = 41
 	start_button.modulate = Color("#c7f4e1")
 	start_button.disabled = true
@@ -280,17 +351,79 @@ func _build_menu() -> void:
 	var help_button := _button("驾驶手册 · H",_toggle_help)
 	help_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nav.add_child(help_button)
+	exit_confirm=ConfirmationDialog.new()
+	exit_confirm.title="结束值勤"
+	exit_confirm.dialog_text="退出砾鸥并关闭游戏？"
+	exit_confirm.ok_button_text="退出"
+	exit_confirm.cancel_button_text="继续整备"
+	exit_confirm.confirmed.connect(func(): get_tree().quit())
+	menu.add_child(exit_confirm)
 	_selection_locked()
+	_show_pages()
 	_layout_hangar()
 
 
 func _layout_hangar() -> void:
+	if hangar_panel.get_parent()==deck.panel_view:
+		hangar_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		return
+	hangar_panel.anchor_left=0
+	hangar_panel.anchor_top=0
+	hangar_panel.anchor_right=0
+	hangar_panel.anchor_bottom=1
 	var margin := 12.0 if menu.size.y < 650 else 24.0
 	hangar_panel.offset_left = margin
 	hangar_panel.offset_right = minf(448,menu.size.x-margin)
 	hangar_panel.offset_top = margin
 	hangar_panel.offset_bottom = -margin
 
+
+func _terminal_mount() -> void:
+	var physical: bool=deck.enabled and not standard_menu
+	deck.terminal_requested=physical
+	var target: Node=deck.panel_view if physical else menu
+	if hangar_panel.get_parent()!=target:
+		hangar_panel.reparent(target,false)
+	hangar_panel.show()
+	_layout_hangar()
+	menu.get_child(0).visible=not physical
+
+func _toggle_standard()->void:
+	standard_menu=not standard_menu
+	if standard_menu and deck.inspection: deck.end_inspection()
+	_terminal_mount()
+	_show_pages()
+
+func _confirm_exit()->void:
+	exit_confirm.popup_centered()
+
+func _inspect_airframe()->void:
+	if not started and deck.enabled:
+		if standard_menu:_toggle_standard()
+		deck.inspect()
+	else:
+		viewing_craft=not viewing_craft
+
+func _terminal_back()->void:
+	if started and sortie_report.is_empty():
+		terminal_page="sortie"
+	else:
+		terminal_page="home"
+	history_open=false
+	guide.hide()
+	_show_pages()
+
+func _terminal_select(next:String)->void:
+	terminal_page=next
+	history_open=next=="history"
+	if history_open:_load_history()
+	guide.hide()
+	_show_pages()
+
+func _select_fitting(index:int)->void:
+	if started or arm_choice.disabled:return
+	arm_choice.select(index)
+	_setup_changed(index)
 
 func _bridge_failed(message: String) -> void:
 	_pause()
@@ -322,6 +455,11 @@ func _received(packet: Dictionary) -> void:
 			var previous := state
 			state = packet
 			rig.apply_frame(packet)
+			if not started or not sortie_report.is_empty():
+				deck.set_craft(rig.hull_instance,packet.loadout)
+				home_status.text="%s\n%s　·　%s" % ["近接配装" if packet.loadout=="close" else "远端配装",MODE_NAMES[mode_choice.current_tab],maps[map_choice.selected][1]]
+				mission_field.select(arm_choice.selected)
+				mission_field.disabled=arm_choice.disabled
 			hud.state = packet
 			start_button.disabled = not sortie_report.is_empty()
 			if not started:
@@ -430,11 +568,22 @@ func _select_session() -> void:
 
 
 func _show_pages() -> void:
-	launch_fields.visible = not history_open and not guide.visible and sortie_report.is_empty()
-	report_page.visible = not history_open and not guide.visible and not sortie_report.is_empty()
-	history_page.visible = history_open
-	history_button.text = "返回" if history_open else "飞行履历"
-	start_actions.visible = not history_open and sortie_report.is_empty()
+	var normal:bool=sortie_report.is_empty() and not guide.visible and not history_open
+	var paused:bool=started and sortie_report.is_empty()
+	home_page.visible=normal and terminal_page=="home" and not paused
+	settings_page.visible=normal and terminal_page=="settings"
+	fitting_page.visible=normal and terminal_page=="fitting" and not paused
+	launch_fields.visible=normal and (terminal_page=="sortie" or paused and not settings_page.visible)
+	report_page.visible=not history_open and not guide.visible and not sortie_report.is_empty()
+	history_page.visible=history_open
+	history_button.visible=history_open or guide.visible or terminal_page!="home" and not paused
+	start_actions.visible=sortie_report.is_empty() and not history_open and not guide.visible and not settings_page.visible
+	if home_page.visible:
+		terminal_title.text="砾港   /   整备控制"
+	elif report_page.visible:
+		terminal_title.text="砾港   /   返港记录"
+	else:
+		terminal_title.text="砾港   /   驾驶终端"
 
 
 func _toggle_help() -> void:
@@ -456,10 +605,25 @@ func _toggle_history() -> void:
 
 
 func _toggle_wall() -> void:
+	if cockpit_preview:
+		cockpit_preview=false
+		rig.set_wall_dark(false)
+		wall_button.text="查看熄屏舱体"
+		deck.open_deck()
+		_terminal_mount()
+		return
 	if rig.active_cabin != "panorama":
 		return
-	rig.set_wall_dark(not rig.wall_dark)
-	wall_button.text = "恢复环幕外景" if rig.wall_dark else "查看熄屏舱体"
+	if deck.enabled and not started:
+		cockpit_preview=true
+		deck.stow()
+		rig.show()
+		_terminal_mount()
+		rig.set_wall_dark(true)
+		wall_button.text="返回整备平板"
+	else:
+		rig.set_wall_dark(not rig.wall_dark)
+		wall_button.text="恢复环幕外景" if rig.wall_dark else "查看熄屏舱体"
 
 
 func _start() -> void:
@@ -482,9 +646,18 @@ func _start() -> void:
 	shot = false
 	guide.hide()
 	_selection_locked()
+	cockpit_preview=false
+	wall_button.text="查看熄屏舱体"
 	rig.set_wall_dark(false)
 	menu.hide()
 	hud.show()
+	if deck.enabled:
+		if standard_menu:
+			deck.stow()
+		else:
+			deck.board()
+		_terminal_mount()
+	rig.show()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_play("button")
 	for tone in ambience.values():
@@ -498,6 +671,9 @@ func _pause() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	commands.clear()
 	shot = false
+	deck.stow()
+	terminal_page="sortie"
+	_terminal_mount()
 	menu.show()
 	hud.hide()
 	start_button.text = "继续驾驶"
@@ -582,6 +758,10 @@ func _finish_sortie(outcome: String, detail: String) -> void:
 	retry_button.text = "整备后再次出击 · 回车" if tactical else "再飞一次 · 回车"
 	report_service.text = "返回机库后修复机体，并补充推进剂、能量和武装。" if tactical else "飞行记录已归入本机履历。"
 	status.text = "出击结算"
+	deck.mark_return(true)
+	deck.open_deck()
+	deck.set_craft(rig.hull_instance,state.loadout)
+	_terminal_mount()
 	if not _write_record():
 		report_service.text = "履历写入失败，归库时将重试。"
 	_show_pages()
@@ -649,7 +829,11 @@ func _reset() -> void:
 	rear = false
 	viewing_craft = false
 	reset_button.hide()
-	start_button.text = "进入驾驶舱"
+	start_button.text = "登机出击"
+	deck.mark_return(false)
+	terminal_page="home"
+	deck.open_deck()
+	_terminal_mount()
 	_show_pages()
 	_select_session()
 
@@ -662,6 +846,12 @@ func _notification(what: int) -> void:
 
 
 func _process(delta: float) -> void:
+	if deck.enabled and not running:
+		diagnostic_rect.hide()
+		rig.hide()
+		rig.surround.render_target_update_mode=SubViewport.UPDATE_DISABLED
+		return
+	if not rig.visible:rig.show()
 	if not state.is_empty():
 		wall_button.disabled = rig.active_cabin != "panorama"
 		var automatic: bool = running and rig.active_cabin=="panorama" and (state.focus=="limb" or state.pinned=="limb")
@@ -715,8 +905,39 @@ func _physics_process(delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(deck) and deck.enabled and deck.powered and not standard_menu and not running and event is InputEventKey and not event.pressed:
+		var released: int=event.physical_keycode if event.physical_keycode!=0 else event.keycode
+		if released in [KEY_TAB,KEY_DOWN,KEY_UP,KEY_LEFT,KEY_RIGHT,KEY_SPACE,KEY_ENTER,KEY_KP_ENTER] and sortie_report.is_empty():
+			deck.panel_view.push_input(event.duplicate(),true)
+			get_viewport().set_input_as_handled()
+			return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+		if key==KEY_ESCAPE and cockpit_preview:
+			_toggle_wall()
+			get_viewport().set_input_as_handled()
+			return
+		if deck.powered and not standard_menu and not running:
+			for choice in hangar_panel.find_children("*","OptionButton",true,false):
+				if choice.get_popup().visible and key==KEY_ESCAPE:
+					choice.get_popup().hide()
+					get_viewport().set_input_as_handled()
+					return
+			if key in [KEY_TAB,KEY_DOWN,KEY_UP,KEY_LEFT,KEY_RIGHT,KEY_SPACE,KEY_ENTER,KEY_KP_ENTER] and sortie_report.is_empty():
+				deck.panel_view.push_input(event.duplicate(),true)
+				get_viewport().set_input_as_handled()
+				return
+		if deck.enabled and key in [KEY_ESCAPE,KEY_SPACE] and deck.skip():
+			get_viewport().set_input_as_handled()
+			return
+		if key==KEY_F10 and not running:
+			_toggle_standard()
+			get_viewport().set_input_as_handled()
+			return
+		if deck.enabled and not running and key==KEY_ESCAPE and (terminal_page!="home" or guide.visible):
+			_terminal_back()
+			get_viewport().set_input_as_handled()
+			return
 		match key:
 			KEY_ENTER,KEY_KP_ENTER:
 				if not history_open and not sortie_report.is_empty():
@@ -730,6 +951,8 @@ func _input(event: InputEvent) -> void:
 				elif guide.visible:
 					guide.hide()
 					_show_pages()
+				elif started and sortie_report.is_empty():
+					_start()
 			KEY_P:
 				if running:
 					_pause()
