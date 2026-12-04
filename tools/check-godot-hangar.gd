@@ -105,6 +105,9 @@ func berth_layout()->void:
 	for i in points.size():screen_area+=points[i].cross(points[(i+1)%points.size()])
 	screen_area=absf(screen_area)*.5/root.get_visible_rect().get_area()
 	verify(screen_area<.26,"at rest the physical screen occupies %.1f%% of the frame"%[screen_area*100])
+	if not is_instance_valid(deck.craft):
+		verify(false,"the worker provided an inspectable airframe")
+		return
 	var lowest:=INF
 	for piece in deck.craft.find_children("*","MeshInstance3D",true,false):
 		if not piece.mesh or not piece.is_visible_in_tree():continue
@@ -230,4 +233,14 @@ func run()->void:
 	if not output_dir.is_empty():
 		var logbook:=FileAccess.open(output_dir.path_join("flow.json"),FileAccess.WRITE)
 		logbook.store_string(JSON.stringify(log_rows,"  "))
-	quit(1 if failed else 0)
+	if failed:
+		quit(1)
+		return
+	game._confirm_exit()
+	var dialog:ConfirmationDialog=game.exit_confirm
+	await process_frame
+	dialog.get_ok_button().pressed.emit()
+	await process_frame
+	if not game.quitting:
+		push_error("Confirm did not enter the normal shutdown path")
+		quit(1)

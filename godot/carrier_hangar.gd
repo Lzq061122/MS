@@ -453,6 +453,9 @@ func install_ventilation()->void:
 	if enabled:ventilation.play()
 
 func _exit_tree()->void:
+	silence_ventilation()
+
+func silence_ventilation()->void:
 	if ventilation:
 		ventilation.stop()
 		ventilation.stream=null

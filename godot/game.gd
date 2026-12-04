@@ -47,6 +47,7 @@ var terminal_title: Label
 var home_status: Label
 var home_mission: Label
 var home_action_slot: VBoxContainer
+var quitting := false
 var mission_field: OptionButton
 var exit_confirm: ConfirmationDialog
 var terminal_page := "home"
@@ -168,6 +169,7 @@ func _ready() -> void:
 			options.build(settings_page,self)
 	_load_audio()
 	deck.install_ventilation()
+	get_tree().auto_accept_quit=false
 	bridge = Bridge.new()
 	bridge.received.connect(_received)
 	bridge.failed.connect(_bridge_failed)
@@ -426,7 +428,7 @@ func _build_menu() -> void:
 	exit_confirm.dialog_text="退出砾鸥并关闭游戏？"
 	exit_confirm.ok_button_text="退出"
 	exit_confirm.cancel_button_text="继续整备"
-	exit_confirm.confirmed.connect(func(): get_tree().quit())
+	exit_confirm.confirmed.connect(_quit_game)
 	menu.add_child(exit_confirm)
 	_selection_locked()
 	_show_pages()
@@ -463,6 +465,19 @@ func _toggle_standard()->void:
 	if standard_menu and deck.inspection: deck.end_inspection()
 	_terminal_mount()
 	_show_pages()
+
+func _quit_game()->void:
+	if quitting:return
+	quitting=true
+	set_process(false)
+	set_physics_process(false)
+	deck.silence_ventilation()
+	_stop_audio()
+	# AudioServer releases a stopped playback on its next mix. Leave the tree
+	# running through the output buffer before ending the native application.
+	var drain:=clampf(AudioServer.get_output_latency()+.06,.08,.20)
+	await get_tree().create_timer(drain,true,false,true).timeout
+	get_tree().quit()
 
 func _confirm_exit()->void:
 	exit_confirm.popup_centered()
@@ -502,6 +517,7 @@ func _bridge_failed(message: String) -> void:
 
 
 func _received(packet: Dictionary) -> void:
+	if quitting:return
 	match packet.kind:
 		"ready":
 			maps = packet.maps
@@ -938,6 +954,9 @@ func _reset() -> void:
 
 
 func _notification(what: int) -> void:
+	if what==NOTIFICATION_WM_CLOSE_REQUEST and is_inside_tree():
+		_quit_game()
+		return
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		restarting = false
 		if running:
