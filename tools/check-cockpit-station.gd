@@ -25,7 +25,26 @@ func tick(control:Dictionary={},cmd:Array=[],look:=false,motion:=Vector2.ZERO):
 func capture(id:String):
 	for j in 3:await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(dest.path_join(id+".png"))
+	if id in ["normal","damage"]:
+		for i in 3:
+			var view:SubViewport=g.rig.service_station.screens[i][1]
+			view.get_texture().get_image().save_png(dest.path_join(id+"-"+["nav","systems","fire"][i]+".png"))
 	print("SHOT ",id," ",g.state.time)
+
+func control_close(station:Node3D,category:String):
+	var cam:=Camera3D.new()
+	cam.near=.013
+	cam.fov=49
+	cam.cull_mask=g.rig.INTERIOR
+	g.rig.pilot.add_child(cam)
+	cam.position=Vector3(-.51,-.12,-.405)
+	cam.look_at(station.devices.comms.global_position.lerp(station.left_hand.global_position,.28))
+	cam.make_current()
+	g.hud.hide()
+	await capture("press-"+category)
+	g.rig.camera.make_current()
+	g.hud.show()
+	cam.queue_free()
 
 func run():
 	root.unfocusable=true
@@ -94,6 +113,8 @@ func run():
 		g._set_loop("cabin",.13)
 		g._set_loop("rocket",g.state.thrust*.35)
 		var station=g.rig.service_station
+		if OS.get_environment("GULL_CAB_CONTACT")=="1" and i in [3,5,7,12]:
+			await control_close(station,str(i))
 		for e in station.arm_errors.values():max_error=maxf(max_error,e)
 		if station.active_touch_error>=0:best_touch=station.active_touch_error if best_touch<0 else minf(best_touch,station.active_touch_error)
 		metrics.append({"game_s":g.state.time,"hull":g.state.sortie.hull,"event":station.task,"contact_m":station.active_touch_error,"bone_error":station.arm_errors.duplicate(),"weapon":g.state.weapon,"shots":g.state.shots,"sounds":g.state.sounds,"instrument":g.state.cockpitInstruments})
@@ -107,7 +128,8 @@ func run():
 			var time:float=(Time.get_ticks_usec()-begin)/1000000.
 			root.get_texture().get_image().save_jpg(movie_path.path_join("%04d.jpg"%i),.91)
 			frame_times.append(time)
-		await create_timer(.055).timeout
+		var remaining:float=(begin+(i+1)*100000-Time.get_ticks_usec())/1000000.
+		if remaining>.001:await create_timer(remaining,true,false,true).timeout
 	rec.set_recording_active(false)
 	var sound=rec.get_recording()
 	if sound:sound.save_to_wav(dest.path_join("station-audio.wav"))

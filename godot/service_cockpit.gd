@@ -1,12 +1,15 @@
 extends Node3D
 
 const SCREEN=preload("res://cockpit_screen.gd")
-const INK=Color("#27343a")
-const PAINT=Color("#75877e")
+const INK=Color("#27363f")
+const PAINT=Color("#8498a3")
 const STEEL=Color("#526166")
 const SEAL=Color("#152326")
 const AMBER=Color("#d79a4c")
 var rig
+var fabric:=ShaderMaterial.new()
+var screen_glass:Array=[]
+var indicators:Dictionary={}
 var screens:Array=[]
 var devices:Dictionary={}
 var arms:Array=[]
@@ -74,13 +77,13 @@ func housing(owner:Node3D,point:Vector3,w:float,h:float,z:float,c:Color)->MeshIn
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var layers:Array=[]
 	for j in 3:
-		var inset:=.012 if j==2 else 0.
+		var inset:=minf(.012,minf(w,h)*.14) if j==2 else 0.
 		var x:=w*.5-inset
 		var y:=h*.5-inset
 		var a:=minf(.044,minf(x,y)*.23)
 		var contour:=[Vector2(-x+a,-y),Vector2(x-a,-y),Vector2(x,-y+a),Vector2(x,y-a),Vector2(x-a,y),Vector2(-x+a,y),Vector2(-x,y-a),Vector2(-x,-y+a)]
 		var vertices:Array[Vector3]=[]
-		for p in contour:vertices.append(Vector3(p.x,p.y,[-z*.5,z*.5-.012,z*.5][j]))
+		for p in contour:vertices.append(Vector3(p.x,p.y,[-z*.5,z*.5-minf(.012,z*.25),z*.5][j]))
 		layers.append(vertices)
 	for j in 2:
 		for k in 8:
@@ -117,8 +120,8 @@ func glass(owner:Node3D,code:int,at:Vector3,yaw:float,pitch:float,w:float)->void
 	pod.position=at
 	pod.rotation=Vector3(pitch,yaw,0)
 	var h:=w*288./512.
-	housing(pod,Vector3(0,0,-.019),w+.07,h+.075,.082,PAINT)
-	housing(pod,Vector3(0,0,.013),w+.026,h+.022,.034,INK)
+	housing(pod,Vector3(0,-.006,-.019),w+.047,h+.048,.095,PAINT)
+	housing(pod,Vector3(0,0,.013),w+.018,h+.018,.031,INK)
 	var vp:=SubViewport.new()
 	vp.size=Vector2i(512,288)
 	vp.disable_3d=true
@@ -135,12 +138,12 @@ func glass(owner:Node3D,code:int,at:Vector3,yaw:float,pitch:float,w:float)->void
 	m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	var q:=QuadMesh.new()
 	q.size=Vector2(w,h)
-	part(pod,q,m,Vector3(0,0,.032))
+	screen_glass.append(part(pod,q,m,Vector3(0,0,.032)))
 	screens.append([screen,vp])
 	for side in [-1,1]:
-		box(pod,Vector3(side*(w*.5+.019),0,.026),Vector3(.009,h*.43,.012),STEEL)
-		rod(pod,Vector3(side*w*.34,-h*.5-.019,-.06),Vector3(side*w*.34,-h*.5-.019,.021),.009,STEEL)
-	engraved(pod,Vector3(0,-h*.5-.022,.024),["NAVIGATION  /  01","POWER DISTRIBUTION  /  02","FIRE CONTROL  /  03"][code],.011,Color("#d4dece"))
+		for y in [-1.,1.]:
+			rod(pod,Vector3(side*(w*.5+.011),y*h*.42,.014),Vector3(side*(w*.5+.011),y*h*.42,.033),.0043,STEEL)
+	engraved(pod,Vector3(0,-h*.5-.022,.024),["航迹  •  NAV","配电  •  SYS","火控  •  FCS"][code],.011,Color("#d4dece"))
 
 func build(target)->void:
 	rig=target
@@ -149,65 +152,45 @@ func build(target)->void:
 	for n in ["pilot","seatCushions","panoramicDisplayWall"]:
 		var obj:Node3D=rig._named("cab-panorama",rig.cabin_nodes,n)
 		if obj:rig._set_layer(obj,1)
-	# Segmented overhead ring carries the display liner; the central strip houses the cabin light.
-	var brow:=housing(self,Vector3(0,.59,-1.02),1.20,.075,.12,INK)
-	brow.rotation.x=.20
-	box(brow,Vector3(0,-.022,.071),Vector3(.43,.009,.014),Color("#dfd6b1"))
-	engraved(brow,Vector3(-.35,-.002,.071),"MS / 砾鸥",.022,Color("#d4ddd2"))
-	for side in [-1.,1.]:
-		var corner:=housing(self,Vector3(side*.709,.521,-.986),.36,.110,.125,PAINT)
-		corner.rotation.z=-side*.39
-		engraved(corner,Vector3(0,.011,.065),"OPTICAL BUS" if side<0 else "CABIN PRESS",.014,INK)
-		for j in 4:
-			box(corner,Vector3(-.08+.045*j,-.025,.064),Vector3(.028,.008,.009),INK)
-		rod(self,Vector3(side*.81,.445,-.979),Vector3(side*.985,.244,-.883),.029,STEEL)
-		rod(self,Vector3(side*.817,.443,-.947),Vector3(side*.99,.242,-.851),.014,AMBER)
-	# Enclosure ribs are outside the glass, the observer sees their service trims at its edge.
-	for side in [-1.,1.]:
-		var chain:=[Vector3(side*.42,.66,-.86),Vector3(side*.83,.52,-.74),Vector3(side*1.02,.13,-.58),Vector3(side*.99,-.44,-.49),Vector3(side*.71,-.72,-.36)]
-		for i in range(chain.size()-1):
-			rod(self,chain[i],chain[i+1],.039,INK)
-			rod(self,chain[i]+Vector3(0,-.019,.026),chain[i+1]+Vector3(0,-.019,.026),.012,STEEL)
-		var wing:=housing(self,Vector3(side*.75,-.50,-.48),.42,.21,.24,PAINT)
-		wing.rotation=Vector3(-.45,side*-.41,side*-.14)
-		rod(self,Vector3(side*.72,-.56,-.76),Vector3(side*.46,-.65,-.38),.036,STEEL)
-		rod(self,Vector3(side*.46,-.65,-.38),Vector3(side*.45,-.50,.20),.031,INK)
-		box(self,Vector3(side*.35,-.66,-.59),Vector3(.17,.025,.56),INK)
-		var seat:=housing(self,Vector3(side*.32,-.34,.14),.09,.39,.31,SEAL)
-		seat.rotation.z=-side*.14
-		rod(self,Vector3(side*.31,-.62,.22),Vector3(side*.42,.18,.33),.034,STEEL)
-		rod(self,Vector3(side*.40,.18,.35),Vector3(side*.44,.36,.71),.025,AMBER)
+	fabric.shader=preload("res://cockpit_fabric.gdshader")
+	head_mount=Node3D.new()
+	add_child(head_mount)
+	var fittings=preload("res://cockpit_fittings.gd").new(self)
+	fittings.make_deck()
 	hatch=housing(self,Vector3(0,.12,.84),.76,.90,.085,PAINT)
 	hatch.rotation.y=PI
 	engraved(hatch,Vector3(0,.24,.045),"CREW ACCESS",.042,INK)
 	box(hatch,Vector3(0,.03,.065),Vector3(.25,.03,.025),AMBER)
 	for s in [-1.,1.]:
 		box(hatch,Vector3(s*.29,0,.052),Vector3(.024,.61,.022),STEEL)
-	var sill:=housing(self,Vector3(0,-.56,-.85),1.13,.13,.18,INK)
-	sill.rotation.x=-.26
-	glass(self,0,Vector3(-.49,-.275,-.98),.34,-.26,.46)
-	glass(self,1,Vector3(0,-.405,-1.02),0.,-.34,.43)
-	glass(self,2,Vector3(.49,-.275,-.98),-.34,-.26,.46)
-	var keyboard:=housing(self,Vector3(-.373,-.316,-.526),.21,.075,.044,INK)
+	glass(self,0,Vector3(-.456,-.362,-1.045),.31,-.40,.44)
+	glass(self,1,Vector3(0,-.411,-1.105),0.,-.38,.432)
+	glass(self,2,Vector3(.456,-.362,-1.045),-.31,-.40,.44)
+	var keyboard:=housing(self,Vector3(-.373,-.338,-.558),.237,.085,.044,INK)
 	keyboard.rotation.x=-.68
 	for i in 4:
 		var cap:=box(keyboard,Vector3(-.072+.048*i,0,.026),Vector3(.035,.031,.009),AMBER if i==0 else PAINT)
 		devices[["power","comms","fault","pin"][i]]=cap
-	engraved(keyboard,Vector3(0,.027,.029),"BUS   COM   ACK   NAV",.011,PAPER_COLOR)
+		var key=devices.keys()[-1]
+		indicators[key]=box(keyboard,Vector3(-.072+.048*i,-.023,.027),Vector3(.021,.005,.005),STEEL)
+	engraved(keyboard,Vector3(0,.029,.029),"电源    通信    告警    导航",.012,PAPER_COLOR)
+	var bus:=housing(self,Vector3(.568,-.392,-.63),.177,.088,.055,INK)
+	bus.rotation=Vector3(-.68,-.31,0)
+	engraved(bus,Vector3(0,.028,.03),"火控    主推",.013,PAPER_COLOR)
+	for i in 2:
+		var key:String=["fire_bus","drive_bus"][i]
+		var x:float=-.04+.08*i
+		box(bus,Vector3(x,0,.031),Vector3(.059,.025,.013),SEAL)
+		indicators[key]=box(bus,Vector3(x,.001,.04),Vector3(.042,.011,.006),STEEL)
+		for j in [-1.,1.]:rod(bus,Vector3(x+j*.031,-.02,.04),Vector3(x+j*.031,.018,.04),.0034,STEEL)
 	var tasksign:=box(self,Vector3(.69,-.245,-.74),Vector3(.036,.013,.019),AMBER)
 	tasksign.rotation.y=-.3
 	look_indicator=tasksign
-	head_mount=Node3D.new()
-	head_mount.position=Vector3(0,-.02,.091)
-	add_child(head_mount)
-	for side in [-1.,1.]:
-		var clamp_mount:=housing(head_mount,Vector3(side*.125,-.025,.06),.034,.121,.134,INK)
-		clamp_mount.rotation.z=side*.10
-		box(head_mount,Vector3(side*.12,-.047,.091),Vector3(.046,.025,.096),PAINT)
 	flight_hat=get_part("rightThumbRocker")
 	if flight_hat:hat_rest=flight_hat.position
 	for side in [-1,1]:
 		var stem:String="left" if side<0 else "right"
+		fittings.pilot(side,stem)
 		var grip:Node3D=get_part(stem+"ControlBase")
 		if grip:grip.position=Vector3(side*.345,-.46,-.44)
 		var shoulder:Node3D=get_part(stem+"UpperArm")
@@ -225,8 +208,9 @@ func build(target)->void:
 			hand.reparent(left_carrier,false)
 			left_carrier.name="InterruptionReach"
 	# The old panel key belongs to the legacy station.
-	var old_key:Node3D=get_part("instrumentHoldKey")
-	if old_key:rig._set_layer(old_key,0)
+	for old_name in ["instrumentHoldBracket","instrumentHoldMount"]:
+		var old_key:Node3D=get_part(old_name)
+		if old_key:rig._set_layer(old_key,0)
 
 const PAPER_COLOR=Color("#d8ded2")
 
@@ -266,6 +250,8 @@ func update_frame(s:Dictionary)->void:
 	if manual>0:
 		reaching="pin"
 		weight=manual
+	for key in devices:
+		devices[key].position.z=.026-.003*smoothstep(.82,1.,weight) if key==reaching else .026
 	if weight>0 and tip:
 		var cap:Node3D=devices[reaching]
 		var location:=cap.to_global(Vector3(0,0,.0045))
@@ -274,10 +260,13 @@ func update_frame(s:Dictionary)->void:
 		if weight>.99:active_touch_error=tip.global_position.distance_to(location)
 	for pair in arms:solve_arm(pair)
 	for pair in legs:solve_leg(pair,s)
-	var wanted_glance:float=.20*weight if not task.is_empty() else 0.
+	var wanted_glance:float=.20*weight
 	head_mount.rotation.y=lerp(head_mount.rotation.y,wanted_glance,1.-exp(-12.*dt))
 	for key in devices:
 		devices[key].material_override=material(GOLD_COLOR if reaching==key and weight>.88 else (AMBER if key=="power" else PAINT))
+	var sys=s.get("sortie")
+	var active:Dictionary={"power":armed,"comms":wing is Dictionary,"fault":sys is Dictionary and serial>0 and (sys.drive<70 or sys.wrist<70 or sys.hull<95),"pin":s.get("pinned")!=null,"fire_bus":s.fireControl.status=="locked","drive_bus":s.thrust>.03}
+	for key in indicators:indicators[key].material_override=material((GOLD_COLOR if key=="fault" else Color("#84debd")) if active[key] else Color("#39474a"))
 	previous=s
 	last_serial=serial
 	last_page+=dt
@@ -328,8 +317,8 @@ func solve_leg(p:Array,s:Dictionary)->void:
 	var base:Node3D=p[6]
 	if not ankle or not pedal:return
 	var press:float=side*float(s.get("cockpitInstruments",{}).get("input",[0,0,0,0])[3])
-	pedal.position=Vector3(side*.28,-.60-press*.013,-.89-press*.052)
-	base.position=Vector3(side*.28,-.65,-.88)
+	pedal.position=Vector3(side*.28,-.738-press*.013,-.926-press*.052)
+	base.position=Vector3(side*.28,-.788,-.916)
 	var hip:=Vector3(side*.177,-.536,-.005)
 	var end:=thigh.get_parent_node_3d().to_local(ankle.global_position)
 	var axis:Vector3=(end-hip).normalized()
