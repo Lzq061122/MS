@@ -1,3 +1,5 @@
+import {createForgeFrame} from '../src/forgeFrames.js';
+import {embedForgeMaterials} from './forge-textures.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { deflateSync, crc32 } from 'node:zlib';
 import * as THREE from 'three';
@@ -129,7 +131,7 @@ async function exportModel(root, filename, folder, manifest) {
   manifest[filename] = Object.fromEntries(original.flatMap((node,index) => node.name ? [[index,node.name]] : []));
   for (const [index, node] of exported.entries()) {
     node.name = 'gull_' + index;
-    node.userData = {};
+    node.userData = node.userData.breakaway_panel ? {breakaway_panel:true,combatPart:node.userData.combatPart} : {};
     if (node.isPoints) node.material = new THREE.PointsMaterial({vertexColors:true});
     if (node.isMesh && ((node.material.map?.isCanvasTexture && !node.material.map.image.data) || node.material.isShaderMaterial)) {
       node.material = new THREE.MeshBasicMaterial({color:0x091317});
@@ -138,7 +140,7 @@ async function exportModel(root, filename, folder, manifest) {
     if (node.isInstancedMesh) bakeInstances(node);
   }
   const glb = await new GLTFExporter().parseAsync(model,{onlyVisible:false,binary:true,trs:true});
-  await writeFile(new URL(filename+'.glb',folder),new Uint8Array(glb));
+  await writeFile(new URL(filename+'.glb',folder),await embedForgeMaterials(glb));
 }
 
 export async function buildGodotAssets(folder) {
@@ -164,14 +166,7 @@ export async function buildGodotAssets(folder) {
     art.animate(createEnemyMotion(id),0,0);
     await exportModel(art.root,'enemy-'+id,folder,manifest);
     if (id === 'skate') {
-      const livery = {oxide:0x407e7a, verm:0x69a49c, wine:0x205456, 'amber glass':0x57c3c7, yellow:0xe3cf94};
-      art.root.traverse(part => {
-        if (part.isMesh && Object.hasOwn(livery,part.material.name)) {
-          part.material = part.material.clone();
-          part.material.color.setHex(livery[part.material.name]);
-        }
-      });
-      await exportModel(art.root,'wing-skate',folder,manifest);
+      await exportModel(createForgeFrame('aether').root,'wing-skate',folder,manifest);
     }
   }
   for (const loadout of ['close','remote']) {

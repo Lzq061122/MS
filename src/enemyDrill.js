@@ -17,6 +17,7 @@ function playerPart(mesh) {
 }
 
 function opponentPart(mesh) {
+  if (mesh.userData.combatPart) return mesh.userData.combatPart;
   if (mesh.parent?.name === 'rightArm wrist' || mesh.parent?.name === 'tagLens') return 'wrist';
   if (/^(背主喷口|背包|主推)/.test(mesh.name)) return 'drive';
   if (/^(斜肩胸甲|胸口导热百叶|驾驶胸舱中央检修舌|胸部承力芯)/.test(mesh.name)) return 'chest';

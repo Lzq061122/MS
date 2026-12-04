@@ -1,4 +1,6 @@
+import {installMaDeck} from './maServiceDeck.js';
 import * as THREE from 'three';
+import {createForgeFrame} from './forgeFrames.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import models from './generated/enemyBlender.js';
 import { readBlenderMeshes } from './blenderMeshes.js';
@@ -219,6 +221,7 @@ function batchRigidPlates(pieces) {
 }
 
 export function createEnemyArt(id, { batch = false } = {}) {
+  if (id==='ms') return createForgeFrame('atlas');
   if (!Object.hasOwn(models,id)) throw new RangeError('Unknown opponent '+id);
   const root=new THREE.Group();root.name='Opponent '+id;
   const skin=readBlenderMeshes(models[id]);
@@ -258,6 +261,7 @@ export function createEnemyArt(id, { batch = false } = {}) {
     mesh.material=finishes.get(key).material;
   });
   const thrust=createPlumes(id,root,skin,pieces,isMS);
+  if(id==='ma')installMaDeck(root);
   if (batch) batchRigidPlates(pieces);
   return {root,animate(motion={},time=0,flash=0) {
     rig.pose(motion);

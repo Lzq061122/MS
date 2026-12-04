@@ -1,3 +1,4 @@
+import {mountServiceArmor} from './gullServiceArmor.js';
 import { BufferAttribute, Group, MathUtils, Matrix4, Mesh, Quaternion, Vector3 } from 'three';
 import {GULL_SCALE} from './gullFrame.js';
 import {authoredJoints} from './gullJointFit.js';
@@ -44,6 +45,8 @@ function getArtwork() {
   const machined=readBlenderMeshes(cabinCuts.geometry);
   const interiors=new Map(machined.children.map(obj=>[obj.name,obj]));
   const removed=new Set(cabinCuts.removed);
+  const finishes=new Map();
+  const palette={bone:[0xc8cec1,.24,.57],blue:[0x425965,.46,.50],blue_hi:[0x637f88,.41,.46],gray:[0x798582,.48,.54],orange:[0xd39543,.27,.50],iron:[0x485052,.69,.42]};
   artwork = [];
   for (const assembly of scene.children) {
     assembly.traverse(part => {
@@ -59,7 +62,12 @@ function getArtwork() {
       for (let i=0;i<indices.length;i+=3) [indices[i],indices[i+1]]=[indices[i+1],indices[i]];
       geometry.computeBoundingBox();
       const name=part.name||(part===part.parent.children[0]?part.parent.name:part.parent.name+' / '+part.material.name);
-      artwork.push({ assembly:assembly.name, name, geometry, material:part.material });
+      let paint=part.material;
+      if (palette[paint.name]){
+        if(!finishes.has(paint)){const [color,metal,rough]=palette[paint.name];const coated=paint.clone();coated.color.setHex(color);coated.metalness=metal;coated.roughness=rough;finishes.set(paint,coated);}
+        paint=finishes.get(paint);
+      }
+      artwork.push({ assembly:assembly.name, name, geometry, material:paint });
     });
   }
   return artwork;
@@ -107,6 +115,8 @@ export function mountGullArtwork(root, flight, editable, joints) {
     dress(a(/shoulder bearing|upper arm tie rod/),arm+'LoadFrame',upper);
     dress(a(/shoulder/),arm+'ShoulderGuard',upper);
     dress(a(/upper arm/),arm+'UpperGuard',upper);
+    const pinBind=new Matrix4().makeScale(GULL_SCALE,GULL_SCALE,GULL_SCALE).multiply(new Matrix4().makeTranslation(-elbow.x,-elbow.y,-elbow.z));
+    dress(a(/elbow (through-pin|axle center|flywheel|hub face|hub inset|inner bearing)/),arm+'OutputFrame',pinBind);
     dress(a(/elbow|load link|wrist boot|wrist swivel/),arm+'OutputFrame',fore);
     dress(a(/forearm/),arm+'ForearmShield',fore);
 
@@ -189,6 +199,7 @@ export function mountGullArtwork(root, flight, editable, joints) {
     dress(l(/前掌|脚背/),leg+'InstepShell',foot);
   }
 
+  mountServiceArmor(root);
   mountGullTrunk({root, flight, remaining, take, place, named});
   if(remaining.size) throw new Error('Unassigned Blender airframe part: '+[...remaining].map(p=>p.assembly).join(', '));
   root.userData.blenderSource='砾鸥-Blender/砾鸥.glb';

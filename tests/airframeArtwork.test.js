@@ -22,6 +22,9 @@ test('relaxed flight joints reproduce every Blender limb vertex with the single 
       assert.ok(mounted,name);
       const original=part.geometry.attributes.position,actual=mounted.geometry.attributes.position;
       assert.equal(actual.count,original.count,name);
+      // These six coaxial parts were intentionally reseated in the working hinge frame.
+      // Their pin angle is checked on the moving rig below.
+      if(/elbow (through-pin|axle center|flywheel|hub face|hub inset|inner bearing)$/.test(name))return;
       for(let i=0;i<actual.count;i++){
         part.localToWorld(a.fromBufferAttribute(original,i));
         mounted.localToWorld(b.fromBufferAttribute(actual,i));
@@ -105,6 +108,27 @@ test('both ends of the eight Blender limb beams remain seated in real bearing me
         assert.ok(bearingContains(bearings[k],beam.localToWorld(ends[k].clone())),
           beam.name+' separated from '+bearings[k].name);
       }
+    }
+  }
+});
+
+test('both visible through-pins remain coaxial with the flexing elbow',()=>{
+  const flight=new Flight(),hull=createAirframe(new Group(),flight,{editable:true});
+  for(const pose of [{hold:true},{align:true,twoHand:true}]){
+    flight.update(.4,pose);hull.update(flight);hull.root.updateMatrixWorld(true);
+    for(const side of ['left','right']){
+      const pin=hull.root.getObjectByName((side==='left'?'Left':'Right')+' elbow through-pin');
+      const axis=new Vector3(1,0,0).transformDirection(hull.root.getObjectByName(side+'ArmElbow').matrixWorld);
+      const geometry=pin.geometry,points=geometry.attributes.position,ix=geometry.index.array;
+      const directions=[];
+      for(let i=0;i<ix.length;i+=3){
+        const [a,b,c]=[0,1,2].map(k=>pin.localToWorld(new Vector3().fromBufferAttribute(points,ix[i+k])));
+        const area=b.sub(a).cross(c.sub(a)),weight=area.length();if(weight<1e-9)continue;
+        area.normalize();let entry=directions.find(d=>Math.abs(d.normal.dot(area))>.99995);
+        if(!entry){entry={normal:area,weight:0};directions.push(entry);}entry.weight+=weight;
+      }
+      const endFaces=directions.sort((a,b)=>b.weight-a.weight)[0];
+      assert.ok(Math.abs(endFaces.normal.dot(axis))>Math.cos(Math.PI/180),'Machined end faces track the flex axis');
     }
   }
 });

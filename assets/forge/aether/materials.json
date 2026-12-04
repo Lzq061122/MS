@@ -1,0 +1,184 @@
+{
+  "materials": [
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        1,
+        1,
+        1
+      ],
+      "emissiveTexture": {
+        "index": 0
+      },
+      "extensions": {
+        "KHR_materials_clearcoat": {
+          "clearcoatFactor": 0.2800000011920929,
+          "clearcoatRoughnessFactor": 0.2199999988079071
+        },
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 2.200000047683716
+        }
+      },
+      "name": "AETHER white steel — reactor emission",
+      "normalTexture": {
+        "index": 1
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 2
+        },
+        "metallicRoughnessTexture": {
+          "index": 3
+        }
+      }
+    },
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        1,
+        1,
+        1
+      ],
+      "emissiveTexture": {
+        "index": 4
+      },
+      "extensions": {
+        "KHR_materials_clearcoat": {
+          "clearcoatFactor": 0.6000000238418579,
+          "clearcoatRoughnessFactor": 0.18000000715255737
+        },
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 2.200000047683716
+        }
+      },
+      "name": "AETHER opaque smoked glass — reactor emission",
+      "normalTexture": {
+        "index": 5
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 6
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.3199999928474426
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "AETHER graphite actuators",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.02199999988079071,
+          0.03200000151991844,
+          0.04500000178813934,
+          1
+        ],
+        "metallicFactor": 0.699999988079071,
+        "roughnessFactor": 0.3499999940395355
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "AETHER brushed white steel",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.699999988079071,
+          0.7699999809265137,
+          0.8299999833106995,
+          1
+        ],
+        "metallicFactor": 0.800000011920929,
+        "roughnessFactor": 0.25999999046325684
+      }
+    },
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        0.11999999731779099,
+        0.6499999761581421,
+        1
+      ],
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 3
+        }
+      },
+      "name": "AETHER wrist reactor emission",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.029999999329447746,
+          0.25,
+          0.4000000059604645,
+          1
+        ],
+        "metallicFactor": 0.10000000149011612,
+        "roughnessFactor": 0.30000001192092896
+      }
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 3
+    },
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    }
+  ],
+  "images": [
+    {
+      "name": "0-Aether_Emission.png",
+      "mime": "image/png",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "1-Aether_Normal.jpg",
+      "mime": "image/jpeg",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "2-Aether_BaseColor.jpg",
+      "mime": "image/jpeg",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "3-Aether_ORM.png",
+      "mime": "image/png",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "source_sha256": "ed91ecddff69d3de088e475dcf529a5ab410d04b5c61ddb394ed29f482e8ce41"
+}

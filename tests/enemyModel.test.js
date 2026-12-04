@@ -7,9 +7,24 @@ import { createEnemyMotion, ENEMIES } from '../src/enemyMotion.js';
 
 test('all seven opponents retain every authored mesh and emit from their facing sensors', () => {
   for (const [id, unit] of Object.entries(ENEMIES)) {
+    const {root}=createEnemyArt(id);
+    if(id==='ms'){
+      let triangles=0,panels=0;
+      root.traverse(n=>{
+        if(n.isMesh && n.material.name.startsWith('forge-atlas-')){
+          assert.ok(n.geometry.getAttribute('uv'));
+          assert.ok(n.userData.combatPart);
+          triangles+=n.geometry.index.count/3;panels++;
+        }
+      });
+      assert.equal(triangles,26519);
+      assert.equal(panels,36);
+      assert.equal(root.getObjectByName('tagLens').parent.name,'rightArm wrist');
+      assert.equal(root.getObjectByName('驾驶胸舱中央检修舌').userData.combatPart,'chest');
+      continue;
+    }
     const bytes=readFileSync(new URL('../assets/Blender资产/对练机体/'+unit.name+'.glb',import.meta.url));
     const gltf=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));
-    const {root}=createEnemyArt(id);
     for (const node of gltf.nodes) {
       const mesh=root.getObjectByName(node.name);
       assert.ok(mesh,unit.name+' '+node.name);

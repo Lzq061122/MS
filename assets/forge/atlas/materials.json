@@ -1,0 +1,137 @@
+{
+  "materials": [
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        1,
+        1,
+        1
+      ],
+      "emissiveTexture": {
+        "index": 0
+      },
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 4.5
+        }
+      },
+      "name": "Armor_Reactor_Emission",
+      "normalTexture": {
+        "index": 1
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 2
+        },
+        "metallicRoughnessTexture": {
+          "index": 3
+        }
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Joint housings — blackened steel",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.02500000037252903,
+          0.03500000014901161,
+          0.03999999910593033,
+          1
+        ],
+        "metallicFactor": 0.8500000238418579,
+        "roughnessFactor": 0.41999998688697815
+      }
+    },
+    {
+      "doubleSided": true,
+      "name": "Actuator collars — worn bronze",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.18000000715255737,
+          0.14000000059604645,
+          0.06499999761581421,
+          1
+        ],
+        "metallicFactor": 0.800000011920929,
+        "roughnessFactor": 0.5
+      }
+    },
+    {
+      "doubleSided": true,
+      "emissiveFactor": [
+        0.11999999731779099,
+        0.800000011920929,
+        1
+      ],
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 4
+        }
+      },
+      "name": "Cannon reactor emission",
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.02500000037252903,
+          0.30000001192092896,
+          0.36000001430511475,
+          1
+        ],
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "sampler": 0,
+      "source": 3
+    }
+  ],
+  "images": [
+    {
+      "name": "0-Atlas_Emission.png",
+      "mime": "image/png",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "1-Atlas_Normal.jpg",
+      "mime": "image/jpeg",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "2-Atlas_BaseColor.jpg",
+      "mime": "image/jpeg",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "3-Atlas_ORM.png",
+      "mime": "image/png",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "source_sha256": "e9e5ec9ffe17fa447992ce0a50f87a5023e6bb8e12bff554c23c130149cedb47"
+}

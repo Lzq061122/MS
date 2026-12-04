@@ -97,7 +97,7 @@ test('each side can win using actual chest surfaces; opposite drifts change the 
   // The overhead cut misses on a wide left drift, grazes the shell on the
   // near pass, and strikes the chest slightly farther to the right.
   assert.match(swing(-4).last, /军刀挥空.*刀身右边/);
-  assert.match(swing(.3).last, /光束军刀触及折肩外壳/);
+  assert.match(swing(-1).last, /光束军刀触及折肩外壳/);
   const hit = swing(1);
   assert.match(hit.last, /光束军刀触及折肩胸板/);
   assert.equal(hit.enemy.chest, 1);
