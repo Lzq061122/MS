@@ -9,6 +9,6 @@
 |[R05](inbox/R05.md)|项目负责人转达外部机设与机械动作专项，并要求建立 GitHub 交接|REVIEW，已完成外部阅读并提交[反馈](feedback/R05.md)，最终验收待负责人|
 |[R06](inbox/R06.md)|外部审查，武器、火控、部件损伤及战斗规则|REVIEW，已阅读报告与关键证据，提交[外部反馈](feedback/R06.md)，最终验收待负责人|
 |[R07](inbox/R07.md)|外部审查，敌我AI、多目标交战、可复现基线及实际改版准备|PENDING，负责人要求暂缓，保留已有成果|
-|[DEV-001](inbox/DEV-001.md)|负责人优先要求：视觉、菜单、座舱、敌我机设、武器特效、视角、浮游炮、4K性能|IN_PROGRESS，[第三版可玩交付](outbox/DEV-001.md) 已进入 REVIEW，负责人选型待定，[第二版反馈](feedback/DEV-001-playtest-2.md) 已执行|
+|[DEV-001](inbox/DEV-001.md)|负责人优先要求：视觉、菜单、座舱、敌我机设、武器特效、视角、浮游炮、4K性能|IN_PROGRESS，[第三版可玩交付](outbox/DEV-001.md) 已进入 REVIEW，负责人选型待定，[第二版反馈](feedback/DEV-001-playtest-2.md) 已执行；[第三版外部审查及收尾](feedback/DEV-001-playtest-3.md)，等待负责人验收|
 
 历史状态表示现有交付及阅读证据。验收记录需另行引用。[反馈入口](feedback/README.md)
