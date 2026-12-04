@@ -1,0 +1,132 @@
+[
+  {
+    "check": "tablet lowered, hinged and powered",
+    "ok": true,
+    "test_elapsed_msec": 1673
+  },
+  {
+    "check": "at rest the physical screen occupies 15.1% of the frame",
+    "ok": true,
+    "test_elapsed_msec": 1675
+  },
+  {
+    "check": "lowest visible vertex rests on the 0.465 m cradle at 0.465 m",
+    "ok": true,
+    "test_elapsed_msec": 1679
+  },
+  {
+    "check": "technician present and the primary action belongs to the selected mission",
+    "ok": true,
+    "test_elapsed_msec": 1682
+  },
+  {
+    "check": "the service fans run in the bay",
+    "ok": true,
+    "test_elapsed_msec": 1684
+  },
+  {
+    "check": "exit requests confirmation",
+    "ok": true,
+    "test_elapsed_msec": 2135
+  },
+  {
+    "check": "physical tablet click opened settings",
+    "ok": true,
+    "test_elapsed_msec": 2161
+  },
+  {
+    "check": "physical toggle changed actual audio control",
+    "ok": true,
+    "test_elapsed_msec": 2178
+  },
+  {
+    "check": "fitting page",
+    "ok": true,
+    "test_elapsed_msec": 2803
+  },
+  {
+    "check": "loadout popup opened in tablet",
+    "ok": true,
+    "test_elapsed_msec": 3061
+  },
+  {
+    "check": "actual loadout changed through projected popup",
+    "ok": true,
+    "test_elapsed_msec": 3651
+  },
+  {
+    "check": "airframe inspection",
+    "ok": true,
+    "test_elapsed_msec": 4295
+  },
+  {
+    "check": "drag rotated the actual equipped cradle",
+    "ok": true,
+    "test_elapsed_msec": 4789
+  },
+  {
+    "check": "inspection wheel changes viewing distance",
+    "ok": true,
+    "test_elapsed_msec": 4792
+  },
+  {
+    "check": "traditional fallback",
+    "ok": true,
+    "test_elapsed_msec": 5463
+  },
+  {
+    "check": "mission form",
+    "ok": true,
+    "test_elapsed_msec": 5838
+  },
+  {
+    "check": "selected custom sortie",
+    "ok": true,
+    "test_elapsed_msec": 6142
+  },
+  {
+    "check": "launch retracts terminal",
+    "ok": true,
+    "test_elapsed_msec": 6887
+  },
+  {
+    "check": "full boarding passage opens live piloting",
+    "ok": true,
+    "test_elapsed_msec": 7678
+  },
+  {
+    "check": "hangar ventilation stops in space",
+    "ok": true,
+    "test_elapsed_msec": 7680
+  },
+  {
+    "check": "Escape pauses live sortie",
+    "ok": true,
+    "test_elapsed_msec": 8274
+  },
+  {
+    "check": "Escape resumes live sortie",
+    "ok": true,
+    "test_elapsed_msec": 8295
+  },
+  {
+    "check": "real withdrawal result displayed on returned tablet",
+    "ok": true,
+    "test_elapsed_msec": 8717
+  },
+  {
+    "check": "refit returned to hangar",
+    "ok": true,
+    "test_elapsed_msec": 9238
+  },
+  {
+    "check": "saved sortie reachable through tablet",
+    "ok": true,
+    "test_elapsed_msec": 9266
+  },
+  {
+    "check": "skip retract/boarding during second departure",
+    "ok": true,
+    "test_elapsed_msec": 9786
+  }
+]

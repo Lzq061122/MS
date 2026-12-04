@@ -1,0 +1,34 @@
+{
+  "first": {
+    "down": 5.44,
+    "front": 57.11,
+    "left": 65.03,
+    "panel": 56.06,
+    "right": 64.99,
+    "up": 86.49
+  },
+  "original": {
+    "down": 0.0,
+    "front": 57.51,
+    "left": 37.44,
+    "panel": 27.53,
+    "right": 37.49,
+    "up": 23.75
+  },
+  "ring": {
+    "down": 0.01,
+    "front": 68.85,
+    "left": 51.37,
+    "panel": 52.48,
+    "right": 56.68,
+    "up": 19.52
+  },
+  "second": {
+    "down": 0.43,
+    "front": 70.16,
+    "left": 49.97,
+    "panel": 52.78,
+    "right": 49.88,
+    "up": 96.71
+  }
+}

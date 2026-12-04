@@ -1,0 +1,77 @@
+[
+  {
+    "action": "free float",
+    "speed_mps": 0,
+    "left_hip_deg": 0,
+    "right_hip_deg": 0,
+    "left_spread_deg": -4.3,
+    "right_spread_deg": 4.3,
+    "left_knee_deg": -16.6,
+    "right_knee_deg": -29.2,
+    "com_local_m": [
+      0.056,
+      -2.457,
+      -0.016
+    ]
+  },
+  {
+    "action": "main burn",
+    "speed_mps": 28.88,
+    "left_hip_deg": -11.7,
+    "right_hip_deg": -10.3,
+    "left_spread_deg": -4.8,
+    "right_spread_deg": 4.5,
+    "left_knee_deg": -26.9,
+    "right_knee_deg": -39.5,
+    "com_local_m": [
+      0.066,
+      -2.361,
+      0.276
+    ]
+  },
+  {
+    "action": "braking",
+    "speed_mps": 25.91,
+    "left_hip_deg": -6.8,
+    "right_hip_deg": -1.4,
+    "left_spread_deg": -12.3,
+    "right_spread_deg": 10.6,
+    "left_knee_deg": -29.2,
+    "right_knee_deg": -41.8,
+    "com_local_m": [
+      0.058,
+      -2.365,
+      0.194
+    ]
+  },
+  {
+    "action": "roll",
+    "speed_mps": 25.91,
+    "left_hip_deg": -37.4,
+    "right_hip_deg": -20.2,
+    "left_spread_deg": 26.9,
+    "right_spread_deg": 28.4,
+    "left_knee_deg": -9.7,
+    "right_knee_deg": -36.1,
+    "com_local_m": [
+      0.832,
+      -2.196,
+      0.234
+    ]
+  },
+  {
+    "action": "two handed",
+    "speed_mps": 25.91,
+    "left_hip_deg": -19.3,
+    "right_hip_deg": -11.7,
+    "left_spread_deg": -6.5,
+    "right_spread_deg": 5.6,
+    "left_knee_deg": -21.8,
+    "right_knee_deg": -34.4,
+    "com_local_m": [
+      -0.058,
+      -2.316,
+      0.282
+    ]
+  }
+]

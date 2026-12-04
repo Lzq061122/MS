@@ -1,0 +1,80 @@
+{
+  "v0": {
+    "hull-close": {
+      "mesh_primitives": 660,
+      "stored_triangles": 250011,
+      "embedded_images": 0,
+      "bytes": 16482252
+    },
+    "enemy-ms": {
+      "mesh_primitives": 240,
+      "stored_triangles": 100692,
+      "embedded_images": 0,
+      "bytes": 5617328
+    },
+    "wing-skate": {
+      "mesh_primitives": 171,
+      "stored_triangles": 99332,
+      "embedded_images": 0,
+      "bytes": 5611368
+    },
+    "map-reef": {
+      "mesh_primitives": 18,
+      "stored_triangles": 19940,
+      "embedded_images": 0,
+      "bytes": 2171312
+    }
+  },
+  "v1": {
+    "hull-close": {
+      "mesh_primitives": 667,
+      "stored_triangles": 250415,
+      "embedded_images": 0,
+      "bytes": 16527536
+    },
+    "enemy-ms": {
+      "mesh_primitives": 78,
+      "stored_triangles": 31183,
+      "embedded_images": 4,
+      "bytes": 4907824
+    },
+    "wing-skate": {
+      "mesh_primitives": 49,
+      "stored_triangles": 26370,
+      "embedded_images": 7,
+      "bytes": 5604752
+    },
+    "map-reef": {
+      "mesh_primitives": 18,
+      "stored_triangles": 19940,
+      "embedded_images": 0,
+      "bytes": 2171312
+    }
+  },
+  "v2": {
+    "hull-close": {
+      "mesh_primitives": 701,
+      "stored_triangles": 251687,
+      "embedded_images": 2,
+      "bytes": 16832268
+    },
+    "enemy-ms": {
+      "mesh_primitives": 98,
+      "stored_triangles": 31863,
+      "embedded_images": 6,
+      "bytes": 5228888
+    },
+    "wing-skate": {
+      "mesh_primitives": 81,
+      "stored_triangles": 26818,
+      "embedded_images": 8,
+      "bytes": 4880416
+    },
+    "map-reef": {
+      "mesh_primitives": 25,
+      "stored_triangles": 37020,
+      "embedded_images": 0,
+      "bytes": 3881420
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "opaque_draw_surfaces": 13,
+  "triangles": 36012,
+  "glb_bytes": 2365844,
+  "color_0_surfaces": 13,
+  "native_png": {
+    "V0-hangar.png": [
+      1440,
+      900
+    ],
+    "V1-matched-berth.png": [
+      1440,
+      900
+    ],
+    "V1-ready.png": [
+      1440,
+      900
+    ],
+    "V2-A-open-berth.png": [
+      1440,
+      900
+    ],
+    "V2-B-closed-berth.png": [
+      1440,
+      900
+    ],
+    "V2-matched-berth.png": [
+      1440,
+      900
+    ]
+  }
+}

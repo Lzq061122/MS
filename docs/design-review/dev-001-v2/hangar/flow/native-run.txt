@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.40 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+DECK true tablet lowered, hinged and powered
+DECK true at rest the physical screen occupies 15.1% of the frame
+DECK true lowest visible vertex rests on the 0.465 m cradle at 0.465 m
+DECK true technician present and the primary action belongs to the selected mission
+DECK true the service fans run in the bay
+DECK true exit requests confirmation
+DECK true physical tablet click opened settings
+DECK true physical toggle changed actual audio control
+DECK true fitting page
+DECK true loadout popup opened in tablet
+DECK true actual loadout changed through projected popup
+DECK true airframe inspection
+DECK true drag rotated the actual equipped cradle
+DECK true inspection wheel changes viewing distance
+DECK true traditional fallback
+DECK true mission form
+DECK true selected custom sortie
+DECK true launch retracts terminal
+DECK true full boarding passage opens live piloting
+DECK true hangar ventilation stops in space
+DECK true Escape pauses live sortie
+DECK true Escape resumes live sortie
+DECK true real withdrawal result displayed on returned tablet
+DECK true refit returned to hangar
+DECK true saved sortie reachable through tablet
+DECK true skip retract/boarding during second departure
+501 frames at 24 FPS (movie length: 00:00:20:21), recorded in 00:00:10 (200% of real-time speed).
+Native confirm button invoked; normal application shutdown completed. Godot verbose reported no leaked instances. Standard error was empty.
