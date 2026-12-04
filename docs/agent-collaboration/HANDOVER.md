@@ -1,5 +1,10 @@
 # 最近交接 · DEV-001 第二版 Windows 试玩
 
+## 最近交接 · DEV-001 第三版
+
+从[独立试玩发布](https://github.com/Lzq061122/MS/releases/download/dev-001-playtest-3/Regz-DEV-001-Playtest-3-Windows-x64.zip)下载，核对 REVISION.txt 为 `cc1b5e7a93531191af4e7b13c81e9f024231e1f4`。[固定的报告、对照图、运行原帧、实录及复测数据](https://github.com/Lzq061122/MS/tree/dd7335be4b214f362c85657ece81c185be42bb44/docs/design-review/dev-001-v3)，证据提交 `dd7335be4b214f362c85657ece81c185be42bb44`。开发分支 `codex/visual-overhaul`，协作分支 `codex/design-review`。第一、二版保留。下一步由外部审查方实玩，重点评价两套主角比例、肩射/换匣、侧窗和首次登机的连续性。项目负责人保留美术选择与最终验收。DEV-001 为 IN_PROGRESS，试玩 3 为 REVIEW，R07 暂缓，问题 11 保持核心 P0。
+
+
 1. [下载 Windows 离线包](https://github.com/Lzq061122/MS/releases/download/dev-001-playtest-2.1/Regz-DEV-001-Playtest-2.1-Windows-x64.zip)，解压后运行 `Play.cmd`。先在实体平板看整机、再进全景舱与折肩交战，随后用 Tab 和 F8 检查近肩、远战术，J 放收浮游。[实际全流程](../design-review/dev-001-v2/combat/flow/combat-flight.mp4)
 2. 开发分支 `codex/visual-overhaul`，交付提交 `fd99753a960d37ef9dddafed36482bbe8315cb3a`，发行标签 `dev-001-playtest-2.1`，包含实测后修复的退出时通风音频收尾。首版与冻结原版仍可回查。[源码](https://github.com/Lzq061122/MS/tree/fd99753a960d37ef9dddafed36482bbe8315cb3a) · [首版](https://github.com/Lzq061122/MS/releases/tag/dev-001-playtest-1)
 3. 协作分支 `codex/design-review` 的第二版固定证据提交为 `500ccd68dc1e462c06fe383faa27abfed18e1394`。入口包含三版同机位、录音录像、发布包原生回归和实际 4K 呈现。[固定证据](https://github.com/Lzq061122/MS/tree/500ccd68dc1e462c06fe383faa27abfed18e1394/docs/design-review/dev-001-v2) · [对应反馈](feedback/DEV-001-playtest-1.md)

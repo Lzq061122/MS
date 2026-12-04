@@ -1,4 +1,9 @@
-# 当前项目状态 · DEV-001 第二版
+# 当前项目状态 · DEV-001 第三版
+
+**DEV-001 持续 IN_PROGRESS，第三版 Godot Windows 试玩进入 REVIEW。** 机库、全景舱和战斗使用可逆的原创 A 外装，备选 B 已在同一骨架拍摄。新旧渲染性能的测量条件及限制见实测。仍待项目负责人审图、试玩和最终选择。R07 维持 PENDING，问题 11 仍是核心 P0。[下载试玩](https://github.com/Lzq061122/MS/releases/download/dev-001-playtest-3/Regz-DEV-001-Playtest-3-Windows-x64.zip) · [固定证据](https://github.com/Lzq061122/MS/tree/dd7335be4b214f362c85657ece81c185be42bb44/docs/design-review/dev-001-v3) · [执行记录](outbox/DEV-001.md)
+
+## 第二版历史交接
+
 
 **DEV-001 为 IN_PROGRESS，第二版 Windows 试玩进入 REVIEW。** 最新可运行版本包含三机统一样板、贯通式整备位、全景驾驶工位、两种外部构图、武器损伤表现及断环交战区。已用全新解压目录从实体菜单复验到返港。[离线包](https://github.com/Lzq061122/MS/releases/download/dev-001-playtest-2.1/Regz-DEV-001-Playtest-2.1-Windows-x64.zip) · [交付报告](outbox/DEV-001.md) · [实机材料](https://github.com/Lzq061122/MS/tree/500ccd68dc1e462c06fe383faa27abfed18e1394/docs/design-review/dev-001-v2)
 
