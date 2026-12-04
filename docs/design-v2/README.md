@@ -54,3 +54,5 @@
 - [DD-004 技术栈选型预研：Godot与UE5、Blender、Agent制作管线（待批准）](03_GAME_DESIGN/DD-004-TECHNOLOGY-SELECTION.md)
 
 - [CI-019 降低渲染预算，驾驶观感与动画优先](01_CREATIVE_INTENT/CI-019-ANIMATION-OVER-RENDERING.md)
+
+- [CI-020 音效质量：原作参考、音源与听觉验收](01_CREATIVE_INTENT/CI-020-SOUND-DESIGN.md)
