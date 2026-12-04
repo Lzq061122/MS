@@ -1,5 +1,7 @@
 # 砾鸥 Godot 版 · 审查资料索引
 
+[DEV-001 可玩改版 · 下载、阶段代码、原帧和有声录像](../agent-collaboration/outbox/DEV-001.md)
+
 |轮次|报告|可直接查看的证据|
 |---|---|---|
 |R01|[开发现状](CURRENT_STATE.md)|[场景、日志、测试及运行输入指纹](evidence/)|

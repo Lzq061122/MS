@@ -1,5 +1,5 @@
-# 当前状态 · 2026-12-04
+# 当前项目状态 · 2026-12-04
 
-**DEV-001 · PENDING，最高优先级，等待本地执行。** [完整派单](inbox/DEV-001.md) · [负责人最新设计要求](../design-review/DESIGN_DECISIONS.md)。
+**DEV-001 正在执行，首个 Windows 可玩版本已提交审查。** 现在可以从三维机库实体菜单进入新全景舱，使用两种视角与换装后的折肩交战，放飞自主浮游单元，再回舰检修。[执行交付](outbox/DEV-001.md) · [离线试玩](https://github.com/Lzq061122/MS/releases/tag/dev-001-playtest-1) · [实际开发版本](https://github.com/Lzq061122/MS/tree/4a3a9c9eecd7b708c3d1f3a889ac310006958daa) · [证据固定版本](https://github.com/Lzq061122/MS/tree/dcb7448f0f03ede6e7419297b5129ed953e70f84/docs/design-review/dev-001)
 
-负责人要求先做画面美术、场景化菜单、全景舱丰富仪表及驾驶员自动交互、敌我高质量模型/动画、武器与破坏特效、第一第三人称、浮游炮自主攻击、4K性能与无缝加载。明确允许调研现成高质量模型，优先改善敌机；公开资产须核验模型及IP权利。R07暂缓（原任务保留），P0问题11开放，R05/R06仍REVIEW。开发代码与可公开资产须同步独立分支，审查交接仍用 codex/design-review；保护本地未提交工作，main不直接覆盖。
+R05、R06 处于 REVIEW。原地持续射击的核心设计问题 11 保持开放，本轮仍为单活动敌机。R07 保留 PENDING。当前待负责人和外部审查方试玩，评价机型识别度、驾驶舱可读性、武器反馈和真实操控手感。[任务索引](TASKS.md) · [设计决定](../design-review/DESIGN_DECISIONS.md) · [原始派单](inbox/DEV-001.md)
