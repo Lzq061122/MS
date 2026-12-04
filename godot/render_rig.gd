@@ -78,6 +78,7 @@ var panel_clock := 0.0
 var wall: MeshInstance3D
 var next_frame: Dictionary = {}
 var scenes: Dictionary = {}
+var sortie_assets:=preload("res://sortie_assets.gd").new()
 
 
 func _ready() -> void:
@@ -208,6 +209,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	sortie_assets.keep([])
 	for view in panels.values():
 		if is_instance_valid(view.viewport):
 			view.viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -294,7 +296,49 @@ func _use_mesh_colors(root: Node3D) -> void:
 			instance.set_surface_override_material(i,colored_materials[original])
 
 
-func _spawn(asset: String, parent: Node3D, layer: int) -> Node3D:
+func prime_selection(map_id:String,preset:String,loadout:String,foe:String,wing:bool,escort:bool,patrol:bool)->void:
+	var ids:=["map-"+map_id,"cab-"+preset,"hull-"+loadout]
+	if not foe.is_empty():ids.append("enemy-"+("ms" if foe=="encounter" else foe))
+	if wing:ids.append("wing-skate")
+	if escort:ids.append("escort-transport")
+	if patrol:ids.append("patrol-scenery")
+	sortie_assets.request(ids,scenes)
+
+func prepare_sortie(frame:Dictionary,still_current:Callable)->void:
+	if DisplayServer.get_name()=="headless":return
+	var plan:Dictionary={}
+	if frame.preset!=active_cabin:plan["cab-"+frame.preset]=INTERIOR
+	if frame.map!=active_map:
+		plan["map-"+frame.map]=EXTERIOR
+		for i in frame.marks.size():plan["mark-%s-%d"%[frame.map,i]]=EXTERIOR
+	if frame.loadout!=active_loadout:plan["hull-"+frame.loadout]=AIRFRAME
+	if frame.enemyId!=active_enemy and not frame.enemyId.is_empty():plan["enemy-"+frame.enemyId]=EXTERIOR
+	if frame.get("wing") is Dictionary and wing_unit==null:plan["wing-skate"]=EXTERIOR
+	if frame.get("mission") is Dictionary and escort_ship==null:plan["escort-transport"]=EXTERIOR
+	if frame.get("route")=="patrol" and patrol_scene==null:plan["patrol-scenery"]=EXTERIOR
+	sortie_assets.keep(plan.keys())
+	sortie_assets.request(plan.keys(),scenes)
+	for id in plan:
+		while not sortie_assets.collect(id,scenes):
+			await get_tree().process_frame
+			if not still_current.call():return
+		if sortie_assets.staged.has(id):continue
+		var begin:=Time.get_ticks_usec()
+		var instance:=_make_model(id,plan[id])
+		if instance!=null:sortie_assets.staged[id]=instance
+		if sortie_assets.timings.size()>=100:sortie_assets.timings.pop_front()
+		sortie_assets.timings.append([id,(Time.get_ticks_usec()-begin)/1000.])
+		await get_tree().process_frame
+		if not still_current.call():return
+
+func _spawn(asset:String,parent:Node3D,layer:int)->Node3D:
+	var model:Node3D=sortie_assets.staged.get(asset)
+	if model:sortie_assets.staged.erase(asset)
+	else:model=_make_model(asset,layer)
+	if model:parent.add_child(model)
+	return model
+
+func _make_model(asset:String,layer:int)->Node3D:
 	var path := "res://generated/" + asset + ".glb"
 	if not scenes.has(asset):
 		var imported := path + ".import"
@@ -314,7 +358,6 @@ func _spawn(asset: String, parent: Node3D, layer: int) -> Node3D:
 			model.free()
 		scenes[asset] = scene
 	var root: Node3D = scenes[asset].instantiate()
-	parent.add_child(root)
 	_set_layer(root,layer)
 	_use_mesh_colors(root)
 	_filter_branch(root)

@@ -478,6 +478,10 @@ func _received(packet: Dictionary) -> void:
 			tick_pending = false
 			if configuring and int(packet.get("selection",-1)) != selection:
 				return
+			if configuring:
+				var request_id:=selection
+				await rig.prepare_sortie(packet,func():return is_inside_tree() and selection==request_id)
+				if selection!=request_id:return
 			configuring = false
 			var previous := state
 			state = packet
@@ -597,6 +601,8 @@ func _select_session() -> void:
 	configuring = true
 	start_button.disabled = true
 	selection += 1
+	rig.prime_selection(map_id,PRESETS[cabin_choice.selected],LOADOUTS[arm_choice.selected],opponent,
+		mode=="escort" or (mode=="custom" and wing_choice.button_pressed), mode=="escort", mode=="escort" and ROUTES[route_choice.selected]=="patrol")
 	bridge.send({"kind":"select","mode":mode,"map":map_id,"preset":PRESETS[cabin_choice.selected],
 		"loadout":LOADOUTS[arm_choice.selected],"opponent":opponent,"selection":selection,
 		"route":ROUTES[route_choice.selected],
