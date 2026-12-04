@@ -1,0 +1,12 @@
+{
+  "tag": "dev-001-playtest-3",
+  "file": "Regz-DEV-001-Playtest-3-Windows-x64.zip",
+  "bytes": 181237226,
+  "sha256": "ef3550525a70463a7d55f263ba560b5a7bbd2325e78b93d0c391d98d0459357b",
+  "source": "cc1b5e7a93531191af4e7b13c81e9f024231e1f4",
+  "zip_entries": 1390,
+  "whole_archive_crc_checked": true,
+  "gpu_tests_use_private_desktop": true,
+  "public_download_sha256": "ef3550525a70463a7d55f263ba560b5a7bbd2325e78b93d0c391d98d0459357b",
+  "release_asset_digest": "sha256:ef3550525a70463a7d55f263ba560b5a7bbd2325e78b93d0c391d98d0459357b"
+}

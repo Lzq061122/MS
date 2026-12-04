@@ -1,0 +1,18 @@
+{
+  "第二版": [
+    "isolated-v2/run-2",
+    "isolated-v2/run-3",
+    "isolated-v2/run-4",
+    "isolated-v2/run-5",
+    "isolated-v2/run-7",
+    "isolated-v2/run-8"
+  ],
+  "第三版": [
+    "isolated-v3/run-1",
+    "isolated-v3/run-2",
+    "isolated-v3/run-3",
+    "isolated-v3/run-4",
+    "isolated-v3/run-5",
+    "isolated-v3/run-6"
+  ]
+}

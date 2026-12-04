@@ -1,0 +1,86 @@
+[
+  {
+    "frame": "before",
+    "impact_world": [
+      0.0403755228193476,
+      4.87561488500035,
+      -32.6249613470754
+    ],
+    "mark_count": 0,
+    "owner": "enemy",
+    "part": "Core access frame",
+    "plates_detached": 0,
+    "simulation_s": 1.3,
+    "wall_us": 2383849
+  },
+  {
+    "frame": "contact",
+    "impact_world": [
+      0.0403755228193476,
+      4.87561488500035,
+      -32.6249613470754
+    ],
+    "mark_count": 1,
+    "owner": "enemy",
+    "part": "Core access frame",
+    "plates_detached": 1,
+    "simulation_s": 1.35,
+    "wall_us": 2593686
+  },
+  {
+    "frame": "cooled",
+    "impact_world": [
+      0.0403755228193476,
+      4.87561488500035,
+      -32.6249613470754
+    ],
+    "mark_count": 1,
+    "owner": "enemy",
+    "part": "Core access frame",
+    "plates_detached": 1,
+    "simulation_s": 3.05,
+    "wall_us": 4498566
+  },
+  {
+    "frame": "before",
+    "impact_world": [
+      -44.0446874543864,
+      5.44078728598886,
+      -25.7587923551731
+    ],
+    "mark_count": 0,
+    "owner": "player",
+    "part": "ventralAccessHatch • bone",
+    "plates_detached": 0,
+    "simulation_s": 7.75,
+    "wall_us": 6670497
+  },
+  {
+    "frame": "contact",
+    "impact_world": [
+      -44.0446874543864,
+      5.44078728598886,
+      -25.7587923551731
+    ],
+    "mark_count": 1,
+    "owner": "player",
+    "part": "ventralAccessHatch • bone",
+    "plates_detached": 1,
+    "simulation_s": 7.8,
+    "wall_us": 6780144
+  },
+  {
+    "frame": "cooled",
+    "impact_world": [
+      -44.0446874543864,
+      5.44078728598886,
+      -25.7587923551731
+    ],
+    "mark_count": 1,
+    "owner": "player",
+    "part": "ventralAccessHatch • bone",
+    "plates_detached": 1,
+    "simulation_s": 9.5,
+    "wall_us": 8569343
+  }
+]

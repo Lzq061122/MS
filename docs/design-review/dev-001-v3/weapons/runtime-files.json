@@ -1,0 +1,12 @@
+{
+  "godot/generated/hull-remote.glb": "8b135af7dd55ab57f939fe75c35cea89302ce11d92d5e51954af2713cf56b19e",
+  "godot/generated/hull-close.glb": "10a8eb35eaacb9aed91f75d03f44a3fd0dc0770db072841654d1f9457ebbc190",
+  "godot/generated/audio/bazooka.ogg": "dc2d92374d674d5c3e5f48996e1c7d9527c3dcd76afe0e8ad9b279e5ecc1f304",
+  "godot/generated/audio/shell-contact.ogg": "dfbf0699ac3ecb84458846b4431099f989081d7eabfd0609a32500cf8351f995",
+  "assets/gull-weapons/service-weapons.blend": "1f02e7310fa395dc1787cf647ff1a72f1760998ea83b59f2f545c83ec465a487",
+  "assets/gull-weapons/color.png": "6203d043fbadd5c361b4e6e887c65e397b282aad3ebb02fef827a4b399eba0b9",
+  "assets/gull-weapons/normal.png": "c3c077de943f0b7d07911b029d2d83dc6a7cb80e07b2bf540b82fbd0a326da56",
+  "assets/gull-weapons/orm.png": "6136f1e8c8c1684e1b6f21cdb59737f4c45a8ee7cb2f58dfa98681c1711825ee",
+  "src/generated/gullWeaponSkin.js": "1b3bc7e112be10ee65361049cffedc929fe0bb30f661d4115723d8360e056013",
+  "godot/combat_effects.gd": "f0eb5c44298a08fa8d186528a93c24f9af3dd6247eb95696d3cbddbf5ee3b5be"
+}

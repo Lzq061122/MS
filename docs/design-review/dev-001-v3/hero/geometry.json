@@ -1,0 +1,110 @@
+{
+  "A": [
+    {
+      "file": "hull-close.glb",
+      "sha256": "2454eddbc4a0ea070d81b062ce60a3de331b03bd4a10084902c52b49831f736d",
+      "bytes": 14637200,
+      "nodes": 1075,
+      "stored_triangles": 218484,
+      "primitives": 512,
+      "materials": 106,
+      "images": 3
+    },
+    {
+      "file": "hull-remote.glb",
+      "sha256": "185b4854a9b768b905a03a550de3d8458a40c5d929509468f7fb7d0f10f48645",
+      "bytes": 14637320,
+      "nodes": 1075,
+      "stored_triangles": 218484,
+      "primitives": 512,
+      "materials": 106,
+      "images": 3
+    },
+    {
+      "file": "Gull-A.glb",
+      "sha256": "f8ac8f39f1c2fa066b04d2330ebe47de8ea4f5bcb735593aa57bcc21d11e4c6a",
+      "bytes": 4414596,
+      "nodes": 39,
+      "stored_triangles": 53865,
+      "primitives": 39,
+      "materials": 1,
+      "images": 3
+    }
+  ],
+  "B": [
+    {
+      "file": "hull-close.glb",
+      "sha256": "19d51e01f44ab382499401d4e20f5ce8d20f46b0fe05fbde07ac85a642bfe9d8",
+      "bytes": 24777860,
+      "nodes": 1075,
+      "stored_triangles": 213651,
+      "primitives": 526,
+      "materials": 110,
+      "images": 6
+    },
+    {
+      "file": "hull-remote.glb",
+      "sha256": "1471ed8782e6f72b3d4a9a3bc909faac5bc6c5e90d5060b5d3f7893e17056519",
+      "bytes": 24777984,
+      "nodes": 1075,
+      "stored_triangles": 213651,
+      "primitives": 526,
+      "materials": 110,
+      "images": 6
+    },
+    {
+      "file": "Gull-B.glb",
+      "sha256": "73196ffe45169e724c84cbd7a0610d7f65b36991582181cded85d5dc855a480b",
+      "bytes": 14554936,
+      "nodes": 39,
+      "stored_triangles": 49032,
+      "primitives": 53,
+      "materials": 5,
+      "images": 6
+    }
+  ],
+  "installed": [
+    {
+      "file": "hull-close.glb",
+      "sha256": "2a377ea198f841c2e8a4bdc2d4de993d21b3abae2b8197482a2f1ce82279fddc",
+      "bytes": 16044472,
+      "nodes": 1076,
+      "stored_triangles": 231540,
+      "primitives": 511,
+      "materials": 100,
+      "images": 6
+    },
+    {
+      "file": "hull-remote.glb",
+      "sha256": "9314708081b9e390181f3f6bf5d68fd22014e5a438edbc3adfdf86766972dac0",
+      "bytes": 16044580,
+      "nodes": 1076,
+      "stored_triangles": 231540,
+      "primitives": 511,
+      "materials": 100,
+      "images": 6
+    }
+  ],
+  "second": [
+    {
+      "file": "hull-close.glb",
+      "sha256": "9a15268043a5cd05ee9fda3481b2c70863ec3821d477380eae484e6be59e31fb",
+      "bytes": 16832268,
+      "nodes": 1075,
+      "stored_triangles": 251687,
+      "primitives": 701,
+      "materials": 118,
+      "images": 2
+    },
+    {
+      "file": "hull-remote.glb",
+      "sha256": "5b0355f4ea313fc9b1131e00df6d8fffb4a45026687d90f49f4705e5d2ab9309",
+      "bytes": 16832400,
+      "nodes": 1075,
+      "stored_triangles": 251687,
+      "primitives": 701,
+      "materials": 118,
+      "images": 2
+    }
+  ]
+}

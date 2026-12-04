@@ -1,0 +1,42 @@
+{
+  "final-school": [
+    "SCHOOL 0 time=0.0 speed=0.0 contact=off hits=0.0",
+    "SCHOOL 1 time=0.7 speed=5.18434 contact=off hits=0.0",
+    "SCHOOL 2 time=1.55 speed=5.18434 contact=off hits=0.0",
+    "SCHOOL 3 time=3.85 speed=0.0 contact=off hits=0.0",
+    "SCHOOL 4 time=4.3 speed=0.0 contact=locked hits=0.0",
+    "SCHOOL 5 time=4.65 speed=0.0 contact=locked hits=1.0",
+    "SCHOOL result { \"stage\": 5.0, \"completed\": 5.0, \"total\": 5.0, \"title\": \"首飞课完成\", \"hint\": \"步枪已命中黄色信标。\", \"finished\": true } shots=2.0 errors=[]"
+  ],
+  "final-bridge": [
+    "result false false 15.65 折肩胜出",
+    "result false true 15.65 折肩胜出",
+    "result true true 5.1 砾鸥胜出"
+  ],
+  "background-screen": [
+    "BACKGROUND_FLIGHT board=true pause=true native_mouse_unchanged=true image=(3840, 2160)"
+  ],
+  "windows_cursor_validation": {
+    "samples": 55,
+    "virtual_desktop_px": [
+      0,
+      0,
+      4920,
+      2167
+    ],
+    "distinct_allowed_rectangles": [
+      [
+        0,
+        0,
+        4920,
+        2167
+      ]
+    ],
+    "capture_in_scripted_game": false,
+    "api": "GetClipCursor, DPI-aware; observations during board and pause",
+    "gpu_image_size": [
+      3840,
+      2160
+    ]
+  }
+}

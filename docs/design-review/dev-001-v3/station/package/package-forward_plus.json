@@ -1,0 +1,15 @@
+{
+  "adapter": "NVIDIA GeForce RTX 5070 Ti",
+  "build_files": {
+    "art/crew_glove_left.glb": "ead179a4086a457fd4b2017ea14c5a3c82a5781f4347d467f97da2ffe525ce63",
+    "generated/hull-close.glb": "2a377ea198f841c2e8a4bdc2d4de993d21b3abae2b8197482a2f1ce82279fddc",
+    "panorama.gdshader": "1fff77422d08ff0bc31be4144c117db649a2344361c6bb4e497b31182bf803f4"
+  },
+  "driver": "vulkan",
+  "first_person": true,
+  "hangar": true,
+  "method": "forward_plus",
+  "started": true,
+  "station_ready": true,
+  "worker_s": 0.05833
+}

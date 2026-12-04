@@ -1,0 +1,122 @@
+{
+  "rifle": {
+    "rigid_meshes": 30,
+    "primitives": 30,
+    "stored_triangles": 11580,
+    "all_have_uv_normals": true,
+    "materials": [
+      "gull-weapon-slate",
+      "gull-weapon-rubber",
+      "gull-weapon-alloy",
+      "gull-weapon-enamel",
+      "gull-weapon-frame",
+      "gull-weapon-plate",
+      "gull-weapon-ceramic",
+      "gull-weapon-latch"
+    ]
+  },
+  "bazooka": {
+    "rigid_meshes": 30,
+    "primitives": 30,
+    "stored_triangles": 18396,
+    "all_have_uv_normals": true,
+    "materials": [
+      "gull-weapon-enamel",
+      "gull-weapon-rubber",
+      "gull-weapon-frame",
+      "gull-weapon-latch",
+      "gull-weapon-plate",
+      "gull-weapon-alloy",
+      "gull-weapon-ceramic",
+      "gull-weapon-slate"
+    ]
+  },
+  "godot-close": {
+    "pbr_bindings": {
+      "gull-weapon-rubber": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-enamel": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-frame": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-alloy": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-ceramic": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-slate": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-latch": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-plate": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      }
+    }
+  },
+  "godot-remote": {
+    "pbr_bindings": {
+      "gull-weapon-rubber": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-slate": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-alloy": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-enamel": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-frame": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-plate": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-ceramic": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      },
+      "gull-weapon-latch": {
+        "baseColor": "color.png",
+        "roughnessG-metalnessB": "orm.png",
+        "normal": "normal.png"
+      }
+    }
+  }
+}

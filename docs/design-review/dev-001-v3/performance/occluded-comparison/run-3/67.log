@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.steam.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.40 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+FULL BATTLE 67 [{ "result": "success", "seconds": 10.60833, "wall_s": 8.971931, "shots": 15.0, "hits": 9.0, "hull_min": 88.0, "outcome": "", "resolution": [3840, 2160], "optics": [2572, 1447], "aa": 2, "ratio": 0.67 }, { "result": "success", "seconds": 10.6, "wall_s": 8.967569, "shots": 15.0, "hits": 9.0, "hull_min": 88.0, "outcome": "", "resolution": [3840, 2160], "optics": [2572, 1447], "aa": 2, "ratio": 0.67 }, { "result": "success", "seconds": 10.6, "wall_s": 8.965137, "shots": 15.0, "hits": 9.0, "hull_min": 88.0, "outcome": "", "resolution": [3840, 2160], "optics": [2572, 1447], "aa": 2, "ratio": 0.67 }] []

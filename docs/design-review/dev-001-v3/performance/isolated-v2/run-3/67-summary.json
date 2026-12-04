@@ -1,0 +1,419 @@
+{
+  "startup": {
+    "launch_to_first_game_draw_s": 0.8272230625152588,
+    "launch_to_operable_terminal_s": 1.6028361320495605,
+    "launch_to_first_observed_display_change_s": null
+  },
+  "presentation_condition": "separate desktop never activated; compositor submission is not physical display confirmation",
+  "physical_display_available": false,
+  "trigger_to_ack_ms": [
+    15.435,
+    12.479,
+    12.426
+  ],
+  "average_process_cpu_cores": {
+    "godot.windows.opt.tools.64.exe": 0.5279312403881075,
+    "node.exe": 0.04347141792669476,
+    "conhost.exe": 0.0004481589476978841
+  },
+  "label": "67",
+  "refresh_hz": 160.0,
+  "report_errors": [],
+  "fights": [
+    {
+      "aa": 2,
+      "hits": 9.0,
+      "hull_min": 88.0,
+      "optics": [
+        2572,
+        1447
+      ],
+      "outcome": "",
+      "ratio": 0.67,
+      "resolution": [
+        3840,
+        2160
+      ],
+      "result": "success",
+      "seconds": 10.6,
+      "shots": 15.0,
+      "wall_s": 8.975297
+    },
+    {
+      "aa": 2,
+      "hits": 9.0,
+      "hull_min": 88.0,
+      "optics": [
+        2572,
+        1447
+      ],
+      "outcome": "",
+      "ratio": 0.67,
+      "resolution": [
+        3840,
+        2160
+      ],
+      "result": "success",
+      "seconds": 10.6,
+      "shots": 15.0,
+      "wall_s": 8.974295
+    },
+    {
+      "aa": 2,
+      "hits": 9.0,
+      "hull_min": 88.0,
+      "optics": [
+        2572,
+        1447
+      ],
+      "outcome": "",
+      "ratio": 0.67,
+      "resolution": [
+        3840,
+        2160
+      ],
+      "result": "success",
+      "seconds": 10.6,
+      "shots": 15.0,
+      "wall_s": 8.964231
+    }
+  ],
+  "windows_present_mode": [],
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "stage_display": {
+    "startup": {
+      "phase": "startup",
+      "wall_s": 1.179468,
+      "draw": {
+        "n": 106,
+        "mean_ms": 11.12677358490566,
+        "p99_ms": 125.232,
+        "peak_ms": 404.394,
+        "average_fps": 89.87331254377085,
+        "over_16_67ms": 2,
+        "over_33_3ms": 2,
+        "over_100ms": 2,
+        "worst_1pct_fps": 3.776249655417219
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0
+    },
+    "hangar": {
+      "phase": "hangar",
+      "wall_s": 0.09617300000000006,
+      "draw": {
+        "n": 15,
+        "mean_ms": 6.408133333333334,
+        "p99_ms": 10.13,
+        "peak_ms": 10.13,
+        "average_fps": 156.05168431784605,
+        "over_16_67ms": 0,
+        "over_33_3ms": 0,
+        "over_100ms": 0,
+        "worst_1pct_fps": 98.71668311944718
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0
+    },
+    "load": {
+      "phase": "load",
+      "wall_s": 0.20954399999999995,
+      "draw": {
+        "n": 28,
+        "mean_ms": 7.485821428571429,
+        "p99_ms": 21.0,
+        "peak_ms": 21.0,
+        "average_fps": 133.5858742479831,
+        "over_16_67ms": 2,
+        "over_33_3ms": 0,
+        "over_100ms": 0,
+        "worst_1pct_fps": 47.61904761904762
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0
+    },
+    "board1": {
+      "phase": "board1",
+      "wall_s": 1.7090839999999998,
+      "draw": {
+        "n": 250,
+        "mean_ms": 6.83632,
+        "p99_ms": 12.507,
+        "peak_ms": 83.359,
+        "average_fps": 146.27752943103891,
+        "over_16_67ms": 2,
+        "over_33_3ms": 2,
+        "over_100ms": 0,
+        "worst_1pct_fps": 16.841443423977726
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0
+    },
+    "report1": {
+      "phase": "report1",
+      "wall_s": 0.005644000000000204,
+      "draw": {
+        "n": 1,
+        "mean_ms": 5.765,
+        "p99_ms": 5.765,
+        "peak_ms": 5.765,
+        "average_fps": 173.46053772766697,
+        "over_16_67ms": 0,
+        "over_33_3ms": 0,
+        "over_100ms": 0,
+        "worst_1pct_fps": 173.46053772766697
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0
+    },
+    "board2": {
+      "phase": "board2",
+      "wall_s": 1.6936839999999993,
+      "draw": {
+        "n": 270,
+        "mean_ms": 6.27287037037037,
+        "p99_ms": 11.032,
+        "peak_ms": 15.643,
+        "average_fps": 159.41665313593222,
+        "over_16_67ms": 0,
+        "over_33_3ms": 0,
+        "over_100ms": 0,
+        "worst_1pct_fps": 76.49548676628079
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0
+    },
+    "report2": {
+      "phase": "report2",
+      "wall_s": 0.006007999999997793,
+      "draw": {
+        "n": 1,
+        "mean_ms": 6.16,
+        "p99_ms": 6.16,
+        "peak_ms": 6.16,
+        "average_fps": 162.33766233766232,
+        "over_16_67ms": 0,
+        "over_33_3ms": 0,
+        "over_100ms": 0,
+        "worst_1pct_fps": 162.33766233766232
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0
+    },
+    "board3": {
+      "phase": "board3",
+      "wall_s": 1.6942920000000008,
+      "draw": {
+        "n": 269,
+        "mean_ms": 6.298479553903346,
+        "p99_ms": 8.609,
+        "peak_ms": 14.501,
+        "average_fps": 158.76847601740198,
+        "over_16_67ms": 0,
+        "over_33_3ms": 0,
+        "over_100ms": 0,
+        "worst_1pct_fps": 84.24836417759555
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0
+    },
+    "report3": {
+      "phase": "report3",
+      "wall_s": 0.005941999999997449,
+      "draw": {
+        "n": 1,
+        "mean_ms": 6.044,
+        "p99_ms": 6.044,
+        "peak_ms": 6.044,
+        "average_fps": 165.4533421575116,
+        "over_16_67ms": 0,
+        "over_33_3ms": 0,
+        "over_100ms": 0,
+        "worst_1pct_fps": 165.4533421575116
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0
+    },
+    "return": {
+      "phase": "return",
+      "wall_s": 0.7357600000000062,
+      "draw": {
+        "n": 118,
+        "mean_ms": 6.235127118644068,
+        "p99_ms": 6.795,
+        "peak_ms": 9.303,
+        "average_fps": 160.38165396978573,
+        "over_16_67ms": 0,
+        "over_33_3ms": 0,
+        "over_100ms": 0,
+        "worst_1pct_fps": 124.23903590508138
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0
+    }
+  },
+  "segments": [
+    {
+      "phase": "battle1",
+      "wall_s": 8.975422,
+      "draw": {
+        "n": 1427,
+        "mean_ms": 6.289634898388227,
+        "p99_ms": 6.559,
+        "peak_ms": 62.977,
+        "average_fps": 158.99174056291542,
+        "over_16_67ms": 1,
+        "over_33_3ms": 1,
+        "over_100ms": 0,
+        "worst_1pct_fps": 88.86729742699552
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0,
+      "median_viewport_times_ms": [
+        0.774999976158142,
+        0.513000011444092,
+        1.04499995708466,
+        0.619000017642975
+      ],
+      "graphics_peak_mib": 667.3042669296265
+    },
+    {
+      "phase": "battle2",
+      "wall_s": 8.974456000000002,
+      "draw": {
+        "n": 1426,
+        "mean_ms": 6.2933415147265075,
+        "p99_ms": 6.764,
+        "peak_ms": 55.743,
+        "average_fps": 158.8980985157068,
+        "over_16_67ms": 2,
+        "over_33_3ms": 1,
+        "over_100ms": 0,
+        "worst_1pct_fps": 83.49103862852053
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0,
+      "median_viewport_times_ms": [
+        0.792999982833862,
+        0.513000011444092,
+        1.08500003814697,
+        0.639999985694885
+      ],
+      "graphics_peak_mib": 667.3195028305054
+    },
+    {
+      "phase": "battle3",
+      "wall_s": 8.964364,
+      "draw": {
+        "n": 1428,
+        "mean_ms": 6.277500700280112,
+        "p99_ms": 6.477,
+        "peak_ms": 45.729,
+        "average_fps": 159.2990662598219,
+        "over_16_67ms": 1,
+        "over_33_3ms": 1,
+        "over_100ms": 0,
+        "worst_1pct_fps": 102.92371980046521
+      },
+      "present": {
+        "n": 0
+      },
+      "tracked_duration_s": 0.0,
+      "display_coverage_fraction": 0.0,
+      "all_present_calls": 0,
+      "displayed_calls": 0,
+      "dropped_calls": 0,
+      "median_viewport_times_ms": [
+        0.778999984264374,
+        0.513000011444092,
+        1.04999995231628,
+        0.621999979019165
+      ],
+      "graphics_peak_mib": 667.3195028305054
+    }
+  ],
+  "load_seconds": {
+    "load": 0.20954399999999995,
+    "board1": 1.7090839999999998,
+    "board2": 1.6936839999999993,
+    "board3": 1.6942920000000008,
+    "return": 0.7357600000000062
+  },
+  "peak_working_set_mib": {
+    "godot.windows.opt.tools.64.exe": 571.27734375,
+    "node.exe": 338.92578125,
+    "conhost.exe": 7.2734375
+  }
+}

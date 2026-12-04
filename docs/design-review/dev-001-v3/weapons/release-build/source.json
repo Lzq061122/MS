@@ -1,0 +1,12 @@
+{
+  "kit_revision": "cc1b5e7a93531191af4e7b13c81e9f024231e1f4",
+  "files": {
+    "godot/generated/hull-remote.glb": "9314708081b9e390181f3f6bf5d68fd22014e5a438edbc3adfdf86766972dac0",
+    "godot/generated/hull-close.glb": "2a377ea198f841c2e8a4bdc2d4de993d21b3abae2b8197482a2f1ce82279fddc",
+    "godot/generated/audio/bazooka.ogg": "dc2d92374d674d5c3e5f48996e1c7d9527c3dcd76afe0e8ad9b279e5ecc1f304",
+    "godot/generated/audio/shell-contact.ogg": "dfbf0699ac3ecb84458846b4431099f989081d7eabfd0609a32500cf8351f995",
+    "tools/godot-flight.mjs": "ab2a4c19fbdea2829b38ae1f744fd4cc296f6bb0decc8c85ee3e42b5d5a51d93",
+    "runtime/godot.exe": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424",
+    "runtime/node.exe": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237"
+  }
+}

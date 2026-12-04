@@ -1,0 +1,63 @@
+{
+  "revision": "cc1b5e7a93531191af4e7b13c81e9f024231e1f4",
+  "zip": "Regz-DEV-001-Playtest-3-Windows-x64.zip",
+  "zip_sha256": "ef3550525a70463a7d55f263ba560b5a7bbd2325e78b93d0c391d98d0459357b",
+  "empty_import_cache_on_entry": true,
+  "import_errors": "",
+  "runtimes_sha256": {
+    "godot.exe": "ab1824f85bfd8e0e4128182c000c4003a3e042245b2967848d089b2a04b22424",
+    "node.exe": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237"
+  },
+  "sources": {
+    "art/crew_glove_left.glb": {
+      "pair_test": "ead179a4086a457fd4b2017ea14c5a3c82a5781f4347d467f97da2ffe525ce63",
+      "package": "ead179a4086a457fd4b2017ea14c5a3c82a5781f4347d467f97da2ffe525ce63",
+      "inside_zip": "ead179a4086a457fd4b2017ea14c5a3c82a5781f4347d467f97da2ffe525ce63"
+    },
+    "art/crew_glove_right.glb": {
+      "pair_test": "c15a5c98cabd90bc7dd974e82a73297de33666b1d253f326800ef4650fb24ae8",
+      "package": "c15a5c98cabd90bc7dd974e82a73297de33666b1d253f326800ef4650fb24ae8",
+      "inside_zip": "c15a5c98cabd90bc7dd974e82a73297de33666b1d253f326800ef4650fb24ae8"
+    },
+    "art/service_berth.glb": {
+      "pair_test": "8749d627a3bdfbe2aa3d36400efa1a318d746a50e901435d9ce7b6656a85c3a0",
+      "package": "8749d627a3bdfbe2aa3d36400efa1a318d746a50e901435d9ce7b6656a85c3a0",
+      "inside_zip": "8749d627a3bdfbe2aa3d36400efa1a318d746a50e901435d9ce7b6656a85c3a0"
+    },
+    "berth_panels.gdshader": {
+      "pair_test": "db95618389d074c72853234393bd8fc1a0d333e23e93f309016d28eb9852c79c",
+      "package": "db95618389d074c72853234393bd8fc1a0d333e23e93f309016d28eb9852c79c",
+      "inside_zip": "db95618389d074c72853234393bd8fc1a0d333e23e93f309016d28eb9852c79c"
+    },
+    "generated/cab-panorama.glb": {
+      "pair_test": "31e3258dbee174c08375b52f7a7802db9a04ccb3cfce160f2333d92f4da6fa56",
+      "package": "31e3258dbee174c08375b52f7a7802db9a04ccb3cfce160f2333d92f4da6fa56",
+      "inside_zip": "31e3258dbee174c08375b52f7a7802db9a04ccb3cfce160f2333d92f4da6fa56"
+    },
+    "generated/enemy-ms.glb": {
+      "pair_test": "ef48b640bec896af1f572db206e3c5469354152b27096488cb18f5c9ea5e407a",
+      "package": "ef48b640bec896af1f572db206e3c5469354152b27096488cb18f5c9ea5e407a",
+      "inside_zip": "ef48b640bec896af1f572db206e3c5469354152b27096488cb18f5c9ea5e407a"
+    },
+    "generated/hull-close.glb": {
+      "pair_test": "2a377ea198f841c2e8a4bdc2d4de993d21b3abae2b8197482a2f1ce82279fddc",
+      "package": "2a377ea198f841c2e8a4bdc2d4de993d21b3abae2b8197482a2f1ce82279fddc",
+      "inside_zip": "2a377ea198f841c2e8a4bdc2d4de993d21b3abae2b8197482a2f1ce82279fddc"
+    },
+    "generated/map-reef.glb": {
+      "pair_test": "5a47135e0e493a4e80ff5160b71702b1af2c893d83bbfa0df48e0b2230677fda",
+      "package": "5a47135e0e493a4e80ff5160b71702b1af2c893d83bbfa0df48e0b2230677fda",
+      "inside_zip": "5a47135e0e493a4e80ff5160b71702b1af2c893d83bbfa0df48e0b2230677fda"
+    },
+    "panorama.gdshader": {
+      "pair_test": "1fff77422d08ff0bc31be4144c117db649a2344361c6bb4e497b31182bf803f4",
+      "package": "1fff77422d08ff0bc31be4144c117db649a2344361c6bb4e497b31182bf803f4",
+      "inside_zip": "1fff77422d08ff0bc31be4144c117db649a2344361c6bb4e497b31182bf803f4"
+    },
+    "reef_enamel.gdshader": {
+      "pair_test": "c9381c479d17c00997b8c17276a0d8d68a41a1ec508a8096a6dfb7234abab7dd",
+      "package": "c9381c479d17c00997b8c17276a0d8d68a41a1ec508a8096a6dfb7234abab7dd",
+      "inside_zip": "c9381c479d17c00997b8c17276a0d8d68a41a1ec508a8096a6dfb7234abab7dd"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mode": "forward_plus",
+  "audio": "Dummy",
+  "launcher": "Play.cmd",
+  "samples": 17,
+  "seen_pack_process": true,
+  "observed_input_desktop_switch": false,
+  "exit": 0
+}

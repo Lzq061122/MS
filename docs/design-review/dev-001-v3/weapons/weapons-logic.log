@@ -1,0 +1,38 @@
+✔ rifle uses its real outlet, has six pulses per E-pack, and refills away from its page (438.8196ms)
+✔ the same two modules pass the right shoulder in order before the wrist can fire (341.0915ms)
+✔ rapid slot changes finish the current transfer then honor the last selection (120.3864ms)
+✔ two captive rifle packs alternate socket and charging bay with a clear exchange stroke (146.9725ms)
+✔ blade sweeps with the shoulder; only the tether head scores and it returns (297.5709ms)
+✔ during sideways drift only the head scores at the start and at the crest of the hammer swing (435.0518ms)
+✔ the hand leads the hammer around the short loop and into release (67.504ms)
+✔ the hammer leaves the loop in motion and the reel draws a bend from the hand to the head (79.756ms)
+✔ melee wind-ups, cuts and returns use the visible hand and weapon trajectory (138.2067ms)
+✔ a tube round travels from the real barrel, and its kick enters vehicle momentum (86.3582ms)
+✔ both cassette hatches open during real replenishment and return to their stops (124.3943ms)
+✔ detachable units leave mass and rack, retain world poses across weapon switching, score and recharge (95.7215ms)
+✔ carried mass changes acceleration without changing installed nozzle limits (1.2378ms)
+✔ remote slots slew during departure, inhibit a misaligned volley, and face the rack before seating (82.7909ms)
+✔ the three units rise and slide back along the three sockets without rotating inside the rack (81.6755ms)
+✔ mid-sweep release retains the moving limbs’ angular momentum and does not kick the torso (113.2412ms)
+✔ the close kit keeps an articulated shield on the left forearm during weapon swaps (363.9979ms)
+✔ authored outlets sit on the simulated ray and the folded relay wings clear adjacent units (48.0268ms)
+✔ one physical module moves between the rack and grip; blade, weight and remote slit use the simulated outlet (79.5282ms)
+✔ the model studio seats the support hand for the shoulder weapons (105.5702ms)
+✔ the long blade stands upright and each tool meets its own hand or shoulder (55.514ms)
+✔ the free hand clears the hip jets during a one-handed hammer cast under thrust (455.2031ms)
+✔ the opposing pads sit on the outside of both grips; moving fingers clear the supporting handle during acquisition, release and a diagonal reversal (115.9515ms)
+✔ the supporting wrist leaves its grip when the carrying arm is at a stop (43.251ms)
+✔ both shoulder weapons brake into the grip, wrap fingers in sequence and can reverse during withdrawal (164.5474ms)
+✔ a melee stroke moves the free arm and scissors the hips, then releases them for the next weapon (293.354ms)
+✔ sword and hammer use different guiding fingers and seat all five tips for the loaded stroke (289.8791ms)
+✔ a locked release fires from detached emitters without a trigger and pays each cost (402.8613ms)
+✔ cover, stale reports and target changes cannot grant a free shot (741.263ms)
+✔ loss of link, low unit power and manual recall recover each attachment (303.8147ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2808.1579

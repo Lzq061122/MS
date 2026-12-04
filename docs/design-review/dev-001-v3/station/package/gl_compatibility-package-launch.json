@@ -1,0 +1,9 @@
+{
+  "mode": "gl_compatibility",
+  "audio": "Dummy",
+  "launcher": "Play.cmd",
+  "samples": 24,
+  "seen_pack_process": true,
+  "observed_input_desktop_switch": false,
+  "exit": 0
+}

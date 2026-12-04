@@ -1,0 +1,48 @@
+{
+  "second_release": [
+    "result false false 15.65 折肩胜出",
+    {
+      "t": 15.65,
+      "error_deg": 0.0422149313204026,
+      "resolution": "折肩演习光束触及砾鸥胸板 · 0 格剩余",
+      "player": {
+        "chest": 2.0,
+        "drive": 0.0,
+        "wrist": 0.0
+      }
+    },
+    "result false true 15.65 折肩胜出",
+    "result true true 5.1 砾鸥胜出"
+  ],
+  "first_skin": [
+    "result false false 15.65 折肩胜出",
+    {
+      "t": 15.65,
+      "error_deg": 0.0422149313204026,
+      "resolution": "折肩演习光束触及砾鸥外壳 · 无部件降级",
+      "player": {
+        "chest": 1.0,
+        "drive": 0.0,
+        "wrist": 0.0
+      }
+    },
+    "result false true 28.95 砾鸥胜出",
+    "result true true 5.1 砾鸥胜出"
+  ],
+  "corrected_skin": [
+    "result false false 15.65 折肩胜出",
+    {
+      "t": 15.65,
+      "error_deg": 0.0422149313204026,
+      "resolution": "折肩演习光束触及砾鸥胸板 · 0 格剩余",
+      "player": {
+        "chest": 2.0,
+        "drive": 0.0,
+        "wrist": 0.0
+      }
+    },
+    "result false true 15.65 折肩胜出",
+    "result true true 5.1 砾鸥胜出"
+  ],
+  "cause_en": "A low forward corner of the remade removable cell intercepted the enemy beam at 15.65 s. Restore the original keyed cell shape in the Blender source and re-UV it. Receiver shell, new surface materials, raycast, damage and projectile rules retained."
+}

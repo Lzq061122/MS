@@ -1,0 +1,40 @@
+{
+  "4k_output": false,
+  "pose": {
+    "2.8": {
+      "flight_time": 2.8,
+      "loadout": "close",
+      "nozzle_mounts": 18,
+      "shield": 0.0,
+      "weapon": "rifle"
+    },
+    "3.95": {
+      "flight_time": 3.95,
+      "loadout": "close",
+      "nozzle_mounts": 18,
+      "shield": 1.0,
+      "weapon": "rifle"
+    },
+    "5.4": {
+      "flight_time": 5.4,
+      "loadout": "close",
+      "nozzle_mounts": 18,
+      "shield": 1.0,
+      "weapon": "rifle"
+    }
+  },
+  "renderer": "gl_compatibility",
+  "views": [
+    "hangar",
+    "cockpit",
+    "combat-shoulder",
+    "combat-tactical",
+    "front",
+    "rear",
+    "side",
+    "rifle",
+    "breast",
+    "guard",
+    "tuck"
+  ]
+}

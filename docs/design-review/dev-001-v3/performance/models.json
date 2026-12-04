@@ -1,0 +1,62 @@
+{
+  "second": {
+    "hull-close.glb": {
+      "bytes": 16832268,
+      "sha256": "9a15268043a5cd05ee9fda3481b2c70863ec3821d477380eae484e6be59e31fb"
+    },
+    "hull-remote.glb": {
+      "bytes": 16832400,
+      "sha256": "5b0355f4ea313fc9b1131e00df6d8fffb4a45026687d90f49f4705e5d2ab9309"
+    },
+    "map-reef.glb": {
+      "bytes": 3881420,
+      "sha256": "5a47135e0e493a4e80ff5160b71702b1af2c893d83bbfa0df48e0b2230677fda"
+    },
+    "cab-panorama.glb": {
+      "bytes": 7923784,
+      "sha256": "31e3258dbee174c08375b52f7a7802db9a04ccb3cfce160f2333d92f4da6fa56"
+    },
+    "enemy-ms.glb": {
+      "bytes": 5228888,
+      "sha256": "ef48b640bec896af1f572db206e3c5469354152b27096488cb18f5c9ea5e407a"
+    },
+    "wing-skate.glb": {
+      "bytes": 4880416,
+      "sha256": "4caed38d90022241bdbb89332f54700b51088065a82bdc6c1e76f1f0dd17f9be"
+    },
+    "nodes.json": {
+      "bytes": 111261,
+      "sha256": "1b7c7c58989a5c39e8dd73e170699f5107243b31e10fc4e825189e3a5c23c62a"
+    }
+  },
+  "third": {
+    "hull-close.glb": {
+      "bytes": 16044472,
+      "sha256": "2a377ea198f841c2e8a4bdc2d4de993d21b3abae2b8197482a2f1ce82279fddc"
+    },
+    "hull-remote.glb": {
+      "bytes": 16044580,
+      "sha256": "9314708081b9e390181f3f6bf5d68fd22014e5a438edbc3adfdf86766972dac0"
+    },
+    "map-reef.glb": {
+      "bytes": 3881420,
+      "sha256": "5a47135e0e493a4e80ff5160b71702b1af2c893d83bbfa0df48e0b2230677fda"
+    },
+    "cab-panorama.glb": {
+      "bytes": 7923784,
+      "sha256": "31e3258dbee174c08375b52f7a7802db9a04ccb3cfce160f2333d92f4da6fa56"
+    },
+    "enemy-ms.glb": {
+      "bytes": 5228888,
+      "sha256": "ef48b640bec896af1f572db206e3c5469354152b27096488cb18f5c9ea5e407a"
+    },
+    "wing-skate.glb": {
+      "bytes": 4898176,
+      "sha256": "7409d56a52047de62352173ac96a7b5ee3d4a5cb25b27ce0419630549d427ef1"
+    },
+    "nodes.json": {
+      "bytes": 110803,
+      "sha256": "93823ec01166c3120561d380d406c3befd15aef393e4a59cd4be3d348a6c1cb1"
+    }
+  }
+}
