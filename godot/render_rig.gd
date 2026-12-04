@@ -57,6 +57,7 @@ var hull_instance: Node3D
 var weapon_mount: Node3D
 var primary_handle: Node3D
 var support_handle: Node3D
+var support_palm: Node3D
 var capacitor_a: Node3D
 var capacitor_b: Node3D
 var hammer_head: Node3D
@@ -577,6 +578,7 @@ func apply_frame(frame: Dictionary) -> void:
 		weapon_mount = _named(asset,hull_nodes,"trainingDevice")
 		primary_handle = _named(asset,hull_nodes,"primaryHandle")
 		support_handle = _named(asset,hull_nodes,"supportHandle")
+		support_palm = _named(asset,hull_nodes,"leftArmPalm")
 		capacitor_a = _named(asset,hull_nodes,"rifleCapacitorA")
 		capacitor_b = _named(asset,hull_nodes,"rifleCapacitorB")
 		hammer_head = _named(asset,hull_nodes,"hammerHead")
@@ -613,7 +615,10 @@ func apply_frame(frame: Dictionary) -> void:
 		var eye: Camera3D = panels.limb.eye if panels.has("limb") else null
 		var grip := head_sensor.to_local(primary_handle.global_position)
 		if frame.held in ["rifle","bazooka"]:
-			grip = grip.lerp(head_sensor.to_local(support_handle.global_position),.40)
+			if frame.grip and service_station!=null and support_palm!=null:
+				# Bisect the two actual sightlines to keep both hands inside the inspection view.
+				grip=grip.normalized().slerp(head_sensor.to_local(support_palm.global_position).normalized(),.5)
+			else:grip = grip.lerp(head_sensor.to_local(support_handle.global_position),.40)
 			if frame.held == "rifle" and frame.rifleReload > 0 and capacitor_a != null and capacitor_b != null:
 				var pack_center := capacitor_a.global_position.lerp(capacitor_b.global_position,.5)
 				var progress := float(frame.rifleReload)

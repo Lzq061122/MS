@@ -426,7 +426,7 @@ class NativeFlight {
     this.missionEnded = !!mission?.outcome;
     if (arms.remote.assignment !== null && (this.battleResult || this.missionEnded || range.encounter?.state.outcome))
       arms.remote.recall();
-    return {kind:'frame',opticalVisible:cameraContact?.source==='optical',chaseChecked:!!this.intent.chase,chaseClear,fx:this.fx.splice(0),cockpitInstruments:cockpitTelemetry(flight,this.intent),map:range.mapId,preset:this.preset,loadout:arms.state.loadout,time:round(this.clock),
+    return {kind:'frame',opticalVisible:cameraContact?.source==='optical',chaseChecked:!!this.intent.chase,chaseClear,fx:this.fx.splice(0),cockpitInstruments:cockpitTelemetry(flight,this.intent,cabin.panels.reach),map:range.mapId,preset:this.preset,loadout:arms.state.loadout,time:round(this.clock),
       sortieMode:this.sortieMode,route:this.route,sortie:flight.sortie?.snapshot() ?? null,mission,
       lesson:this.lesson?.snapshot() ?? null,
       battleResult:this.battleResult,wing,track,fireControl:this.optics.snapshot(),

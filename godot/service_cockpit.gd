@@ -190,10 +190,10 @@ func build(target)->void:
 	glass(self,2,Vector3(.49,-.275,-.98),-.34,-.26,.46)
 	var keyboard:=housing(self,Vector3(-.373,-.316,-.526),.21,.075,.044,INK)
 	keyboard.rotation.x=-.68
-	for i in 3:
-		var cap:=box(keyboard,Vector3(-.06+.06*i,0,.026),Vector3(.041,.031,.009),AMBER if i==0 else PAINT)
-		devices[["power","comms","fault"][i]]=cap
-	engraved(keyboard,Vector3(0,.027,.029),"BUS   COM   ACK",.011,PAPER_COLOR)
+	for i in 4:
+		var cap:=box(keyboard,Vector3(-.072+.048*i,0,.026),Vector3(.035,.031,.009),AMBER if i==0 else PAINT)
+		devices[["power","comms","fault","pin"][i]]=cap
+	engraved(keyboard,Vector3(0,.027,.029),"BUS   COM   ACK   NAV",.011,PAPER_COLOR)
 	var tasksign:=box(self,Vector3(.69,-.245,-.74),Vector3(.036,.013,.019),AMBER)
 	tasksign.rotation.y=-.3
 	look_indicator=tasksign
@@ -234,10 +234,11 @@ func get_part(n:String)->Node3D:
 	return rig._named("cab-panorama",rig.cabin_nodes,n)
 
 func update_frame(s:Dictionary)->void:
+	active_touch_error=-1.
 	var t:float=s.time
 	var dt:=clampf(t-float(previous.get("time",t)),0,.1)
 	var serial:int=int(s.sortie.hitSerial) if s.get("sortie") is Dictionary else 0
-	var enemy_fire:bool=s.get("cockpitInstruments",{}).get("trigger",false)
+	var firing:bool=s.get("cockpitInstruments",{}).get("trigger",false)
 	var wing=s.get("wing")
 	var prev_wing=previous.get("wing")
 	if armed and not previous.is_empty():
@@ -255,22 +256,28 @@ func update_frame(s:Dictionary)->void:
 	left_hand.transform=hand_rest
 	left_carrier.position=Vector3.ZERO
 	var weight:=0.
+	var reaching:=task
 	if not task.is_empty():
-		if enemy_fire:
+		if firing:
 			elapsed=maxf(elapsed,.53)
 		weight=smoothstep(.04,.32,elapsed)*(1.-smoothstep(.48,.78,elapsed))
-		if weight>0 and tip:
-			var cap:Node3D=devices[task]
-			var offset:Vector3=cap.to_global(Vector3(0,0,.0045))-tip.global_position
-			left_carrier.position=left_carrier.get_parent().global_basis.inverse()*offset*weight
-			if weight>.99:active_touch_error=tip.global_position.distance_to(cap.to_global(Vector3(0,0,.0045)))
 		if elapsed>=.79:task=""
+	var manual:float=s.get("cockpitInstruments",{}).get("panelPress",0.)
+	if manual>0:
+		reaching="pin"
+		weight=manual
+	if weight>0 and tip:
+		var cap:Node3D=devices[reaching]
+		var location:=cap.to_global(Vector3(0,0,.0045))
+		var offset:Vector3=location-tip.global_position
+		left_carrier.position=left_carrier.get_parent().global_basis.inverse()*offset*weight
+		if weight>.99:active_touch_error=tip.global_position.distance_to(location)
 	for pair in arms:solve_arm(pair)
 	for pair in legs:solve_leg(pair,s)
 	var wanted_glance:float=.20*weight if not task.is_empty() else 0.
 	head_mount.rotation.y=lerp(head_mount.rotation.y,wanted_glance,1.-exp(-12.*dt))
 	for key in devices:
-		devices[key].material_override=material(GOLD_COLOR if task==key and weight>.88 else (AMBER if key=="power" else PAINT))
+		devices[key].material_override=material(GOLD_COLOR if reaching==key and weight>.88 else (AMBER if key=="power" else PAINT))
 	previous=s
 	last_serial=serial
 	last_page+=dt

@@ -2,7 +2,7 @@ import { JET_BANKS, MAIN_ACCELERATION } from './nozzles.js';
 
 // Estimate the normal, chest-held X manoeuvre. Attitude jet impulse also consumes fuel,
 // so an impulse budget only establishes a necessary condition for a complete stop.
-export function cockpitTelemetry(flight, intent) {
+export function cockpitTelemetry(flight, intent, panelPress) {
   const local = flight.velocity.clone().applyQuaternion(flight.orientation.clone().invert());
   const speed = local.length(), direction = local.clone().normalize(), systems = flight.sortie;
   const ratio = flight.propulsion.designMass / flight.body.mass * (systems?.driveFactor ?? 1);
@@ -15,7 +15,7 @@ export function cockpitTelemetry(flight, intent) {
     drift: local.toArray(), rate: flight.angularVelocity.toArray(), mass: flight.body.mass,
     stop: !sufficient || capacity <= 0 ? null :
       {time: speed / capacity, distance: .5 * speed * speed / capacity},
-    canBrake: sufficient, ports: flight.nozzles.map(port => Math.round(port.level * 100)),
+    canBrake: sufficient, panelPress, ports: flight.nozzles.map(port => Math.round(port.level * 100)),
     input: [intent.x || 0, intent.y || 0, intent.z || 0, intent.roll || 0],
     gun: flight.weaponDirection.toArray(), trigger: !!intent.trigger,
   };
