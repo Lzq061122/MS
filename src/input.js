@@ -51,7 +51,6 @@ export function createInput(canvas, actions) {
   };
   let dx = 0,
     dy = 0,
-    drag = false,
     lookToggle = false,
     usingLook = false,
     headYaw = 0,
@@ -141,16 +140,14 @@ export function createInput(canvas, actions) {
     if (!actions.active()) return;
     e.preventDefault();
     buttons.add(e.button);
-    drag = true;
     if (e.button === 0) shot = true;
   });
   window.addEventListener('mouseup', (e) => {
     buttons.delete(e.button);
     if (e.button === 0) releaseTrigger = false;
-    if (!buttons.size) drag = false;
   });
   window.addEventListener('mousemove', (e) => {
-    if (!actions.active() || (!document.pointerLockElement && e.target !== canvas && !drag)) return;
+    if (!actions.active() || document.pointerLockElement !== canvas) return;
     if (looking()) {
       headYaw = clamp(headYaw - e.movementX * 0.0025, -2.25, 2.25);
       headPitch = clamp(headPitch - e.movementY * 0.0025, -1.35, 0.98);
@@ -178,12 +175,11 @@ export function createInput(canvas, actions) {
       remoteTime = Math.max(0, remoteTime - dt);
       measureTime = Math.max(0, measureTime - dt);
       const maxTurn = 4.0 * dt;
-      const yaw = clamp(dx * 0.0024, -maxTurn, maxTurn),
-        pitch = clamp(dy * 0.0024, -maxTurn, maxTurn);
+      const yaw = dx * 0.0024, pitch = dy * 0.0024;
       flight.aim(yaw, pitch);
       const k = 1 - Math.exp(-18 * dt);
-      intent.stickX += (yaw / Math.max(0.002, maxTurn) - intent.stickX) * k;
-      intent.stickY += (pitch / Math.max(0.002, maxTurn) - intent.stickY) * k;
+      intent.stickX += (clamp(yaw / Math.max(0.002, maxTurn), -1, 1) - intent.stickX) * k;
+      intent.stickY += (clamp(pitch / Math.max(0.002, maxTurn), -1, 1) - intent.stickY) * k;
       dx = 0;
       dy = 0;
       usingLook = looking();
@@ -210,7 +206,6 @@ export function createInput(canvas, actions) {
     clear(resetGrip = false) {
       pressed.clear();
       buttons.clear();
-      drag = false;
       lookToggle = false;
       usingLook = false;
       dx = dy = 0;
