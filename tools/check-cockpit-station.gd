@@ -64,8 +64,8 @@ func run():
 		await benchmark(opts)
 		quit()
 		return
-	var viewport:Viewport=root
-	var old=g.rig.legacy_panorama
+	root.mode=Window.MODE_WINDOWED
+	root.size=Vector2i(1440,900)
 	g.rig.legacy_panorama=true
 	g.rig.active_cabin=""
 	await tick()
@@ -75,14 +75,11 @@ func run():
 	g.rig.current_sortie=""
 	await tick()
 	await capture("startup")
-	var old_gain=g.sound
 	g.sound=true
 	rec=AudioEffectRecord.new()
 	AudioServer.add_bus_effect(0,rec)
 	rec.set_recording_active(true)
 	var begin:=Time.get_ticks_usec()
-	var fired:=false
-	var swapped:=false
 	var damaged:=false
 	for i in 120:
 		var cmd:Array=[]

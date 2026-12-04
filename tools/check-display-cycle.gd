@@ -216,8 +216,10 @@ func steady_flight(seconds:int)->void:
 		intervals.sort()
 		long_samples.append([i+1,game.state.time,game.state.speed,intervals.size(),intervals[ceili(intervals.size()*.99)-1],intervals.back(),Performance.get_monitor(Performance.MEMORY_STATIC),RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)])
 		if not game.running:errors.append("free flight interrupted");return
-	press(KEY_F4,true)
-	press(KEY_F4,false)
+	press(KEY_P,true)
+	press(KEY_P,false)
+	if not await await_result(func():return not game.running and game.reset_button.is_visible_in_tree(),3,"free flight pause menu"):return
+	game.reset_button.pressed.emit()
 	if not await await_result(func():return not game.sortie_report.is_empty(),4,"sustained sortie report"):return
 	game.service_button.pressed.emit()
 	await await_result(func():return not game.started and game.deck.powered,8,"sustained return")

@@ -179,7 +179,10 @@ func hand_view(cabin: int, loadout: int) -> void:
 	await select_sortie("pod",cabin,loadout)
 	var rig=game.rig
 	var asset: String = "hull-" + rig.active_loadout
-	var eye: Camera3D = rig.panels.limb.eye
+	# The verifier changes the loadout while berthed. Power the same optics the pilot uses in flight.
+	var wall_was_dark:bool=rig.wall_dark
+	rig.set_wall_dark(false)
+	var eye: Camera3D = rig.panels.limb.eye if rig.panels.has("limb") else rig.surround_eye
 	var rest: Node3D = rig._named(asset,rig.hull_nodes,"leftArmPalm")
 	var initial: Vector3 = rig.pilot.to_local(rest.global_position)
 	var finger: Node3D = rig._named(asset,rig.hull_nodes,"leftArmDigit2Base")
@@ -187,21 +190,23 @@ func hand_view(cabin: int, loadout: int) -> void:
 	var cab_asset: String = "cab-" + rig.active_cabin
 	var glove: Node3D = rig._named(cab_asset,rig.cabin_nodes,"leftHand")
 	var trigger_finger: Node3D = rig._named(cab_asset,rig.cabin_nodes,"rightFinger0")
-	var on_stick := glove.position
+	var on_stick:Vector3 = rig.cabin_instance.to_local(glove.global_position)
 	var trigger_rest := trigger_finger.position
 	await step({"trigger":true},[["pin",null]])
 	for i in 8:
 		await step({"trigger":true})
-	check(glove.position.distance_to(on_stick)>.04 and trigger_finger.position.distance_to(trigger_rest)>.002,"Pilot glove or trigger finger did not move")
+	check(rig.cabin_instance.to_local(glove.global_position).distance_to(on_stick)>.04 and trigger_finger.position.distance_to(trigger_rest)>.002,"Pilot glove or trigger finger did not move")
 	for i in 25:
 		await step()
-	check(glove.position.distance_to(on_stick)<.005,"Pilot hand did not return to the stick")
+	check(rig.cabin_instance.to_local(glove.global_position).distance_to(on_stick)<.005,"Pilot hand did not return to the stick")
 	await step({},[["grip",null]])
 	for i in 70:
 		await step()
 	check(game.state.grip and initial.distance_to(rig.pilot.to_local(rest.global_position))>.5,"Support hand did not reach the weapon")
 	check(finger.quaternion.angle_to(open)>.1,"Support fingers did not close")
+	if rig.service_station!=null:rig.update_displays(.25,false,false,true)
 	check(eye.is_position_in_frustum(rest.global_position) and eye.is_position_in_frustum(rig.primary_handle.global_position),"Grip camera lost a hand")
+	if rig.service_station!=null:rig.update_displays(.25,false,false,false)
 	await step({},[["grip",null]])
 	for i in 56:
 		await step()
@@ -220,7 +225,7 @@ func hand_view(cabin: int, loadout: int) -> void:
 	check(optical_axis.dot(-rig.head_sensor.global_basis.z)>.9999,"Sensor axis differs from the physical lens")
 	var forward_view: Transform3D = rig.optical_view
 	rig.update_displays(.25,false,false,true)
-	check(rig.optical_view.basis.is_equal_approx(eye.global_basis),"Main monitor did not look at the hands")
+	check(rig.optical_view.basis.is_equal_approx(rig.head_sensor.global_basis * Basis(rig.grip_bearing)),"Main monitor did not look at the hands")
 	for view in views:
 		check((view.cull_mask & (rig.AIRFRAME | rig.CARRIED)) != 0,"Missing arm or weapon camera layer")
 		check(view.global_position.distance_to(lens)<.001,"View moved away from the head optical windows")
@@ -254,6 +259,7 @@ func hand_view(cabin: int, loadout: int) -> void:
 		for module in [carried,stowed]:
 			for mesh in module.find_children("*","MeshInstance3D",true,false):
 				check(((mesh.layers & rig.CARRIED) != 0) == (module == carried),"Carried/stowed mesh visibility mismatch")
+	rig.set_wall_dark(wall_was_dark)
 	print("hands cabin=",rig.active_cabin," loadout=",rig.active_loadout," grip and return swap checked")
 
 func _run() -> void:
